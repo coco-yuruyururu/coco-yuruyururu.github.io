@@ -1,13 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://coco-yuruyururu.jp/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-  </url>
-  <url>
-    <loc>https://coco-yuruyururu.jp/privacy.html</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
-  </url>
+  <url><loc>https://coco-yuruyururu.jp/</loc></url>
+  <url><loc>https://coco-yuruyururu.jp/manga.html</loc></url>
+  <url><loc>https://coco-yuruyururu.jp/about.html</loc></url>
+  <url><loc>https://coco-yuruyururu.jp/privacy.html</loc></url>
+  <url><loc>https://coco-yuruyururu.jp/ep50.html</loc></url>
+  <url><loc>https://coco-yuruyururu.jp/ep49.html</loc></url>
+  <url><loc>https://coco-yuruyururu.jp/ep48.html</loc></url>
+  <url><loc>https://coco-yuruyururu.jp/ep47.html</loc></url>
+  <url><loc>https://coco-yuruyururu.jp/ep46.html</loc></url>
+  <url><loc>https://coco-yuruyururu.jp/ep45.html</loc></url>
+  <url><loc>https://coco-yuruyururu.jp/ep44.html</loc></url>
+  <url><loc>https://coco-yuruyururu.jp/ep43.html</loc></url>
+  <url><loc>https://coco-yuruyururu.jp/ep42.html</loc></url>
+  <url><loc>https://coco-yuruyururu.jp/ep41.html</loc></url>
+  <url><loc>https://coco-yuruyururu.jp/ep40.html</loc></url>
+  <url><loc>https://coco-yuruyururu.jp/ep39.html</loc></url>
+  <url><loc>https://coco-yuruyururu.jp/ep38.html</loc></url>
+  <url><loc>https://coco-yuruyururu.jp/ep37.html</loc></url>
 </urlset>
