@@ -72,10 +72,10 @@
   <a href="https://www.instagram.com/coco_yuruyururu/" target="_blank" rel="noopener">Instagram</a>
 </nav>
 <main>
-<section id="room"><h2>ココの部屋</h2><p>公式サイトに来てくれるたび、ココの部屋に物が1つずつ増えるよ。</p><p id="room-msg"></p><div style="position:relative"><img class="hero-img" src="hero.jpg" alt="ココの部屋"><div id="room-items"></div></div></section>
+<section id="room"><h2>ココの部屋</h2><p>公式サイトに来てくれるたび、ココの部屋に物が1つずつ増えるよ。</p><p id="room-msg"></p><div style="position:relative;overflow:hidden;border-radius:16px"><img class="hero-img" src="hero.jpg" alt="ココの部屋"><div id="room-items"></div></div></section>
   <section id="about">
     <h2>ココについて</h2>
-    <img class="hero-img" src="ep53-panel6.jpg" alt="エキゾチックショートヘアのココ">
+    <img class="hero-img" src="coco-home.jpg" alt="エキゾチックショートヘアのココ">
     <ul class="profile-list" style="margin-top:16px;">
       <li><strong>名前：</strong>ココ（COCO）</li>
       <li><strong>種類：</strong>エキゾチックショートヘアの女の子</li>
@@ -142,6 +142,6 @@
   <p><a href="privacy.html">プライバシーポリシー</a></p>
   <p>&copy; COCO</p>
 </footer>
-<script>const goods=[["🛋️",2,58],["🪴",82,54],["🕯️",3,8],["🌸",84,6],["🎀",80,76],["🧸",6,78],["💎",84,30],["👑",2,30]];let n=(+localStorage.getItem("cocoRoomVisits")||0)+1;localStorage.setItem("cocoRoomVisits",n);document.getElementById("room-msg").textContent=n+"回目の訪問だよ。物が"+Math.min(n,goods.length)+"個増えたよ。";document.getElementById("room-items").innerHTML=goods.slice(0,n).map(g=>`<span style="position:absolute;left:${g[1]}%;top:${g[2]}%;font-size:40px;background:rgba(255,248,238,.85);border:2px solid #E8C9A8;border-radius:50%;padding:6px;filter:drop-shadow(0 4px 6px rgba(180,130,90,.35))">${g[0]}</span>`).join("");</script>
+<script>const goods=[["🛋️",2,58],["🪴",82,54],["🕯️",3,8],["🌸",84,6],["🎀",80,76],["🧸",6,78],["💎",84,30],["👑",2,30]];let n=(+localStorage.getItem("cocoRoomVisits")||0)+1;localStorage.setItem("cocoRoomVisits",n);document.getElementById("room-msg").textContent=n+"回目の訪問だよ。物が"+Math.min(n,goods.length)+"個増えたよ。";document.getElementById("room-items").innerHTML=goods.slice(0,n).map(g=>`<span style="position:absolute;left:${g[1]}%;top:${g[2]}%;font-size:32px;background:rgba(255,248,238,.85);border:2px solid #E8C9A8;border-radius:50%;padding:6px;filter:drop-shadow(0 4px 6px rgba(180,130,90,.35))">${g[0]}</span>`).join("");</script>
 </body>
 </html>
