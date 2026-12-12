@@ -79,7 +79,7 @@
   .fortune-btn:active{transform:translateY(1px);}
   .daily-fish{background:linear-gradient(160deg,#EFF6FA,#FFF9EE);}
   .fish-head{display:flex; align-items:center; gap:12px; margin-bottom:8px;}
-  .fish-head img{width:54px; height:54px; object-fit:contain; background:#fff; border:2px solid #DCEBF2; border-radius:50%; padding:5px; flex:none;}
+  .fish-head img{width:78px; height:78px; object-fit:contain; background:#fff; border:2px solid #DCEBF2; border-radius:50%; padding:3px; flex:none;}
   .fish-head h3{margin-bottom:2px;}
   .fish-diary{font-size:1rem; line-height:1.9;}
   .fish-sign{text-align:right; font-size:.85rem; color:#8a7663; margin-top:8px;}
@@ -120,7 +120,7 @@
       </article>
       <article class="daily-card daily-fish">
         <div class="fish-head">
-          <img id="fish-icon" src="fish-santa2.webp" alt="モコ">
+          <img id="fish-icon" src="fish-santa3.webp" alt="モコ">
           <div><h3>🐟 おさかな日記</h3><span class="daily-date" id="fish-date"></span></div>
         </div>
         <p class="fish-diary" id="fish-diary">12月のはじまり。サンタ帽をかぶったら、ココが「似合うね」って笑ってくれた。ぼくは今日から、クリスマスのおさかなです。</p>
@@ -228,7 +228,7 @@
   document.getElementById("fish-date").textContent = dateLabel;
   document.getElementById("fish-diary").textContent = fishData[now.getDate() - 1];
   var isChristmas = (now.getMonth() === 11 && now.getDate() <= 25);
-  document.getElementById("fish-icon").src = isChristmas ? "fish-santa2.webp" : "fish.webp";
+  document.getElementById("fish-icon").src = isChristmas ? "fish-santa3.webp" : "fish.webp";
   document.getElementById("fish-sign").textContent = isChristmas ? "― サンタ帽のおさかなさん" : "― モコ";
   var btn = document.getElementById("fortune-btn");
   var result = document.getElementById("fortune-result");
