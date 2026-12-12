@@ -120,7 +120,7 @@
       </article>
       <article class="daily-card daily-fish">
         <div class="fish-head">
-          <img id="fish-icon" src="fish-moko.webp" alt="モコ">
+          <img id="fish-icon" src="fish-moko2.png" alt="モコ">
           <div><h3>🐟 おさかな日記</h3><span class="daily-date" id="fish-date"></span></div>
         </div>
         <p class="fish-diary" id="fish-diary">12月のはじまり。サンタ帽をかぶったら、ココが「似合うね」って笑ってくれた。ぼくは今日から、クリスマスのおさかなです。</p>
@@ -228,7 +228,7 @@
   document.getElementById("fish-date").textContent = dateLabel;
   document.getElementById("fish-diary").textContent = fishData[now.getDate() - 1];
   var isChristmas = (now.getMonth() === 11 && now.getDate() <= 25);
-  document.getElementById("fish-icon").src = isChristmas ? "fish-moko.webp" : "fish.webp";
+  document.getElementById("fish-icon").src = isChristmas ? "fish-moko2.png" : "fish.webp";
   document.getElementById("fish-sign").textContent = isChristmas ? "― サンタ帽のおさかなさん" : "― モコ";
   var btn = document.getElementById("fortune-btn");
   var result = document.getElementById("fortune-result");
