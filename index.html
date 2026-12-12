@@ -57,6 +57,32 @@
   .note{font-size:.85rem; color:#8a7663;}
   footer{text-align:center; padding:24px 16px 40px; font-size:.85rem; color:#8a7663;}
   footer a{color:var(--pink-deep); text-decoration:none; font-weight:bold;}
+
+  /* 毎日コラム */
+  .daily-lead{font-size:.95rem; margin-bottom:16px;}
+  .daily-grid{display:grid; grid-template-columns:1fr; gap:16px;}
+  @media(min-width:760px){.daily-grid{grid-template-columns:1.15fr .85fr;} .daily-today{grid-row:span 2;}}
+  .daily-card{background:#fff; border:2px solid #F3DFC0; border-radius:18px; padding:18px; overflow:hidden;}
+  .daily-card h3{font-size:1.15rem; margin-bottom:10px; display:flex; align-items:center; gap:8px; flex-wrap:wrap;}
+  .daily-date{font-size:.78rem; font-weight:bold; color:var(--pink-deep); background:#FDECEF; border-radius:999px; padding:2px 12px; letter-spacing:.05em;}
+  .daily-today-img{width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:14px; display:block; background:var(--beige);}
+  .daily-quote{font-size:1.12rem; font-weight:bold; line-height:1.7; margin-top:14px; text-align:center;}
+  .daily-sub{font-size:.85rem; color:#8a7663; text-align:center; margin-top:6px;}
+  .daily-today-link{display:block; text-align:center; margin-top:8px; color:var(--pink-deep); font-weight:bold; text-decoration:none; font-size:.9rem;}
+  .daily-today-link:hover{text-decoration:underline;}
+  .daily-fortune{background:linear-gradient(160deg,#FDECEF,#FFF3E2);}
+  .fortune-result{min-height:5.2em; display:flex; align-items:center; justify-content:center; text-align:center; font-size:1.08rem; font-weight:bold; line-height:1.7; background:rgba(255,255,255,.75); border:2px dashed var(--pink); border-radius:14px; padding:14px; margin:6px 0 14px;}
+  .fortune-result.pop{animation:fortune-pop .45s ease;}
+  @keyframes fortune-pop{0%{transform:scale(.96); opacity:.4;}60%{transform:scale(1.02);}100%{transform:scale(1); opacity:1;}}
+  .fortune-btn{display:block; width:100%; border:none; cursor:pointer; font:inherit; line-height:1.5; font-weight:bold; color:#fff; background:var(--pink-deep); padding:13px 20px; border-radius:999px; box-shadow:0 4px 12px rgba(232,122,144,.35);}
+  .fortune-btn:hover{opacity:.88;}
+  .fortune-btn:active{transform:translateY(1px);}
+  .daily-fish{background:linear-gradient(160deg,#EFF6FA,#FFF9EE);}
+  .fish-head{display:flex; align-items:center; gap:12px; margin-bottom:8px;}
+  .fish-head img{width:54px; height:54px; object-fit:contain; background:#fff; border:2px solid #DCEBF2; border-radius:50%; padding:5px; flex:none;}
+  .fish-head h3{margin-bottom:2px;}
+  .fish-diary{font-size:1rem; line-height:1.9;}
+  .fish-sign{text-align:right; font-size:.85rem; color:#8a7663; margin-top:8px;}
 </style>
 <!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtag/js?id=G-9YZEHSS7JV"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-9YZEHSS7JV');</script></head>
 <body>
@@ -67,12 +93,42 @@
 <nav>
   <a href="about.html">ココについて</a>
   <a href="manga.html">まんが図書館</a>
+  <a href="#daily">毎日コラム</a>
   <a href="game.html">ミニゲーム</a>
   <a href="#stamps">LINEスタンプ</a>
   <a href="https://www.instagram.com/coco_yuruyururu/" target="_blank" rel="noopener">Instagram</a>
 </nav>
 <main>
 <section id="room"><h2>ココの部屋</h2><p>公式サイトに来てくれるたび、ココの部屋に物が1つずつ増えるよ。</p><p id="room-msg"></p><div style="position:relative;overflow:hidden;border-radius:16px"><img class="hero-img" src="coco-room2.jpg" alt="ココの部屋"><div id="room-items"></div></div></section>
+
+  <section id="daily">
+    <h2>毎日コラム</h2>
+    <p class="daily-lead">毎日少しずつ変わるよ。今日のココと、おさかな日記を見に来てね🩷</p>
+    <div class="daily-grid">
+      <article class="daily-card daily-today">
+        <h3>🐱 今日のココ <span class="daily-date" id="daily-today-date"></span></h3>
+        <img class="daily-today-img" id="daily-today-img" src="ep61-panel1.jpg" alt="今日のココ">
+        <p class="daily-quote" id="daily-today-quote">今日も、いいことある気がするよ🩷</p>
+        <p class="daily-sub">日替わりで、ココのひとことが変わるよ。</p>
+        <a class="daily-today-link" id="daily-today-link" href="ep61.html">このお話を読む →</a>
+      </article>
+      <article class="daily-card daily-fortune">
+        <h3>🔮 ココのひとこと占い</h3>
+        <div class="fortune-result" id="fortune-result" aria-live="polite">ボタンを押すと、ココからラッキーなひとことが届くよ🩷</div>
+        <button class="fortune-btn" id="fortune-btn" type="button">占ってみる✨</button>
+        <p class="daily-sub">何回でも押せるよ。</p>
+      </article>
+      <article class="daily-card daily-fish">
+        <div class="fish-head">
+          <img src="fish.webp" alt="おさかなさん">
+          <div><h3>🐟 おさかな日記</h3><span class="daily-date" id="fish-date"></span></div>
+        </div>
+        <p class="fish-diary" id="fish-diary">12月のはじまり。サンタ帽をかぶったら、ココが「似合うね」って笑ってくれた。ぼくは今日から、クリスマスのおさかなです。</p>
+        <p class="fish-sign">― サンタ帽のおさかなさん</p>
+      </article>
+    </div>
+  </section>
+
   <section id="about">
     <h2>ココについて</h2>
     <img class="hero-img" src="coco-play2.jpg" alt="エキゾチックショートヘアのココ">
@@ -152,5 +208,36 @@
   <p>&copy; COCO</p>
 </footer>
 <script>const goods=[["🍰",6,44],["🧸",88,66],["🍮",12,68],["🧁",86,40],["🍓",3,84],["🍪",93,80],["🍨",22,88],["🍩",72,88]];let n=(+localStorage.getItem("cocoRoomVisits")||0)+1;localStorage.setItem("cocoRoomVisits",n);document.getElementById("room-msg").textContent=n+"回目の訪問だよ。物が"+Math.min(n,goods.length)+"個増えたよ。";document.getElementById("room-items").innerHTML=goods.slice(0,n).map(g=>`<span style="position:absolute;left:${g[1]}%;top:${g[2]}%;font-size:28px;filter:drop-shadow(0 4px 6px rgba(180,130,90,.35))">${g[0]}</span>`).join("");</script>
+
+<script>
+(function(){
+  var todayData = [{"img": "ep61-panel1.jpg", "href": "ep61.html", "ep": 61, "quote": "今日も、いいことある気がするよ🩷"}, {"img": "ep60-panel2.jpg", "href": "ep60.html", "ep": 60, "quote": "おいしいものは、半分こするともっとおいしいね🍰"}, {"img": "ep59-panel3.jpg", "href": "ep59.html", "ep": 59, "quote": "おはよう。今日も一緒にいようね🐟"}, {"img": "ep58-panel4.jpg", "href": "ep58.html", "ep": 58, "quote": "休む日も、大事な予定だよ☁️"}, {"img": "ep57-panel1.jpg", "href": "ep57.html", "ep": 57, "quote": "あったかい場所は、心までほっとするね☀️"}, {"img": "ep56-panel2.jpg", "href": "ep56.html", "ep": 56, "quote": "みんなで集まると、にぎやかで楽しいね🎉"}, {"img": "ep55-panel3.jpg", "href": "ep55.html", "ep": 55, "quote": "きらきらした街を歩くの、大好き🎄"}, {"img": "ep54-panel4.jpg", "href": "ep54.html", "ep": 54, "quote": "余白があると、かわいさが引き立つんだね✨"}, {"img": "ep53-panel1.jpg", "href": "ep53.html", "ep": 53, "quote": "点灯の瞬間は、何回見てもわくわくするね💡"}, {"img": "ep52-panel2.jpg", "href": "ep52.html", "ep": 52, "quote": "飾りつけは、バランスが大事だね🎄"}, {"img": "ep51-panel3.jpg", "href": "ep51.html", "ep": 51, "quote": "雨の日も、のんびり歩けば楽しいよ☂️"}, {"img": "ep50-panel4.jpg", "href": "ep50.html", "ep": 50, "quote": "うんうん、って聞くのも優しさだね💓"}, {"img": "ep49-panel1.jpg", "href": "ep49.html", "ep": 49, "quote": "角をぴったり合わせると、気持ちいいね🛏️"}, {"img": "ep48-panel2.jpg", "href": "ep48.html", "ep": 48, "quote": "迷ったら、近道が見つかることもあるよ🐾"}, {"img": "ep47-panel3.jpg", "href": "ep47.html", "ep": 47, "quote": "冷蔵庫の中身を覚えると、買い物が上手になるね🧺"}, {"img": "ep46-panel4.jpg", "href": "ep46.html", "ep": 46, "quote": "お風呂の温度は、ちょうどいいが一番だね🛁"}, {"img": "ep45-panel1.jpg", "href": "ep45.html", "ep": 45, "quote": "焼きたての匂いで、朝が始まるね🍞"}, {"img": "ep44-panel2.jpg", "href": "ep44.html", "ep": 44, "quote": "憧れの人に会えると、胸がどきどきするね💓"}, {"img": "ep43-panel3.jpg", "href": "ep43.html", "ep": 43, "quote": "試着は、似合う自分を探す時間だね🎀"}, {"img": "ep42-panel4.jpg", "href": "ep42.html", "ep": 42, "quote": "ふわふわに整えると、気分も上がるね✨"}, {"img": "ep41-panel1.jpg", "href": "ep41.html", "ep": 41, "quote": "くじ引きは、引く前から楽しいね🎯"}, {"img": "ep40-panel2.jpg", "href": "ep40.html", "ep": 40, "quote": "友達と踊ると、笑顔が増えるね🎵"}, {"img": "ep39-panel3.jpg", "href": "ep39.html", "ep": 39, "quote": "音楽とお昼寝、最高の組み合わせだね🎧"}, {"img": "ep38-panel4.jpg", "href": "ep38.html", "ep": 38, "quote": "雪あそびは、冷たいけど楽しいね❄️"}, {"img": "ep37-panel1.jpg", "href": "ep37.html", "ep": 37, "quote": "最後のひとつは、特別においしいね🍰"}, {"img": "ep36-panel2.jpg", "href": "ep36.html", "ep": 36, "quote": "ホットケーキの日曜日、幸せだね🥞"}, {"img": "ep35-panel3.jpg", "href": "ep35.html", "ep": 35, "quote": "焼き魚は、ゆっくり味わうのがいいね🐟"}, {"img": "ep34-panel4.jpg", "href": "ep34.html", "ep": 34, "quote": "推しを見ると、元気が出るね💓"}, {"img": "ep33-panel1.jpg", "href": "ep33.html", "ep": 33, "quote": "王子さまの笑顔は、きらきらしてるね✨"}, {"img": "ep32-panel2.jpg", "href": "ep32.html", "ep": 32, "quote": "夢の中では、美人さんになれるかも…💭"}];
+  var fortuneData = ["今日は、好きなものを先に食べるとラッキー🍰", "半分こすると、幸せが2倍になるよ💕", "あったかい飲み物で、ほっと一息ついてね☕", "小さな寄り道に、いい出会いがありそう🐾", "今日のラッキーカラーは、やさしいピンク🩷", "笑顔で挨拶すると、いいことが返ってくるよ😊", "お昼寝を少しすると、午後がうまくいくよ💤", "探しものは、意外と近くにあるかも🔍", "今日は、リボンをつけると気分が上がるよ🎀", "おいしい匂いのする方へ行ってみて🍞", "ゆっくり歩くと、素敵な景色に気づけるよ🌿", "友達にありがとうを伝えると、いい日になるよ💓", "今日のラッキーアイテムは、おさかなグッズ🐟", "窓の外を眺めると、いいアイデアが浮かぶよ☁️", "少しだけ贅沢すると、心が満たされるよ✨", "今日は、早めに休むのが大吉だよ🌙", "好きな音楽を聴くと、足取りが軽くなるよ🎵", "ほっぺが緩むような、嬉しいことがありそう😆", "今日のラッキーフードは、プリンだよ🍮", "身の回りを少し整えると、運気も整うよ🧺", "新しいことに、小さく挑戦してみて🌱", "今日は、誰かの優しさに気づける日だよ💗", "甘いものを食べると、笑顔が増えるよ🧁", "深呼吸を3回すると、心がすっきりするよ🍃", "今日のラッキースポットは、ひなただよ☀️", "大切なものを、大切にすると返ってくるよ🎁", "うっかりが、ラッキーに変わる日だよ🍀", "今日は、鏡を見てにっこりしてみて🪞", "星みたいにきらきらする瞬間がありそう⭐", "最後はきっと、うまくいくよ。大丈夫🩷"];
+  var fishData = ["12月のはじまり。サンタ帽をかぶったら、ココが「似合うね」って笑ってくれた。ぼくは今日から、クリスマスのおさかなです。", "街のあかりが増えてきた。ココの耳の横から見る景色は、いつも少し高いところ。特等席だと思う。", "ココがツリーの飾りを数えていた。ぼくも数えたけど、途中で忘れちゃった。きらきらが多すぎるんだ。", "寒い朝。ココのピンクのニットにくっつくと、ほんのりあったかい。冬のいい場所を見つけた。", "今日はスイーツの話をたくさん聞いた。ぼくは食べられないけど、ココが幸せそうだと、ぼくも甘い気持ちになる。", "ココが「おはよう、おさかなさん」って言ってくれた。何回言われても、嬉しいものは嬉しい。", "窓の外で雪がちらちら。ココと並んで見ていたら、時間がゆっくり流れた気がした。", "クリスマスマーケットの思い出話。あの日のきらきらを、ぼくは今も覚えているよ。", "ココがお昼寝中。起こさないように、静かに見守るのがぼくの仕事。たまに一緒に寝ちゃうけど。", "イルミネーションの点灯を待つ時間って、わくわくが一番大きいのかもしれない。", "今日は友達のお話。ココは友達と笑うとき、目がにこにこになる。ぼくもにこにこになる。", "飾りつけのバランスを真剣に考えるココ。そういうところ、すごくココらしいと思う。", "雨の日の匂いがした。ココの傘の水切りを思い出して、少し笑っちゃった。", "ココがしっぽのリボンの話をしていた。見えなくてもかわいいって、なんだか素敵な考えだね。", "今日は、ココのほっぺがいつもよりぷっくりしていた。おいしいものを食べた日は、すぐ分かる。", "クリスマスまであと少し。ぼくのサンタ帽も、今日は少し誇らしげです。", "ココが「ずっと一緒だよ」って言ってくれた日のことを、今日も思い出した。宝物の言葉だよ。", "夜のあかりがきれいだった。ココと見る夜は、怖くなくて、やさしい色をしている。", "今日はココが少し眠そう。そんな日は、ぼくが代わりに起きて見守る番です。", "プレゼントの話を聞いた。何をもらうかより、誰を思って選ぶかが大事なんだって。ココが言ってた。", "冬至が近いらしい。夜が長いぶん、あったかい時間が長くなるね。", "クリスマスまであと3日。ココのわくわくが、ぼくにも伝わってくる。", "あと2日。ツリーのそばで、ココと静かに過ごした。幸せって、こういう時間のことかも。", "クリスマスイブ。街中がきらきらして、ココの目もきらきらしていた。明日が楽しみだね。", "クリスマス。ココと一緒に過ごせて、ぼくは世界で一番幸せなおさかなです。メリークリスマス🎄", "クリスマスの余韻の日。きらきらは少し落ち着いたけど、心の中ではまだ光っているよ。", "ココが今年の思い出を数えていた。ぼくとの思い出も入っていて、嬉しくなった。", "寒いけど、ココのそばはあったかい。冬は、くっつく理由が増える季節だね。", "今年もあと少し。ココと出会えて、本当によかった。来年もずっと一緒だよ。", "大晦日の前日。ココはのんびり、ぼくもまねしてのんびり。いい一年だったね。", "大晦日。サンタ帽は少し休憩。来年も、ココの耳の横で笑っていられますように。よいお年を🐟"];
+  var now = new Date();
+  var dayIndex = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000);
+  var dateLabel = (now.getMonth()+1) + "月" + now.getDate() + "日";
+  var t = todayData[((dayIndex % todayData.length) + todayData.length) % todayData.length];
+  var img = document.getElementById("daily-today-img");
+  img.src = t.img; img.alt = "今日のココ（第" + t.ep + "話より）";
+  document.getElementById("daily-today-quote").textContent = t.quote;
+  document.getElementById("daily-today-date").textContent = dateLabel;
+  var link = document.getElementById("daily-today-link");
+  link.href = t.href; link.textContent = "第" + t.ep + "話を読む →";
+  document.getElementById("fish-date").textContent = dateLabel;
+  document.getElementById("fish-diary").textContent = fishData[now.getDate() - 1];
+  var btn = document.getElementById("fortune-btn");
+  var result = document.getElementById("fortune-result");
+  var last = -1;
+  btn.addEventListener("click", function(){
+    var i;
+    do { i = Math.floor(Math.random() * fortuneData.length); } while (fortuneData.length > 1 && i === last);
+    last = i;
+    result.textContent = fortuneData[i];
+    result.classList.remove("pop"); void result.offsetWidth; result.classList.add("pop");
+    btn.textContent = "もう一回占う✨";
+  });
+})();
+</script>
 </body>
 </html>
