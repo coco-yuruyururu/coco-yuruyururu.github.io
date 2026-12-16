@@ -9,6 +9,7 @@
 <title>ココ（COCO）公式サイト｜エキゾチックショートヘアのゆるかわ漫画</title>
 <meta name="description" content="エキゾチックショートヘアのココの公式サイト。6コマ漫画の図書館、プロフィール、LINEスタンプのご案内。ゆるくてブサカワな日常をお届けします。">
 <link rel="canonical" href="https://coco-yuruyururu.jp/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Yusei+Magic&display=swap" rel="stylesheet">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="favicon.png">
 <meta name="theme-color" content="#EFE1C4">
@@ -33,8 +34,10 @@
   header h1{font-size:2rem; letter-spacing:.08em;}
   header h1 .en{color:var(--pink-deep); font-size:1.1rem; display:block; letter-spacing:.3em;}
   header p{font-size:.95rem; margin-top:6px;}
-  nav{display:flex; justify-content:center; gap:18px; flex-wrap:wrap; padding:12px; background:var(--paper);}
-  nav a{color:var(--ink); text-decoration:none; font-weight:bold; background:#FDECEF; padding:6px 16px; border-radius:999px;}
+  nav{display:flex; justify-content:center; gap:18px; flex-wrap:wrap; padding:20px 18px 12px; background:var(--paper);}
+  nav a{position:relative; color:var(--ink); text-decoration:none; font-weight:bold; background:#FDECEF; padding:6px 16px; border-radius:999px;}
+  .osusume{position:absolute; top:-17px; right:-8px; z-index:2; font-family:"Yusei Magic","Hiragino Maru Gothic ProN",sans-serif; font-size:.92rem; font-weight:normal; line-height:1; color:#E84F7A; transform:rotate(-9deg); white-space:nowrap; pointer-events:none; text-shadow:1px 1px 0 #fff,-1px 1px 0 #fff,1px -1px 0 #fff,-1px -1px 0 #fff;}
+  .osusume::after{content:""; position:absolute; left:1px; right:1px; bottom:-4px; height:3px; border-radius:999px; background:#F2A7B3; transform:rotate(-2deg);}
   nav a:hover{background:var(--pink); color:#fff;}
   main{max-width:880px; margin:0 auto; padding:24px 16px 48px;}
   section{background:var(--paper); border-radius:20px; padding:24px; margin-bottom:24px; box-shadow:0 2px 8px rgba(74,59,50,.08);}
@@ -94,7 +97,7 @@
   <a href="about.html">ココについて</a>
   <a href="manga.html">まんが図書館</a>
   <a href="#daily">毎日コラム</a>
-  <a href="socks.html">くつした図鑑</a>
+  <a href="socks.html">くつした図鑑<span class="osusume" aria-hidden="true">お勧め♡</span></a>
   <a href="game.html">ミニゲーム</a>
   <a href="#stamps">LINEスタンプ</a>
   <a href="https://www.instagram.com/coco_yuruyururu/" target="_blank" rel="noopener">Instagram</a>
