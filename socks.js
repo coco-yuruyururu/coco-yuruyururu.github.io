@@ -2,11 +2,11 @@
 (function (global) {
   "use strict";
   var COLORS = [
-    ["さくら", "#F6B8C6", "#E87A90"], ["コーラル", "#F6A48F", "#E2725B"],
-    ["クリーム", "#F3E3BC", "#D9B36A"], ["セージ", "#B9CDB4", "#7FA383"],
-    ["ミント", "#AEDCCB", "#5FAE97"], ["そら", "#A9CCE3", "#6E9BB8"],
-    ["ラベンダー", "#C9BCE0", "#9784BE"], ["バター", "#F2D98C", "#D9AE4A"],
-    ["ココア", "#C4A18A", "#96755E"], ["ベリー", "#D98CA6", "#B85C7E"]
+    ["さくら", "#F3CBD3", "#C98A9B"], ["コーラル", "#F2B29E", "#C97B63"],
+    ["クリーム", "#F1E4C3", "#C2A36B"], ["セージ", "#C3D2BB", "#8AA184"],
+    ["ミント", "#BFE0D2", "#79AC9B"], ["そら", "#BFD6E4", "#87A9BE"],
+    ["ラベンダー", "#D3C8E3", "#A08FBE"], ["バター", "#F0DCA6", "#C6A45C"],
+    ["ココア", "#D2B7A3", "#A07E66"], ["ベリー", "#DFB3C4", "#B57E97"]
   ];
   var PATTERNS = ["水玉", "しましま", "ハート", "星", "チェック"];
   var CHARMS = ["おさかな", "リボン", "お花", "肉球"];
@@ -23,50 +23,64 @@
   }
 
   function charmSVG(ch, x, y, color) {
-    if (ch === 0) return '<g transform="translate(' + x + ',' + y + ')"><path d="M-9 0 Q-2 -7 6 -2 L11 -7 L10 0 L11 7 L6 2 Q-2 7 -9 0Z" fill="' + color + '"/><circle cx="-4" cy="-1" r="1.4" fill="#fff"/></g>';
-    if (ch === 1) return '<g transform="translate(' + x + ',' + y + ')" fill="' + color + '"><path d="M0 0 L-11 -6 Q-13 0 -11 6Z"/><path d="M0 0 L11 -6 Q13 0 11 6Z"/><circle r="3.2"/></g>';
-    if (ch === 2) return '<g transform="translate(' + x + ',' + y + ')" fill="' + color + '">' +
-      [0, 72, 144, 216, 288].map(function (a) { return '<ellipse cx="0" cy="-6" rx="3.6" ry="5.4" transform="rotate(' + a + ')"/>'; }).join("") +
-      '<circle r="2.8" fill="#FFF3C9"/></g>';
-    return '<g transform="translate(' + x + ',' + y + ')" fill="' + color + '"><ellipse cx="0" cy="3" rx="6" ry="5"/><circle cx="-7" cy="-3" r="2.6"/><circle cx="-2.5" cy="-6" r="2.8"/><circle cx="2.5" cy="-6" r="2.8"/><circle cx="7" cy="-3" r="2.6"/></g>';
+    // 小さな刺繍ワンポイント風
+    if (ch === 0) return '<g transform="translate(' + x + ',' + y + ') scale(.72)"><path d="M-10 0 Q-3 -7 5 -2 L11 -7 L10 0 L11 7 L5 2 Q-3 7 -10 0Z" fill="' + color + '"/><circle cx="-4.5" cy="-1" r="1.3" fill="#FFF9EE"/></g>';
+    if (ch === 1) return '<g transform="translate(' + x + ',' + y + ') scale(.72)" fill="' + color + '"><path d="M0 0 L-11 -6 Q-13 0 -11 6Z"/><path d="M0 0 L11 -6 Q13 0 11 6Z"/><circle r="3"/></g>';
+    if (ch === 2) return '<g transform="translate(' + x + ',' + y + ') scale(.72)" fill="' + color + '">' +
+      [0, 72, 144, 216, 288].map(function (a) { return '<ellipse cx="0" cy="-5.5" rx="3.2" ry="4.8" transform="rotate(' + a + ')"/>'; }).join("") +
+      '<circle r="2.5" fill="#FFF3C9"/></g>';
+    return '<g transform="translate(' + x + ',' + y + ') scale(.72)" fill="' + color + '"><ellipse cx="0" cy="3" rx="5.6" ry="4.6"/><circle cx="-6.5" cy="-3" r="2.4"/><circle cx="-2.3" cy="-5.6" r="2.6"/><circle cx="2.3" cy="-5.6" r="2.6"/><circle cx="6.5" cy="-3" r="2.4"/></g>';
   }
 
   function patternSVG(p, uid, deep) {
-    var inner = "";
-    if (p === 0) inner = '<circle cx="6" cy="6" r="3.4" fill="#ffffff" opacity=".75"/><circle cx="18" cy="18" r="3.4" fill="#ffffff" opacity=".75"/>';
-    if (p === 1) inner = '<rect width="24" height="7" fill="#ffffff" opacity=".55"/>';
-    if (p === 2) inner = '<path d="M12 18 C4 11 6 3 12 7 C18 3 20 11 12 18Z" fill="#ffffff" opacity=".8"/>';
-    if (p === 3) inner = '<path d="M12 2 L14.5 9 L22 9 L16 13.5 L18 21 L12 16.5 L6 21 L8 13.5 L2 9 L9.5 9Z" fill="#ffffff" opacity=".8"/>';
-    if (p === 4) inner = '<rect width="12" height="24" fill="#ffffff" opacity=".4"/><rect width="24" height="12" fill="' + deep + '" opacity=".22"/>';
-    return '<pattern id="sp' + uid + '" width="24" height="24" patternUnits="userSpaceOnUse">' + inner + '</pattern>';
+    // 現代風: 小さく上品な柄、余白を活かす
+    var inner = "", w = 28, h = 28;
+    if (p === 0) inner = '<circle cx="7" cy="7" r="1.9" fill="#ffffff" opacity=".85"/><circle cx="21" cy="21" r="1.9" fill="#ffffff" opacity=".85"/><circle cx="21" cy="7" r="1.1" fill="' + deep + '" opacity=".35"/><circle cx="7" cy="21" r="1.1" fill="' + deep + '" opacity=".35"/>';
+    if (p === 1) { h = 18; inner = '<rect y="0" width="28" height="2.2" fill="#ffffff" opacity=".8"/><rect y="5" width="28" height="1.2" fill="' + deep + '" opacity=".45"/>'; }
+    if (p === 2) inner = '<path d="M14 19 C8 14 9.5 7 14 10.5 C18.5 7 20 14 14 19Z" fill="#ffffff" opacity=".85"/>';
+    if (p === 3) inner = '<path d="M14 6 L15.6 11 L21 11 L16.8 14.2 L18.2 19.5 L14 16.4 L9.8 19.5 L11.2 14.2 L7 11 L12.4 11Z" fill="#ffffff" opacity=".85"/>';
+    if (p === 4) inner = '<rect width="14" height="28" fill="#ffffff" opacity=".32"/><rect width="28" height="14" fill="' + deep + '" opacity=".14"/>';
+    return '<pattern id="sp' + uid + '" width="' + w + '" height="' + h + '" patternUnits="userSpaceOnUse">' + inner + '</pattern>';
   }
 
   function sockSVG(no, uid, owned) {
     var s = sockInfo(no);
     var base = s.base, deep = s.deep;
-    if (no === 100) { base = "#F2C94C"; deep = "#C9962E"; }
-    if (!owned) { base = "#D8CBB8"; deep = "#B8A88F"; }
-    var grad = "";
+    if (no === 100) { base = "#EBCB7E"; deep = "#B9923F"; }
+    if (!owned) { base = "#DDD2BE"; deep = "#B3A487"; }
+    var grad = '<linearGradient id="sg' + uid + '" x1="0" y1="0" x2="1" y2="0">' +
+      '<stop offset="0" stop-color="#ffffff" stop-opacity=".38"/><stop offset=".45" stop-color="#ffffff" stop-opacity="0"/><stop offset="1" stop-color="' + deep + '" stop-opacity=".28"/></linearGradient>';
     if (owned && (no === 50 || no === 200)) {
-      grad = '<linearGradient id="sg' + uid + '" x1="0" y1="0" x2="1" y2="1">' +
+      grad += '<linearGradient id="sb' + uid + '" x1="0" y1="0" x2="1" y2="1">' +
         (no === 50
-          ? '<stop offset="0" stop-color="#F9C6D3"/><stop offset=".55" stop-color="#F2A7B3"/><stop offset="1" stop-color="#F2D98C"/>'
-          : '<stop offset="0" stop-color="#F6B8C6"/><stop offset=".35" stop-color="#F2D98C"/><stop offset=".65" stop-color="#AEDCCB"/><stop offset="1" stop-color="#A9CCE3"/>') +
+          ? '<stop offset="0" stop-color="#F6D3DA"/><stop offset=".55" stop-color="#EFB3BE"/><stop offset="1" stop-color="#EFD9A7"/>'
+          : '<stop offset="0" stop-color="#F3CBD3"/><stop offset=".35" stop-color="#F0DCA6"/><stop offset=".65" stop-color="#BFE0D2"/><stop offset="1" stop-color="#BFD6E4"/>') +
         '</linearGradient>';
-      base = "url(#sg" + uid + ")";
+      base = "url(#sb" + uid + ")";
     }
-    var body = "M28 18 h34 v42 q0 10 9 16 l14 9 q9 6 6 15 q-3 10 -16 10 H47 q-19 0 -19 -19 Z";
+    // すっきりした現代風シルエット
+    var body = "M31 16 h30 v40 q0 9 8 15 l13 8 q8 5 5.5 13 q-2.5 9 -14 9 H48 q-17 0 -17 -17 Z";
+    var outline = owned ? "#7A6655" : "#A08B6E";
     return '<svg viewBox="0 0 100 120" role="img" aria-label="No.' + no + ' ' + (owned ? s.name : "まだの靴下") + '" xmlns="http://www.w3.org/2000/svg">' +
       '<defs><clipPath id="sc' + uid + '"><path d="' + body + '"/></clipPath>' + patternSVG(s.pattern, uid, deep) + grad + '</defs>' +
+      '<ellipse cx="52" cy="108" rx="30" ry="5" fill="#4A3B32" opacity=".10"/>' +
       '<path d="' + body + '" fill="' + base + '"/>' +
-      (owned ? '<g clip-path="url(#sc' + uid + ')"><rect x="20" y="14" width="80" height="100" fill="url(#sp' + uid + ')"/>' +
-        '<path d="M28 92 q10 10 24 8 l-4 10 H47 q-19 0 -19 -18Z" fill="' + deep + '" opacity=".55"/>' +
-        '<path d="M62 60 q9 10 23 17 q-6 8 -15 4 q-9 -5 -8 -21Z" fill="' + deep + '" opacity=".45"/></g>' : "") +
-      '<path d="' + body + '" fill="none" stroke="' + deep + '" stroke-width="3" stroke-linejoin="round"/>' +
-      '<rect x="24" y="8" width="42" height="16" rx="7" fill="' + (owned ? "#FFF9EE" : "#E7DCC8") + '" stroke="' + deep + '" stroke-width="3"/>' +
-      '<path d="M33 10 v12 M45 10 v12 M57 10 v12" stroke="' + deep + '" stroke-width="2.4" opacity=".55"/>' +
-      (owned ? charmSVG(s.charm, 45, 46, deep) : '<text x="45" y="55" text-anchor="middle" font-size="24" font-weight="bold" fill="#A08B6E">?</text>') +
-      (owned && no === 100 ? '<path d="M32 2 l6 7 7-9 7 9 6-7 -2 10 H34Z" fill="#C9962E"/>' : "") +
+      (owned ? '<g clip-path="url(#sc' + uid + ')"><rect x="20" y="12" width="80" height="96" fill="url(#sp' + uid + ')"/>' +
+        // かかと・つま先の切り替え(現代風カラーブロック)
+        '<path d="M31 84 q9 9 21 8 l-3 9 H48 q-17 0 -17 -17Z" fill="' + deep + '" opacity=".50"/>' +
+        '<path d="M69 71 l13 8 q8 5 5.5 13 q-2 7 -11 8.5 q2 -15 -7.5 -29.5Z" fill="#FFF9EE" opacity=".85"/>' +
+        '<rect x="20" y="12" width="80" height="96" fill="url(#sg' + uid + ')"/>' +
+        // リブ編み風の細い縦ライン
+        '<path d="M38 24 v58 M46 24 v62 M54 24 v52" stroke="#ffffff" stroke-width="1.6" opacity=".28" fill="none"/>' +
+        '</g>' : "") +
+      '<path d="' + body + '" fill="none" stroke="' + outline + '" stroke-width="2.2" stroke-linejoin="round"/>' +
+      // 履き口: リブ + 細い2本ライン
+      '<rect x="28" y="7" width="36" height="15" rx="6" fill="' + (owned ? "#FFFBF2" : "#E9DEC9") + '" stroke="' + outline + '" stroke-width="2.2"/>' +
+      '<path d="M35 9 v11 M42 9 v11 M49 9 v11 M56 9 v11" stroke="' + deep + '" stroke-width="1.7" opacity=".45"/>' +
+      '<path d="M29.5 18.5 h33" stroke="' + deep + '" stroke-width="2" opacity=".75"/>' +
+      '<path d="M29.5 21.5 h33" stroke="' + deep + '" stroke-width="1.1" opacity=".45"/>' +
+      (owned ? '<circle cx="46" cy="40" r="11" fill="#FFFBF2" opacity=".55"/>' + charmSVG(s.charm, 46, 40, deep) : '<text x="46" y="50" text-anchor="middle" font-size="22" font-weight="bold" fill="#A08B6E">?</text>') +
+      (owned && no === 100 ? '<path d="M35 1 l5 6 6-8 6 8 5-6 -1.8 8 H36.8Z" fill="#B9923F"/>' : "") +
       '</svg>';
   }
 
