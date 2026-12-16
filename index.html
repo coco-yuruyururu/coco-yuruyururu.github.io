@@ -94,12 +94,16 @@
   <a href="about.html">ココについて</a>
   <a href="manga.html">まんが図書館</a>
   <a href="#daily">毎日コラム</a>
+  <a href="socks.html">くつした図鑑</a>
   <a href="game.html">ミニゲーム</a>
   <a href="#stamps">LINEスタンプ</a>
   <a href="https://www.instagram.com/coco_yuruyururu/" target="_blank" rel="noopener">Instagram</a>
 </nav>
 <main>
-<section id="room"><h2>ココの部屋</h2><p>公式サイトに来てくれるたび、ココの部屋に物が1つずつ増えるよ。</p><p id="room-msg"></p><div style="position:relative;overflow:hidden;border-radius:16px"><img class="hero-img" src="coco-room2.jpg" alt="ココの部屋"><div id="room-items"></div></div></section>
+<section id="room"><h2>ココの部屋</h2><div style="position:relative;overflow:hidden;border-radius:16px"><img class="hero-img" src="coco-room2.jpg" alt="ココの部屋"></div>
+<div style="display:flex;gap:14px;align-items:center;background:linear-gradient(160deg,#FDECEF,#FFF3E2);border:2px dashed var(--pink);border-radius:18px;padding:14px 16px;margin-top:16px">
+<div id="sock-today" style="width:72px;flex:none"></div>
+<div><p style="font-weight:bold" id="sock-msg">🧦 ココのくつした図鑑</p><p id="sock-name"></p><p class="note">来てくれると1日1足、No.1から200種類集まるよ。</p><a class="btn" href="socks.html">くつした図鑑を見る</a></div></div></section>
 
   <section id="daily">
     <h2>毎日コラム</h2>
@@ -210,7 +214,8 @@
   <p><a href="privacy.html">プライバシーポリシー</a></p>
   <p>&copy; COCO</p>
 </footer>
-<script>const goods=[["🍰",6,44],["🧸",88,66],["🍮",12,68],["🧁",86,40],["🍓",3,84],["🍪",93,80],["🍨",22,88],["🍩",72,88]];let n=(+localStorage.getItem("cocoRoomVisits")||0)+1;localStorage.setItem("cocoRoomVisits",n);document.getElementById("room-msg").textContent=n+"回目の訪問だよ。物が"+Math.min(n,goods.length)+"個増えたよ。";document.getElementById("room-items").innerHTML=goods.slice(0,n).map(g=>`<span style="position:absolute;left:${g[1]}%;top:${g[2]}%;font-size:28px;filter:drop-shadow(0 4px 6px rgba(180,130,90,.35))">${g[0]}</span>`).join("");</script>
+<script src="socks.js?v=20261216"></script>
+<script>(function(){var r=CocoSocks.grant(localStorage,CocoSocks.todayKey());var n=Math.max(1,r.count);document.getElementById("sock-today").innerHTML=CocoSocks.sockSVG(n,"top",r.count>0);document.getElementById("sock-msg").textContent=r.isNew?"🧦 今日のくつした、もらえたよ！":"🧦 ココのくつした図鑑（"+r.count+" / 200足）";document.getElementById("sock-name").textContent="No."+n+"「"+CocoSocks.sockInfo(n).name+"」";})();</script>
 
 <script>
 (function(){
