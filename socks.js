@@ -15,7 +15,14 @@
 
   function sockInfo(no) {
     var i = no - 1;
-    var c = COLORS[i % 10], p = Math.floor(i / 10) % 5, ch = Math.floor(i / 50) % 4;
+    // 並び順: 連続する日は色・柄・飾りの全部が変わる(色だけ変えるのは無し、2026-12-17)。
+    // 20日ごとに全色2回・全柄4回・全飾り5回出る並びで、200種類すべて1回ずつ。
+    // No.1・No.2は公開済みのまま(No.2さくら水玉・おさかなとNo.40を入れ替え)。
+    var q = Math.floor(i / 20), r = i % 20;
+    var ci = (r + 2 * q) % 10, p = (r + q) % 5, ch = (r + q) % 4;
+    if (no === 2) { ci = 1; p = 0; ch = 0; }
+    if (no === 40) { ci = 1; p = 1; ch = 1; }
+    var c = COLORS[ci];
     var name = c[0] + PATTERNS[p] + "・" + CHARMS[ch];
     if (no === 50) name = "特別なさくら靴下";
     if (no === 100) name = "金の靴下";
