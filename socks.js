@@ -59,7 +59,11 @@
     if (no === 50) name = "特別なさくら靴下";
     if (no === 100) name = "金の靴下";
     if (no === 200) name = "記念の虹色靴下";
-    return { no: no, name: name, base: c[1], deep: c[2], pattern: p, charm: ch, initial: initial, phrase: phrase, moko: moko, colorIndex: ci };
+    // 履き口はスッとしてる(帯なし)方が多い形(2026-12-18)。
+    // 集めたNo.1〜3と特別なNo.50・100・200は今までの履き口ありのまま。
+    // それ以外は5の倍数だけ履き口ありで、残り157足は帯なしのすーっとした形。
+    var sleek = no > 3 && no !== 50 && no !== 100 && no !== 200 && no % 5 !== 0;
+    return { no: no, name: name, base: c[1], deep: c[2], pattern: p, charm: ch, initial: initial, phrase: phrase, moko: moko, colorIndex: ci, sleek: sleek };
   }
 
   function charmSVG(ch, x, y, color) {
@@ -97,9 +101,10 @@
       '<g transform="' + gl.t + '"><path d="' + gl.d + '" fill="' + ink + '"/></g></g>';
   }
 
-  function phraseSVG(phrase, ink) {
+  function phraseSVG(phrase, ink, sleek) {
     // Tabio風: 無地に手書き風の英語刺繍。少し傾けて、影で刺繍らしく。
-    var lines = phrase[2], y0 = 46 - (lines.length - 1) * 5;
+    // 帯なしの形では上の余白が空きすぎないよう少し上げる。
+    var lines = phrase[2], y0 = (sleek ? 40 : 46) - (lines.length - 1) * 5;
     var texts = lines.map(function (line, i) {
       var fit = line.length > 6 ? ' textLength="24" lengthAdjust="spacingAndGlyphs"' : "";
       return '<text x="46" y="' + (y0 + i * 10) + '" text-anchor="middle" font-size="7.4" font-weight="700" letter-spacing=".2"' + fit + '>' + line + '</text>';
@@ -122,8 +127,11 @@
       '<ellipse cx="-7.4" cy="1.8" rx="2.1" ry="1.3" fill="#F28BA8" opacity=".75"/><ellipse cx="4.8" cy="1.8" rx="2.1" ry="1.3" fill="#F28BA8" opacity=".75"/></g>';
   }
 
-  function mokoPatternSVG() {
-    var out = "", rows = [[29, [39, 55]], [45, [47, 63]], [61, [39, 55, 71]], [77, [47, 63, 79]], [93, [55, 71]]];
+  function mokoPatternSVG(sleek) {
+    // 帯なしの形では上までモコが並ぶよう、1段目を上げる。
+    var out = "", rows = sleek
+      ? [[20, [47, 63]], [36, [39, 55, 71]], [52, [47, 63, 79]], [68, [39, 55, 71]], [84, [47, 63]], [97, [55, 71]]]
+      : [[29, [39, 55]], [45, [47, 63]], [61, [39, 55, 71]], [77, [47, 63, 79]], [93, [55, 71]]];
     rows.forEach(function (row, r) {
       row[1].forEach(function (x, i) { out += miniMokoSVG(x, row[0], (r + i) % 2 === 1); });
     });
@@ -146,8 +154,9 @@
       base = "url(#sb" + uid + ")";
     }
     // すっきりした現代風シルエット
-    // 無地イニシャルは履き口(上の帯)を作らず、筒がそのまま真っ直ぐ続くすーっとした形
-    var body = s.initial
+    // 大半は履き口(上の帯)を作らず、筒がそのまま真っ直ぐ続くすーっとした形
+    var sleek = s.sleek;
+    var body = sleek
       ? "M33 9 h26 q2 0 2 2 v45 q0 9 8 15 l13 8 q8 5 5.5 13 q-2.5 9 -14 9 H48 q-17 0 -17 -17 V11 q0-2 2-2 Z"
       : "M31 16 h30 v40 q0 9 8 15 l13 8 q8 5 5.5 13 q-2.5 9 -14 9 H48 q-17 0 -17 -17 Z";
     var outline = owned ? "#7A6655" : "#A08B6E";
@@ -155,20 +164,22 @@
       '<defs><clipPath id="sc' + uid + '"><path d="' + body + '"/></clipPath>' + patternSVG(s.pattern, uid, deep) + grad + '</defs>' +
       '<ellipse cx="52" cy="108" rx="30" ry="5" fill="#4A3B32" opacity=".10"/>' +
       '<path d="' + body + '" fill="' + base + '"/>' +
-      (owned ? '<g clip-path="url(#sc' + uid + ')"><rect x="20" y="' + (s.initial ? 6 : 12) + '" width="80" height="' + (s.initial ? 102 : 96) + '" fill="url(#sp' + uid + ')"/>' +
-        (s.moko ? mokoPatternSVG() : "") +
+      (owned ? '<g clip-path="url(#sc' + uid + ')"><rect x="20" y="' + (sleek ? 6 : 12) + '" width="80" height="' + (sleek ? 102 : 96) + '" fill="url(#sp' + uid + ')"/>' +
+        (s.moko ? mokoPatternSVG(sleek) : "") +
         (s.initial || s.phrase || s.moko ? "" :
         // かかと・つま先の切り替え(現代風カラーブロック)。無地イニシャル・英語文字・モコいっぱいは付けない
         '<path d="M31 84 q9 9 21 8 l-3 9 H48 q-17 0 -17 -17Z" fill="' + deep + '" opacity=".50"/>' +
         '<path d="M69 71 l13 8 q8 5 5.5 13 q-2 7 -11 8.5 q2 -15 -7.5 -29.5Z" fill="#FFF9EE" opacity=".85"/>') +
-        '<rect x="20" y="' + (s.initial ? 6 : 12) + '" width="80" height="' + (s.initial ? 102 : 96) + '" fill="url(#sg' + uid + ')"/>' +
+        '<rect x="20" y="' + (sleek ? 6 : 12) + '" width="80" height="' + (sleek ? 102 : 96) + '" fill="url(#sg' + uid + ')"/>' +
         (s.initial ? "" :
-        // リブ編み風の細い縦ライン。無地イニシャルは付けない
-        '<path d="M38 24 v58 M46 24 v62 M54 24 v52" stroke="#ffffff" stroke-width="1.6" opacity=".28" fill="none"/>') +
+        // リブ編み風の細い縦ライン。無地イニシャルは付けない。帯なしは上から通す
+        (sleek
+          ? '<path d="M38 14 v68 M46 14 v72 M54 14 v62" stroke="#ffffff" stroke-width="1.6" opacity=".28" fill="none"/>'
+          : '<path d="M38 24 v58 M46 24 v62 M54 24 v52" stroke="#ffffff" stroke-width="1.6" opacity=".28" fill="none"/>')) +
         '</g>' : "") +
       '<path d="' + body + '" fill="none" stroke="' + outline + '" stroke-width="2.2" stroke-linejoin="round"/>' +
-      // 履き口: リブ + 細い2本ライン。無地イニシャルは履き口自体を作らない
-      (s.initial ? "" :
+      // 履き口: リブ + 細い2本ライン。帯なしの形は履き口自体を作らない
+      (sleek ? "" :
       '<rect x="28" y="7" width="36" height="15" rx="6" fill="' + (owned ? "#FFFBF2" : "#E9DEC9") + '" stroke="' + outline + '" stroke-width="2.2"/>' +
       '<path d="M35 9 v11 M42 9 v11 M49 9 v11 M56 9 v11" stroke="' + deep + '" stroke-width="1.7" opacity=".45"/>' +
       '<path d="M29.5 18.5 h33" stroke="' + deep + '" stroke-width="2" opacity=".75"/>' +
@@ -181,7 +192,7 @@
               [1, 4, 5, 8].indexOf(s.colorIndex) >= 0 ? "#FFFFFF" : "#2E2A26")
           : s.phrase
             // 無地+英語文字刺繍: 濃い色は金・生成り、淡い色は濃い文字
-            ? phraseSVG(s.phrase, [0, 3, 7, 9].indexOf(s.colorIndex) >= 0 ? "#E3B341" : s.colorIndex === 6 ? "#FFF3D6" : deep)
+            ? phraseSVG(s.phrase, [0, 3, 7, 9].indexOf(s.colorIndex) >= 0 ? "#E3B341" : s.colorIndex === 6 ? "#FFF3D6" : deep, sleek)
             : s.moko
               ? "" // モコいっぱい柄そのものが飾り
               : '<circle cx="46" cy="40" r="11" fill="#FFFBF2" opacity=".55"/>' + charmSVG(s.charm, 46, 40, deep))
