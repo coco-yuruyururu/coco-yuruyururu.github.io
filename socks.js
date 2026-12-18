@@ -78,35 +78,38 @@
       base = "url(#sb" + uid + ")";
     }
     // すっきりした現代風シルエット
-    var body = "M31 16 h30 v40 q0 9 8 15 l13 8 q8 5 5.5 13 q-2.5 9 -14 9 H48 q-17 0 -17 -17 Z";
+    // 無地イニシャルは履き口(上の帯)を作らず、筒がそのまま真っ直ぐ続くすーっとした形
+    var body = s.initial
+      ? "M33 9 h26 q2 0 2 2 v45 q0 9 8 15 l13 8 q8 5 5.5 13 q-2.5 9 -14 9 H48 q-17 0 -17 -17 V11 q0-2 2-2 Z"
+      : "M31 16 h30 v40 q0 9 8 15 l13 8 q8 5 5.5 13 q-2.5 9 -14 9 H48 q-17 0 -17 -17 Z";
     var outline = owned ? "#7A6655" : "#A08B6E";
     return '<svg viewBox="0 0 100 120" role="img" aria-label="No.' + no + ' ' + (owned ? s.name : "まだの靴下") + '" xmlns="http://www.w3.org/2000/svg">' +
       '<defs><clipPath id="sc' + uid + '"><path d="' + body + '"/></clipPath>' + patternSVG(s.pattern, uid, deep) + grad + '</defs>' +
       '<ellipse cx="52" cy="108" rx="30" ry="5" fill="#4A3B32" opacity=".10"/>' +
       '<path d="' + body + '" fill="' + base + '"/>' +
-      (owned ? '<g clip-path="url(#sc' + uid + ')"><rect x="20" y="12" width="80" height="96" fill="url(#sp' + uid + ')"/>' +
+      (owned ? '<g clip-path="url(#sc' + uid + ')"><rect x="20" y="' + (s.initial ? 6 : 12) + '" width="80" height="' + (s.initial ? 102 : 96) + '" fill="url(#sp' + uid + ')"/>' +
         (s.initial ? "" :
         // かかと・つま先の切り替え(現代風カラーブロック)。無地イニシャルは付けない
         '<path d="M31 84 q9 9 21 8 l-3 9 H48 q-17 0 -17 -17Z" fill="' + deep + '" opacity=".50"/>' +
         '<path d="M69 71 l13 8 q8 5 5.5 13 q-2 7 -11 8.5 q2 -15 -7.5 -29.5Z" fill="#FFF9EE" opacity=".85"/>') +
-        '<rect x="20" y="12" width="80" height="96" fill="url(#sg' + uid + ')"/>' +
+        '<rect x="20" y="' + (s.initial ? 6 : 12) + '" width="80" height="' + (s.initial ? 102 : 96) + '" fill="url(#sg' + uid + ')"/>' +
         (s.initial ? "" :
         // リブ編み風の細い縦ライン。無地イニシャルは付けない
         '<path d="M38 24 v58 M46 24 v62 M54 24 v52" stroke="#ffffff" stroke-width="1.6" opacity=".28" fill="none"/>') +
         '</g>' : "") +
       '<path d="' + body + '" fill="none" stroke="' + outline + '" stroke-width="2.2" stroke-linejoin="round"/>' +
-      // 履き口: リブ + 細い2本ライン
-      '<rect x="28" y="7" width="36" height="15" rx="6" fill="' + (owned ? (s.initial ? base : "#FFFBF2") : "#E9DEC9") + '" stroke="' + outline + '" stroke-width="2.2"/>' +
-      (owned && s.initial ? "" :
+      // 履き口: リブ + 細い2本ライン。無地イニシャルは履き口自体を作らない
+      (s.initial ? "" :
+      '<rect x="28" y="7" width="36" height="15" rx="6" fill="' + (owned ? "#FFFBF2" : "#E9DEC9") + '" stroke="' + outline + '" stroke-width="2.2"/>' +
       '<path d="M35 9 v11 M42 9 v11 M49 9 v11 M56 9 v11" stroke="' + deep + '" stroke-width="1.7" opacity=".45"/>' +
       '<path d="M29.5 18.5 h33" stroke="' + deep + '" stroke-width="2" opacity=".75"/>' +
       '<path d="M29.5 21.5 h33" stroke="' + deep + '" stroke-width="1.1" opacity=".45"/>') +
       (owned
         ? (s.initial
-          // 無地+イニシャル: ワッペンなし、刺繍の文字だけ(細いライン2本でかっこよく)
+          // 無地+イニシャル: ワッペンなし、刺繍の文字だけ
           ? (function (ink) {
               // 無地に小さいイニシャルだけ(刺繍風・控えめ、ラインなし)
-              return '<text x="46" y="44" text-anchor="middle" font-family="Georgia, \'Times New Roman\', serif" font-size="13" font-weight="bold" fill="' + ink + '" opacity=".9">' + s.initial + '</text>';
+              return '<text x="46" y="40" text-anchor="middle" font-family="Georgia, \'Times New Roman\', serif" font-size="13" font-weight="bold" fill="' + ink + '" opacity=".9">' + s.initial + '</text>';
             })([1, 4, 5, 8].indexOf(s.colorIndex) >= 0 ? deep : "#FFFBF2")
           : '<circle cx="46" cy="40" r="11" fill="#FFFBF2" opacity=".55"/>' + charmSVG(s.charm, 46, 40, deep))
         : '<text x="46" y="50" text-anchor="middle" font-size="22" font-weight="bold" fill="#A08B6E">?</text>') +
