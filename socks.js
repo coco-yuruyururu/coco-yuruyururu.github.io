@@ -9,8 +9,8 @@
     ["くすみブルー", "#87A3BC", "#5B7A96"], ["ブラウン", "#A17D66", "#73543F"],
     ["ベリー", "#E0B6C7", "#B57E97"], ["チャコール", "#5D6167", "#3A3E43"]
   ];
-  var PATTERNS = ["水玉", "しましま", "ハート", "星", "チェック", "無地"];
-  var CHARMS = ["おさかな", "リボン", "お花", "肉球", "イニシャル"];
+  var PATTERNS = ["水玉", "しましま", "ハート", "星", "チェック", "無地", "モコいっぱい"];
+  var CHARMS = ["おさかな", "リボン", "お花", "肉球", "イニシャル", "英語文字", "モコ"];
   var TOTAL = 200;
   // 無地+イニシャルだけのかっこいい靴下(2026-12-18追加)。10足に1足、No.14から。
   // [色index, イニシャル] C=Coco、M=Moko(筆記体の刺繍文字)。落ち着いた色中心、色+文字の組み合わせは全部違う。
@@ -22,6 +22,23 @@
     164: [6, "M"], 174: [1, "M"], 184: [8, "C"], 194: [5, "M"]
   };
 
+  // 英語文字刺繍のかっこいい靴下(2026-12-18追加)。無地にココらしい一言、落ち着いた色中心。
+  // [色index, 名前用フレーズ, 刺繍の行分け]
+  var PHRASE_SOCKS = {
+    17: [0, "What's for snack today?", ["What's for", "snack", "today?"]],
+    37: [2, "Lucky day", ["Lucky", "day"]],
+    57: [3, "Time for a nap", ["Time for", "a nap"]],
+    77: [9, "Fish, please", ["Fish,", "please"]],
+    97: [7, "Snack time", ["Snack", "time"]],
+    117: [6, "Soft and happy", ["Soft and", "happy"]],
+    137: [4, "Good morning", ["Good", "morning"]],
+    157: [5, "Sweet dreams", ["Sweet", "dreams"]],
+    177: [8, "Be happy", ["Be", "happy"]],
+    197: [1, "Purr purr", ["Purr", "purr"]]
+  };
+  // モコいっぱい柄(2026-12-18追加)。小さいモコが並ぶ柄、色は全部違う。
+  var MOKO_SOCKS = { 27: 0, 47: 6, 67: 2, 87: 9, 107: 3, 127: 5, 147: 4, 167: 8, 187: 7 };
+
   function sockInfo(no) {
     var i = no - 1;
     // 並び順: 連続する日は色・柄・飾りの全部が変わる(色だけ変えるのは無し、2026-12-17)。
@@ -31,14 +48,18 @@
     var ci = (r + 2 * q) % 10, p = (r + q) % 5, ch = (r + q) % 4;
     if (no === 2) { ci = 1; p = 0; ch = 0; }
     if (no === 40) { ci = 1; p = 1; ch = 1; }
-    var initial = null;
+    var initial = null, phrase = null, moko = false;
     if (INITIAL_SOCKS[no]) { ci = INITIAL_SOCKS[no][0]; p = 5; ch = 4; initial = INITIAL_SOCKS[no][1]; }
+    if (PHRASE_SOCKS[no]) { ci = PHRASE_SOCKS[no][0]; p = 5; ch = 5; phrase = PHRASE_SOCKS[no]; }
+    if (MOKO_SOCKS[no] !== undefined) { ci = MOKO_SOCKS[no]; p = 6; ch = 6; moko = true; }
     var c = COLORS[ci];
-    var name = c[0] + PATTERNS[p] + "・" + CHARMS[ch] + (initial ? (initial === "C" ? "Coco" : "Moko") : "");
+    var name = moko ? c[0] + "モコいっぱい"
+      : phrase ? c[0] + "無地・" + phrase[1]
+      : c[0] + PATTERNS[p] + "・" + CHARMS[ch] + (initial ? (initial === "C" ? "Coco" : "Moko") : "");
     if (no === 50) name = "特別なさくら靴下";
     if (no === 100) name = "金の靴下";
     if (no === 200) name = "記念の虹色靴下";
-    return { no: no, name: name, base: c[1], deep: c[2], pattern: p, charm: ch, initial: initial, colorIndex: ci };
+    return { no: no, name: name, base: c[1], deep: c[2], pattern: p, charm: ch, initial: initial, phrase: phrase, moko: moko, colorIndex: ci };
   }
 
   function charmSVG(ch, x, y, color) {
@@ -76,6 +97,39 @@
       '<g transform="' + gl.t + '"><path d="' + gl.d + '" fill="' + ink + '"/></g></g>';
   }
 
+  function phraseSVG(phrase, ink) {
+    // Tabio風: 無地に手書き風の英語刺繍。少し傾けて、影で刺繍らしく。
+    var lines = phrase[2], y0 = 46 - (lines.length - 1) * 5;
+    var texts = lines.map(function (line, i) {
+      var fit = line.length > 6 ? ' textLength="24" lengthAdjust="spacingAndGlyphs"' : "";
+      return '<text x="46" y="' + (y0 + i * 10) + '" text-anchor="middle" font-size="7.4" font-weight="700" letter-spacing=".2"' + fit + '>' + line + '</text>';
+    }).join("");
+    return '<g transform="rotate(-4 46 44)" font-family="\'Segoe Print\',\'Bradley Hand\',\'Comic Sans MS\',cursive">' +
+      '<g transform="translate(.35 .4)" fill="#2E2A26" opacity=".22">' + texts + '</g>' +
+      '<g fill="' + ink + '">' + texts + '</g></g>';
+  }
+
+  function miniMokoSVG(x, y, flip) {
+    // いつものモコ: 丸いピンクおさかな、点目2つ+小さい笑顔+ピンクほっぺ、白水玉、淡ピンクベレー帽
+    return '<g transform="translate(' + x + ',' + y + ') scale(' + (flip ? -0.62 : 0.62) + ',0.62)">' +
+      '<path d="M8 0 L17 -6 Q19 0 17 6Z" fill="#F4A9BE" stroke="#C96F88" stroke-width="1.4" stroke-linejoin="round"/>' +
+      '<ellipse cx="0" cy="0" rx="11" ry="9.5" fill="#F7B8C8" stroke="#C96F88" stroke-width="1.4"/>' +
+      '<circle cx="-6" cy="4.5" r="1.5" fill="#FFF9EE"/><circle cx="3" cy="6" r="1.2" fill="#FFF9EE"/><circle cx="6.5" cy="-4" r="1.1" fill="#FFF9EE"/>' +
+      '<ellipse cx="-2" cy="-8.6" rx="7" ry="3" fill="#F6D3DA" stroke="#C96F88" stroke-width="1.1" transform="rotate(-10 -2 -8.6)"/>' +
+      '<circle cx="4.6" cy="-9.6" r="1.7" fill="#E58CA4"/>' +
+      '<circle cx="-4.6" cy="-1.4" r="1.25" fill="#4A3B32"/><circle cx="1.8" cy="-1.4" r="1.25" fill="#4A3B32"/>' +
+      '<path d="M-2.6 1.6 Q-1.4 3 -.2 1.6" fill="none" stroke="#4A3B32" stroke-width="1.1" stroke-linecap="round"/>' +
+      '<ellipse cx="-7.4" cy="1.8" rx="2.1" ry="1.3" fill="#F28BA8" opacity=".75"/><ellipse cx="4.8" cy="1.8" rx="2.1" ry="1.3" fill="#F28BA8" opacity=".75"/></g>';
+  }
+
+  function mokoPatternSVG() {
+    var out = "", rows = [[29, [39, 55]], [45, [47, 63]], [61, [39, 55, 71]], [77, [47, 63, 79]], [93, [55, 71]]];
+    rows.forEach(function (row, r) {
+      row[1].forEach(function (x, i) { out += miniMokoSVG(x, row[0], (r + i) % 2 === 1); });
+    });
+    return out;
+  }
+
   function sockSVG(no, uid, owned) {
     var s = sockInfo(no);
     var base = s.base, deep = s.deep;
@@ -102,8 +156,9 @@
       '<ellipse cx="52" cy="108" rx="30" ry="5" fill="#4A3B32" opacity=".10"/>' +
       '<path d="' + body + '" fill="' + base + '"/>' +
       (owned ? '<g clip-path="url(#sc' + uid + ')"><rect x="20" y="' + (s.initial ? 6 : 12) + '" width="80" height="' + (s.initial ? 102 : 96) + '" fill="url(#sp' + uid + ')"/>' +
-        (s.initial ? "" :
-        // かかと・つま先の切り替え(現代風カラーブロック)。無地イニシャルは付けない
+        (s.moko ? mokoPatternSVG() : "") +
+        (s.initial || s.phrase || s.moko ? "" :
+        // かかと・つま先の切り替え(現代風カラーブロック)。無地イニシャル・英語文字・モコいっぱいは付けない
         '<path d="M31 84 q9 9 21 8 l-3 9 H48 q-17 0 -17 -17Z" fill="' + deep + '" opacity=".50"/>' +
         '<path d="M69 71 l13 8 q8 5 5.5 13 q-2 7 -11 8.5 q2 -15 -7.5 -29.5Z" fill="#FFF9EE" opacity=".85"/>') +
         '<rect x="20" y="' + (s.initial ? 6 : 12) + '" width="80" height="' + (s.initial ? 102 : 96) + '" fill="url(#sg' + uid + ')"/>' +
@@ -124,7 +179,12 @@
           ? initialSVG(s.initial,
               [1, 4, 5, 8].indexOf(s.colorIndex) >= 0 ? deep : "#F8F0DE",
               [1, 4, 5, 8].indexOf(s.colorIndex) >= 0 ? "#FFFFFF" : "#2E2A26")
-          : '<circle cx="46" cy="40" r="11" fill="#FFFBF2" opacity=".55"/>' + charmSVG(s.charm, 46, 40, deep))
+          : s.phrase
+            // 無地+英語文字刺繍: 濃い色は金・生成り、淡い色は濃い文字
+            ? phraseSVG(s.phrase, [0, 3, 7, 9].indexOf(s.colorIndex) >= 0 ? "#E3B341" : s.colorIndex === 6 ? "#FFF3D6" : deep)
+            : s.moko
+              ? "" // モコいっぱい柄そのものが飾り
+              : '<circle cx="46" cy="40" r="11" fill="#FFFBF2" opacity=".55"/>' + charmSVG(s.charm, 46, 40, deep))
         : '<text x="46" y="50" text-anchor="middle" font-size="22" font-weight="bold" fill="#A08B6E">?</text>') +
       (owned && no === 100 ? '<path d="M35 1 l5 6 6-8 6 8 5-6 -1.8 8 H36.8Z" fill="#B9923F"/>' : "") +
       '</svg>';
