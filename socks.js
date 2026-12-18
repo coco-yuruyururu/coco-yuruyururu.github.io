@@ -85,26 +85,28 @@
       '<ellipse cx="52" cy="108" rx="30" ry="5" fill="#4A3B32" opacity=".10"/>' +
       '<path d="' + body + '" fill="' + base + '"/>' +
       (owned ? '<g clip-path="url(#sc' + uid + ')"><rect x="20" y="12" width="80" height="96" fill="url(#sp' + uid + ')"/>' +
-        // かかと・つま先の切り替え(現代風カラーブロック)
+        (s.initial ? "" :
+        // かかと・つま先の切り替え(現代風カラーブロック)。無地イニシャルは付けない
         '<path d="M31 84 q9 9 21 8 l-3 9 H48 q-17 0 -17 -17Z" fill="' + deep + '" opacity=".50"/>' +
-        '<path d="M69 71 l13 8 q8 5 5.5 13 q-2 7 -11 8.5 q2 -15 -7.5 -29.5Z" fill="#FFF9EE" opacity=".85"/>' +
+        '<path d="M69 71 l13 8 q8 5 5.5 13 q-2 7 -11 8.5 q2 -15 -7.5 -29.5Z" fill="#FFF9EE" opacity=".85"/>') +
         '<rect x="20" y="12" width="80" height="96" fill="url(#sg' + uid + ')"/>' +
-        // リブ編み風の細い縦ライン
-        '<path d="M38 24 v58 M46 24 v62 M54 24 v52" stroke="#ffffff" stroke-width="1.6" opacity=".28" fill="none"/>' +
+        (s.initial ? "" :
+        // リブ編み風の細い縦ライン。無地イニシャルは付けない
+        '<path d="M38 24 v58 M46 24 v62 M54 24 v52" stroke="#ffffff" stroke-width="1.6" opacity=".28" fill="none"/>') +
         '</g>' : "") +
       '<path d="' + body + '" fill="none" stroke="' + outline + '" stroke-width="2.2" stroke-linejoin="round"/>' +
       // 履き口: リブ + 細い2本ライン
-      '<rect x="28" y="7" width="36" height="15" rx="6" fill="' + (owned ? "#FFFBF2" : "#E9DEC9") + '" stroke="' + outline + '" stroke-width="2.2"/>' +
+      '<rect x="28" y="7" width="36" height="15" rx="6" fill="' + (owned ? (s.initial ? base : "#FFFBF2") : "#E9DEC9") + '" stroke="' + outline + '" stroke-width="2.2"/>' +
+      (owned && s.initial ? "" :
       '<path d="M35 9 v11 M42 9 v11 M49 9 v11 M56 9 v11" stroke="' + deep + '" stroke-width="1.7" opacity=".45"/>' +
       '<path d="M29.5 18.5 h33" stroke="' + deep + '" stroke-width="2" opacity=".75"/>' +
-      '<path d="M29.5 21.5 h33" stroke="' + deep + '" stroke-width="1.1" opacity=".45"/>' +
+      '<path d="M29.5 21.5 h33" stroke="' + deep + '" stroke-width="1.1" opacity=".45"/>') +
       (owned
         ? (s.initial
           // 無地+イニシャル: ワッペンなし、刺繍の文字だけ(細いライン2本でかっこよく)
           ? (function (ink) {
-              return '<text x="46" y="47" text-anchor="middle" font-family="Georgia, \'Times New Roman\', serif" font-size="21" font-weight="bold" letter-spacing="1" fill="' + ink + '">' + s.initial + '</text>' +
-                '<path d="M37 52 h18" stroke="' + ink + '" stroke-width="1.4" opacity=".8"/>' +
-                '<path d="M40 55.5 h12" stroke="' + ink + '" stroke-width="1" opacity=".55"/>';
+              // 無地に小さいイニシャルだけ(刺繍風・控えめ、ラインなし)
+              return '<text x="46" y="44" text-anchor="middle" font-family="Georgia, \'Times New Roman\', serif" font-size="13" font-weight="bold" fill="' + ink + '" opacity=".9">' + s.initial + '</text>';
             })([1, 4, 5, 8].indexOf(s.colorIndex) >= 0 ? deep : "#FFFBF2")
           : '<circle cx="46" cy="40" r="11" fill="#FFFBF2" opacity=".55"/>' + charmSVG(s.charm, 46, 40, deep))
         : '<text x="46" y="50" text-anchor="middle" font-size="22" font-weight="bold" fill="#A08B6E">?</text>') +
