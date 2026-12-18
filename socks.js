@@ -62,6 +62,19 @@
     return '<pattern id="sp' + uid + '" width="' + w + '" height="' + h + '" patternUnits="userSpaceOnUse">' + inner + '</pattern>';
   }
 
+  // イニシャル字形: Noto Serif Display Medium Italic(Didone系)の輪郭パス。
+  // 端末フォントに依存せず、どこでも同じ洗練された刺繍文字になる。
+  var INITIAL_GLYPHS = {
+    C: { t: "translate(38.77 41.80) scale(0.01973 -0.01973)", d: "M345 -10Q211 -10 136 60Q62 131 62 264Q62 347 89 428Q116 510 170 577Q223 644 300 684Q378 725 479 725Q573 725 622 694Q671 664 671 613Q671 574 642 552Q612 531 566 531Q566 563 565 596Q564 628 556 655Q548 682 528 698Q508 715 472 715Q421 715 378 688Q334 661 298 614Q263 568 238 508Q213 448 200 381Q187 314 187 248Q187 1 361 1Q412 1 446 20Q479 38 501 72Q523 106 540 151Q561 143 561 118Q561 90 538 60Q515 30 467 10Q419 -10 345 -10Z" },
+    M: { t: "translate(36.05 42.00) scale(0.02031 -0.02031)", d: "M-21 0 -19 10H0Q40 10 72 21Q105 32 116 75L235 636Q240 655 240 666Q240 690 214 697Q187 704 146 704H127L129 714H353L466 119L807 714H1001L999 704H986Q953 704 926 692Q899 680 890 635L771 77Q770 70 768 62Q767 53 767 48Q767 24 788 17Q808 10 839 10H852L850 0H563L565 10H571Q606 10 628 21Q650 32 658 72L782 650L410 0H376L251 663L127 77Q123 62 123 50Q123 24 150 17Q176 10 220 10H232L230 0Z" }
+  };
+  function initialSVG(letter, ink, shadow) {
+    var gl = INITIAL_GLYPHS[letter];
+    // 刺繍らしい控えめな影を下にずらして重ねる
+    return '<g transform="translate(.45 .6)"><g transform="' + gl.t + '"><path d="' + gl.d + '" fill="' + shadow + '" opacity=".22"/></g></g>' +
+      '<g transform="' + gl.t + '"><path d="' + gl.d + '" fill="' + ink + '"/></g>';
+  }
+
   function sockSVG(no, uid, owned) {
     var s = sockInfo(no);
     var base = s.base, deep = s.deep;
@@ -107,10 +120,9 @@
       (owned
         ? (s.initial
           // 無地+イニシャル: ワッペンなし、刺繍の文字だけ
-          ? (function (ink) {
-              // 無地に小さいイニシャルだけ(刺繍風・控えめ、ラインなし)
-              return '<text x="46" y="40" text-anchor="middle" font-family="Georgia, \'Times New Roman\', serif" font-size="13" font-weight="bold" fill="' + ink + '" opacity=".9">' + s.initial + '</text>';
-            })([1, 4, 5, 8].indexOf(s.colorIndex) >= 0 ? deep : "#FFFBF2")
+          ? initialSVG(s.initial,
+              [1, 4, 5, 8].indexOf(s.colorIndex) >= 0 ? deep : "#F8F0DE",
+              [1, 4, 5, 8].indexOf(s.colorIndex) >= 0 ? "#FFFFFF" : "#2E2A26")
           : '<circle cx="46" cy="40" r="11" fill="#FFFBF2" opacity=".55"/>' + charmSVG(s.charm, 46, 40, deep))
         : '<text x="46" y="50" text-anchor="middle" font-size="22" font-weight="bold" fill="#A08B6E">?</text>') +
       (owned && no === 100 ? '<path d="M35 1 l5 6 6-8 6 8 5-6 -1.8 8 H36.8Z" fill="#B9923F"/>' : "") +
