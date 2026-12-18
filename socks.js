@@ -9,9 +9,18 @@
     ["くすみブルー", "#87A3BC", "#5B7A96"], ["ブラウン", "#A17D66", "#73543F"],
     ["ベリー", "#E0B6C7", "#B57E97"], ["チャコール", "#5D6167", "#3A3E43"]
   ];
-  var PATTERNS = ["水玉", "しましま", "ハート", "星", "チェック"];
-  var CHARMS = ["おさかな", "リボン", "お花", "肉球"];
+  var PATTERNS = ["水玉", "しましま", "ハート", "星", "チェック", "無地"];
+  var CHARMS = ["おさかな", "リボン", "お花", "肉球", "イニシャル"];
   var TOTAL = 200;
+  // 無地+イニシャルだけのかっこいい靴下(2026-12-18追加)。10足に1足、No.14から。
+  // [色index, イニシャル] C=ココ、M=モコ。落ち着いた色中心、色+文字の組み合わせは全部違う。
+  // No.1〜13(今日まで含む)と特別なNo.50・100・200は今までのまま。
+  var INITIAL_SOCKS = {
+    14: [0, "C"], 24: [9, "C"], 34: [2, "C"], 44: [3, "C"], 54: [7, "C"],
+    64: [6, "C"], 74: [4, "C"], 84: [9, "M"], 94: [3, "M"], 104: [0, "M"],
+    114: [7, "M"], 124: [2, "M"], 134: [1, "C"], 144: [4, "M"], 154: [5, "C"],
+    164: [6, "M"], 174: [1, "M"], 184: [8, "C"], 194: [5, "M"]
+  };
 
   function sockInfo(no) {
     var i = no - 1;
@@ -22,12 +31,14 @@
     var ci = (r + 2 * q) % 10, p = (r + q) % 5, ch = (r + q) % 4;
     if (no === 2) { ci = 1; p = 0; ch = 0; }
     if (no === 40) { ci = 1; p = 1; ch = 1; }
+    var initial = null;
+    if (INITIAL_SOCKS[no]) { ci = INITIAL_SOCKS[no][0]; p = 5; ch = 4; initial = INITIAL_SOCKS[no][1]; }
     var c = COLORS[ci];
-    var name = c[0] + PATTERNS[p] + "・" + CHARMS[ch];
+    var name = c[0] + PATTERNS[p] + "・" + CHARMS[ch] + (initial || "");
     if (no === 50) name = "特別なさくら靴下";
     if (no === 100) name = "金の靴下";
     if (no === 200) name = "記念の虹色靴下";
-    return { no: no, name: name, base: c[1], deep: c[2], pattern: p, charm: ch };
+    return { no: no, name: name, base: c[1], deep: c[2], pattern: p, charm: ch, initial: initial, colorIndex: ci };
   }
 
   function charmSVG(ch, x, y, color) {
@@ -87,7 +98,16 @@
       '<path d="M35 9 v11 M42 9 v11 M49 9 v11 M56 9 v11" stroke="' + deep + '" stroke-width="1.7" opacity=".45"/>' +
       '<path d="M29.5 18.5 h33" stroke="' + deep + '" stroke-width="2" opacity=".75"/>' +
       '<path d="M29.5 21.5 h33" stroke="' + deep + '" stroke-width="1.1" opacity=".45"/>' +
-      (owned ? '<circle cx="46" cy="40" r="11" fill="#FFFBF2" opacity=".55"/>' + charmSVG(s.charm, 46, 40, deep) : '<text x="46" y="50" text-anchor="middle" font-size="22" font-weight="bold" fill="#A08B6E">?</text>') +
+      (owned
+        ? (s.initial
+          // 無地+イニシャル: ワッペンなし、刺繍の文字だけ(細いライン2本でかっこよく)
+          ? (function (ink) {
+              return '<text x="46" y="47" text-anchor="middle" font-family="Georgia, \'Times New Roman\', serif" font-size="21" font-weight="bold" letter-spacing="1" fill="' + ink + '">' + s.initial + '</text>' +
+                '<path d="M37 52 h18" stroke="' + ink + '" stroke-width="1.4" opacity=".8"/>' +
+                '<path d="M40 55.5 h12" stroke="' + ink + '" stroke-width="1" opacity=".55"/>';
+            })([1, 4, 5, 8].indexOf(s.colorIndex) >= 0 ? deep : "#FFFBF2")
+          : '<circle cx="46" cy="40" r="11" fill="#FFFBF2" opacity=".55"/>' + charmSVG(s.charm, 46, 40, deep))
+        : '<text x="46" y="50" text-anchor="middle" font-size="22" font-weight="bold" fill="#A08B6E">?</text>') +
       (owned && no === 100 ? '<path d="M35 1 l5 6 6-8 6 8 5-6 -1.8 8 H36.8Z" fill="#B9923F"/>' : "") +
       '</svg>';
   }
