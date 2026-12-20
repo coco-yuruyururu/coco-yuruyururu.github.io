@@ -9,8 +9,8 @@
     ["くすみブルー", "#87A3BC", "#5B7A96"], ["ブラウン", "#A17D66", "#73543F"],
     ["ベリー", "#E0B6C7", "#B57E97"], ["チャコール", "#5D6167", "#3A3E43"]
   ];
-  var PATTERNS = ["水玉", "しましま", "ハート", "星", "チェック", "無地", "モコいっぱい"];
-  var CHARMS = ["おさかな", "リボン", "お花", "肉球", "イニシャル", "英語文字", "モコ"];
+  var PATTERNS = ["水玉", "しましま", "ハート", "星", "チェック", "無地", "モコいっぱい", "斜め切り替えペア", "夕焼けグラデーション", "星空・流れ星", "波のうねり", "幾何学アート", "半分チェック切り替え", "かかとだけベリー", "つま先にじみピンク", "流れるライン", "大きなモコ横切り", "おさかなの群れ", "斜めに流れる文字"];
+  var CHARMS = ["おさかな", "リボン", "お花", "肉球", "イニシャル", "英語文字", "モコ", "アート"];
   var TOTAL = 200;
   // 無地+イニシャルだけのかっこいい靴下(2026-12-18追加)。10足に1足、No.14から。
   // [色index, イニシャル] C=Coco、M=Moko(筆記体の刺繍文字)。落ち着いた色中心、色+文字の組み合わせは全部違う。
@@ -39,6 +39,23 @@
   // モコいっぱい柄(2026-12-18追加)。小さいモコが並ぶ柄、色は全部違う。
   var MOKO_SOCKS = { 27: 0, 47: 6, 67: 2, 87: 9, 107: 3, 127: 5, 147: 4, 167: 8, 187: 7 };
 
+  // 意外なデザイン12種類(2026-12-20、ゆ〜承認)。ワンポイント以外のお洒落でカッコいい靴下。
+  // [種類1〜12, 色index, 名前]。間隔を空けて散らし、前後の色と重ならない配置。
+  var UNUSUAL_SOCKS = {
+    11: [1, 0, "ネイビー×ベージュ斜め切り替えペア"],
+    28: [2, 8, "夕焼けグラデーション"],
+    43: [3, 0, "ネイビー星空・流れ星"],
+    59: [4, 6, "くすみブルー波のうねり"],
+    72: [5, 9, "チャコール幾何学アート"],
+    88: [6, 3, "オリーブ半分チェック切り替え"],
+    103: [7, 2, "グレーかかとだけベリー"],
+    119: [8, 4, "ベージュつま先にじみピンク"],
+    133: [9, 7, "ブラウン流れるライン"],
+    148: [10, 1, "さくら大きなモコ横切り"],
+    166: [11, 6, "くすみブルーおさかなの群れ"],
+    183: [12, 5, "ラベンダー斜めに流れる文字"]
+  };
+
   function sockInfo(no) {
     var i = no - 1;
     // 並び順: 連続する日は色・柄・飾りの全部が変わる(色だけ変えるのは無し、2026-12-17)。
@@ -48,12 +65,14 @@
     var ci = (r + 2 * q) % 10, p = (r + q) % 5, ch = (r + q) % 4;
     if (no === 2) { ci = 1; p = 0; ch = 0; }
     if (no === 40) { ci = 1; p = 1; ch = 1; }
-    var initial = null, phrase = null, moko = false;
+    var initial = null, phrase = null, moko = false, unusual = 0;
     if (INITIAL_SOCKS[no]) { ci = INITIAL_SOCKS[no][0]; p = 5; ch = 4; initial = INITIAL_SOCKS[no][1]; }
     if (PHRASE_SOCKS[no]) { ci = PHRASE_SOCKS[no][0]; p = 5; ch = 5; phrase = PHRASE_SOCKS[no]; }
     if (MOKO_SOCKS[no] !== undefined) { ci = MOKO_SOCKS[no]; p = 6; ch = 6; moko = true; }
+    if (UNUSUAL_SOCKS[no]) { unusual = UNUSUAL_SOCKS[no][0]; ci = UNUSUAL_SOCKS[no][1]; p = 6 + unusual; ch = 7; }
     var c = COLORS[ci];
-    var name = moko ? c[0] + "モコいっぱい"
+    var name = unusual ? UNUSUAL_SOCKS[no][2]
+      : moko ? c[0] + "モコいっぱい"
       : phrase ? c[0] + "無地・" + phrase[1]
       : c[0] + PATTERNS[p] + "・" + CHARMS[ch] + (initial ? (initial === "C" ? "Coco" : "Moko") : "");
     if (no === 50) name = "特別なさくら靴下";
@@ -63,7 +82,7 @@
     // 集めたNo.1〜3と特別なNo.50・100・200は今までの履き口ありのまま。
     // それ以外は5の倍数だけ履き口ありで、残り157足は帯なしのすーっとした形。
     var sleek = no > 3 && no !== 50 && no !== 100 && no !== 200 && no % 5 !== 0;
-    return { no: no, name: name, base: c[1], deep: c[2], pattern: p, charm: ch, initial: initial, phrase: phrase, moko: moko, colorIndex: ci, sleek: sleek };
+    return { no: no, name: name, base: c[1], deep: c[2], pattern: p, charm: ch, initial: initial, phrase: phrase, moko: moko, unusual: unusual, colorIndex: ci, sleek: sleek };
   }
 
   function charmSVG(ch, x, y, color) {
@@ -138,6 +157,95 @@
     return out;
   }
 
+
+  function unusualDefs(kind, uid) {
+    var d = "";
+    if (kind === 2) d = '<linearGradient id="uu' + uid + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3E4A6B"/><stop offset=".38" stop-color="#8E7BA8"/><stop offset=".68" stop-color="#E8A0A8"/><stop offset="1" stop-color="#F2C894"/></linearGradient>';
+    if (kind === 3) d = '<linearGradient id="uu' + uid + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#232C47"/><stop offset="1" stop-color="#46536E"/></linearGradient>';
+    if (kind === 6) d = '<pattern id="uu' + uid + '" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="#939B78"/><rect width="7" height="7" fill="#FFF9EE" opacity=".55"/><rect x="7" y="7" width="7" height="7" fill="#FFF9EE" opacity=".55"/></pattern>';
+    if (kind === 8) d = '<radialGradient id="uu' + uid + '" cx=".82" cy=".86" r=".55"><stop offset="0" stop-color="#E87A90" stop-opacity=".85"/><stop offset=".55" stop-color="#E8A0A8" stop-opacity=".45"/><stop offset="1" stop-color="#E8A0A8" stop-opacity="0"/></radialGradient><radialGradient id="uv' + uid + '" cx=".3" cy=".12" r=".45"><stop offset="0" stop-color="#87A3BC" stop-opacity=".55"/><stop offset="1" stop-color="#87A3BC" stop-opacity="0"/></radialGradient>';
+    if (kind === 11) d = '<linearGradient id="uu' + uid + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#87A3BC"/><stop offset="1" stop-color="#46617E"/></linearGradient>';
+    return d;
+  }
+
+  function unusualSVG(kind, uid, body) {
+    var out = "";
+    if (kind === 1) {
+      // 左右非対称ペア: 小さい2足を並べる(右は反転)
+      var mini = function (tx, flip, c1, c2, id) {
+        return '<clipPath id="up' + uid + id + '"><path d="' + body + '"/></clipPath>' +
+          '<g transform="translate(' + tx + ' 16) scale(' + (flip ? -0.74 : 0.74) + ' 0.74)">' +
+          '<path d="' + body + '" fill="' + c1 + '"/>' +
+          '<g clip-path="url(#up' + uid + id + ')"><polygon points="20,86 100,38 100,120 20,120" fill="' + c2 + '"/>' +
+          '<path d="M20 86 L100 38" stroke="#E87A90" stroke-width="2.4"/></g>' +
+          '<path d="' + body + '" fill="none" stroke="#7A6655" stroke-width="3" stroke-linejoin="round"/></g>';
+      };
+      return mini(-14, false, "#46536E", "#DBC7A8", "a") + mini(114, true, "#DBC7A8", "#46536E", "b");
+    }
+    if (kind === 2) {
+      out = '<rect x="20" y="0" width="80" height="120" fill="url(#uu' + uid + ')"/>' +
+        '<circle cx="68" cy="88" r="11" fill="#FFF3D6" opacity=".92"/>' +
+        '<path d="M28 94 h58 M28 99 h58" stroke="#ffffff" stroke-width="1.6" opacity=".55"/>';
+    } else if (kind === 3) {
+      var stars = [[38,18],[48,30],[56,16],[42,48],[54,58],[36,70],[50,82],[44,96],[58,44],[34,34],[60,72],[40,60]];
+      out = '<rect x="20" y="0" width="80" height="120" fill="url(#uu' + uid + ')"/>' +
+        stars.map(function (pt) { return '<circle cx="' + pt[0] + '" cy="' + pt[1] + '" r="1.1" fill="#FFFAE6"/>'; }).join("") +
+        '<path d="M38 42 L66 28" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/><path d="M38 45 L60 34" stroke="#ffffff" stroke-width="1" opacity=".6" stroke-linecap="round"/>' +
+        '<circle cx="67" cy="27" r="2.2" fill="#FFF3C9"/>' +
+        '<circle cx="54" cy="20" r="5" fill="#FFF6DC"/><circle cx="51" cy="18" r="4.6" fill="#2B3650"/>' +
+        '<path d="M44 74 h6 M47 71 v6 M56 90 h6 M59 87 v6" stroke="#FFF3C9" stroke-width="1.2"/>';
+    } else if (kind === 4) {
+      var cols = ["#5B7A96", "#A9C3D4", "#FFF9EE", "#6E8CA8", "#DCEBF2"];
+      for (var i = 0; i < 9; i++) {
+        var y0 = 14 + i * 12, pts = "";
+        for (var x = 24; x <= 96; x += 6) pts += x + "," + (y0 + 4 * Math.sin((x + i * 14) / 16)).toFixed(1) + " ";
+        out += '<polyline points="' + pts + '" fill="none" stroke="' + cols[i % cols.length] + '" stroke-width="' + (i % 2 ? 2.4 : 3.6) + '" opacity=".9"/>';
+      }
+    } else if (kind === 5) {
+      out = '<polygon points="33,9 61,9 47,42" fill="#DBC7A8"/>' +
+        '<circle cx="62" cy="46" r="13" fill="#E0B6C7"/>' +
+        '<rect x="31" y="58" width="26" height="28" fill="#87A3BC"/>' +
+        '<polygon points="57,68 88,88 57,104" fill="#939B78"/>' +
+        '<circle cx="40" cy="98" r="10" fill="#FFF9EE"/>' +
+        '<path d="M31 50 h34" stroke="#E3B341" stroke-width="1.8"/>';
+    } else if (kind === 6) {
+      out = '<rect x="20" y="0" width="80" height="120" fill="url(#uu' + uid + ')"/>' +
+        '<polygon points="20,0 96,0 40,76 40,120 20,120" fill="#939B78"/>' +
+        '<path d="M96 0 L40 76 L40 120" fill="none" stroke="#FFF9EE" stroke-width="1.8"/>';
+    } else if (kind === 7) {
+      out = '<ellipse cx="34" cy="102" rx="24" ry="26" fill="#B57E97"/>' +
+        '<path d="M34 76 a26 26 0 0 1 22 30" fill="none" stroke="#FFF9EE" stroke-width="1.8"/>' +
+        '<path d="M33 20 h28 M33 26 h28" stroke="#ffffff" stroke-width="1.6" opacity=".75"/>';
+    } else if (kind === 8) {
+      out = '<rect x="20" y="0" width="80" height="120" fill="url(#uu' + uid + ')"/><rect x="20" y="0" width="80" height="120" fill="url(#uv' + uid + ')"/>';
+    } else if (kind === 9) {
+      var lineCols = ["#FFF9EE", "#E3B341", "#F3CBD3", "#FFF9EE"];
+      for (var j = 0; j < 4; j++) {
+        var x0 = 38 + j * 7;
+        out += '<path d="M' + x0 + ' 8 C ' + (x0 + 16) + ' 34, ' + (x0 - 8) + ' 58, ' + (x0 + 14) + ' 82 C ' + (x0 + 24) + ' 92, ' + (x0 + 30) + ' 96, ' + (x0 + 38) + ' 100" fill="none" stroke="' + lineCols[j] + '" stroke-width="' + (j % 2 ? 1.5 : 2.2) + '" opacity=".92"/>';
+      }
+    } else if (kind === 10) {
+      out = '<path d="M28 24 h44 M28 40 h44 M28 56 h44 M28 72 h52 M28 88 h58" stroke="#ffffff" stroke-width="1.6" opacity=".5"/>' +
+        '<g transform="translate(-89 -111) scale(2.6)">' + miniMokoSVG(52, 68, false) + '</g>';
+    } else if (kind === 11) {
+      out = '<rect x="20" y="0" width="80" height="120" fill="url(#uu' + uid + ')"/>';
+      for (var r = 0; r < 6; r++) {
+        for (var k = 0; k < 3; k++) {
+          var fx = 40 + k * 17 + (r % 2) * 7, fy = 20 + r * 15, flip = r % 2 === 1;
+          var fill = (r + k) % 3 ? "#FFF9EE" : "#F3CBD3";
+          out += '<g transform="translate(' + fx + ',' + fy + ') scale(' + (flip ? -0.62 : 0.62) + ',0.62)">' +
+            '<path d="M6 0 L13 -5 L13 5Z" fill="' + fill + '"/><ellipse cx="0" cy="0" rx="8" ry="5.6" fill="' + fill + '"/>' +
+            '<circle cx="-3.6" cy="-1" r="1.1" fill="#46617E"/></g>';
+        }
+      }
+      out += '<circle cx="38" cy="34" r="2" fill="none" stroke="#ffffff" opacity=".6"/><circle cx="58" cy="62" r="2.6" fill="none" stroke="#ffffff" opacity=".6"/><circle cx="44" cy="92" r="2" fill="none" stroke="#ffffff" opacity=".6"/>';
+    } else if (kind === 12) {
+      out = '<g transform="rotate(-16 50 58)" font-family="Georgia, \'Times New Roman\', serif" font-style="italic" fill="#5B4A7A">' +
+        '<text x="30" y="34" font-size="17">Coco</text><text x="26" y="60" font-size="17">Moko</text><text x="30" y="86" font-size="17">Coco</text></g>';
+    }
+    return out;
+  }
+
   function sockSVG(no, uid, owned) {
     var s = sockInfo(no);
     var base = s.base, deep = s.deep;
@@ -161,10 +269,10 @@
       : "M31 16 h30 v40 q0 9 8 15 l13 8 q8 5 5.5 13 q-2.5 9 -14 9 H48 q-17 0 -17 -17 Z";
     var outline = owned ? "#7A6655" : "#A08B6E";
     return '<svg viewBox="0 0 100 120" role="img" aria-label="No.' + no + ' ' + (owned ? s.name : "まだの靴下") + '" xmlns="http://www.w3.org/2000/svg">' +
-      '<defs><clipPath id="sc' + uid + '"><path d="' + body + '"/></clipPath>' + patternSVG(s.pattern, uid, deep) + grad + '</defs>' +
+      '<defs><clipPath id="sc' + uid + '"><path d="' + body + '"/></clipPath>' + patternSVG(s.pattern, uid, deep) + grad + (owned && s.unusual ? unusualDefs(s.unusual, uid) : "") + '</defs>' +
       '<ellipse cx="52" cy="108" rx="30" ry="5" fill="#4A3B32" opacity=".10"/>' +
-      '<path d="' + body + '" fill="' + base + '"/>' +
-      (owned ? '<g clip-path="url(#sc' + uid + ')"><rect x="20" y="' + (sleek ? 6 : 12) + '" width="80" height="' + (sleek ? 102 : 96) + '" fill="url(#sp' + uid + ')"/>' +
+      (owned && s.unusual === 1 ? "" : '<path d="' + body + '" fill="' + base + '"/>') +
+      (owned && s.unusual && s.unusual !== 1 ? '<g clip-path="url(#sc' + uid + ')">' + unusualSVG(s.unusual, uid, body) + '<rect x="20" y="6" width="80" height="102" fill="url(#sg' + uid + ')"/></g>' : owned && s.unusual === 1 ? unusualSVG(1, uid, body) : owned ? '<g clip-path="url(#sc' + uid + ')"><rect x="20" y="' + (sleek ? 6 : 12) + '" width="80" height="' + (sleek ? 102 : 96) + '" fill="url(#sp' + uid + ')"/>' +
         (s.moko ? mokoPatternSVG(sleek) : "") +
         (s.initial || s.phrase || s.moko ? "" :
         // かかと・つま先の切り替え(現代風カラーブロック)。無地イニシャル・英語文字・モコいっぱいは付けない
@@ -177,7 +285,7 @@
           ? '<path d="M38 14 v68 M46 14 v72 M54 14 v62" stroke="#ffffff" stroke-width="1.6" opacity=".28" fill="none"/>'
           : '<path d="M38 24 v58 M46 24 v62 M54 24 v52" stroke="#ffffff" stroke-width="1.6" opacity=".28" fill="none"/>')) +
         '</g>' : "") +
-      '<path d="' + body + '" fill="none" stroke="' + outline + '" stroke-width="2.2" stroke-linejoin="round"/>' +
+      (owned && s.unusual === 1 ? "" : '<path d="' + body + '" fill="none" stroke="' + outline + '" stroke-width="2.2" stroke-linejoin="round"/>') +
       // 履き口: リブ + 細い2本ライン。帯なしの形は履き口自体を作らない
       (sleek ? "" :
       '<rect x="28" y="7" width="36" height="15" rx="6" fill="' + (owned ? "#FFFBF2" : "#E9DEC9") + '" stroke="' + outline + '" stroke-width="2.2"/>' +
@@ -185,7 +293,7 @@
       '<path d="M29.5 18.5 h33" stroke="' + deep + '" stroke-width="2" opacity=".75"/>' +
       '<path d="M29.5 21.5 h33" stroke="' + deep + '" stroke-width="1.1" opacity=".45"/>') +
       (owned
-        ? (s.initial
+        ? (s.unusual ? "" : s.initial
           // 無地+筆記体: ワッペンなし、Coco / Moko の刺繍文字だけ
           ? initialSVG(s.initial,
               [1, 4, 5, 8].indexOf(s.colorIndex) >= 0 ? deep : "#F8F0DE",
