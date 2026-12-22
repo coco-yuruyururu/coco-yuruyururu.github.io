@@ -326,7 +326,97 @@
     return { count: count, isNew: isNew, newNo: isNew ? count : null, total: TOTAL };
   }
 
-  var api = { COLORS: COLORS, PATTERNS: PATTERNS, CHARMS: CHARMS, TOTAL: TOTAL, sockInfo: sockInfo, sockSVG: sockSVG, todayKey: todayKey, grant: grant };
+  /* クリスマス限定靴下(2026-12-23、ゆ〜希望「くつした図鑑も明日と明後日は
+     クリスマス仕様の靴下にできる？ クリスマス限定で」)。
+     No.1〜200の順番・1日1足は変えず、別枠のボーナスとして足す。
+     12/24に開くとイブ限定、12/25に開くとクリスマス限定がもらえる。
+     もらった限定靴下は26日以降も図鑑に残る(もらえるのは24・25日だけ)。
+     2足は色・柄・飾りの全部が違う(連続日の約束どおり)。 */
+  var XMAS_SOCKS = {
+    eve:  { kind: "eve",  date: "2026-12-24", label: "12/24 クリスマスイブ限定",
+            name: "イブ限定・ツリーガーランド" },
+    xmas: { kind: "xmas", date: "2026-12-25", label: "12/25 クリスマス限定",
+            name: "クリスマス限定・雪とプレゼント" }
+  };
+
+  function xmasSVG(kind, uid, owned) {
+    var eve = kind === "eve";
+    // イブ: くすみグリーン＋シャンパンゴールドのビーズガーランド＋淡ピンクのリボンとパール
+    // クリスマス: ベリー＋白い雪の結晶＋プレゼントと金の星
+    var base = eve ? "#7FA38C" : "#C96F88";
+    var deep = eve ? "#55755F" : "#9E4A63";
+    if (!owned) { base = "#DDD2BE"; deep = "#B3A487"; }
+    var body = "M33 9 h26 q2 0 2 2 v45 q0 9 8 15 l13 8 q8 5 5.5 13 q-2.5 9 -14 9 H48 q-17 0 -17 -17 V11 q0-2 2-2 Z";
+    var deco = "";
+    if (owned && eve) {
+      deco =
+        '<path d="M31 26q15 8 30 0M31 44q15 8 30 0M31 62q15 8 30 1" fill="none" stroke="#E8C87E" stroke-width="2" stroke-linecap="round" stroke-dasharray="0.1 5"/>' +
+        '<circle cx="38" cy="34" r="3" fill="#F2C4CE"/><circle cx="52" cy="36" r="2.6" fill="#FFF6EC"/>' +
+        '<circle cx="40" cy="53" r="2.6" fill="#FFF6EC"/><circle cx="54" cy="54" r="3" fill="#E8C87E"/>' +
+        '<circle cx="44" cy="71" r="2.6" fill="#F2C4CE"/>' +
+        '<g fill="#EFA9BC"><path d="M46 44l-7-4.5q-2.2 4.5 0 9zM46 44l7-4.5q2.2 4.5 0 9z"/><circle cx="46" cy="44" r="2" fill="#E87A90"/></g>' +
+        '<path d="M46 12l1.8 3.8 4.2.6-3 3 .7 4.1-3.7-2-3.7 2 .7-4.1-3-3 4.2-.6z" fill="#E8C87E"/>' +
+        '<path d="M31 84 q9 9 21 8 l-3 9 H48 q-17 0 -17 -17Z" fill="#55755F" opacity=".55"/>' +
+        '<path d="M69 71 l13 8 q8 5 5.5 13 q-2 7 -11 8.5 q2 -15 -7.5 -29.5Z" fill="#FFF6EC" opacity=".9"/>';
+    } else if (owned) {
+      var flake = function (x, y, r) {
+        var s = '<g stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" opacity=".95">';
+        for (var a = 0; a < 3; a++) {
+          var rad = a * Math.PI / 3, dx = (r * Math.cos(rad)).toFixed(1), dy = (r * Math.sin(rad)).toFixed(1);
+          s += '<path d="M' + (x - dx) + ' ' + (y - dy) + ' L' + (x + dx) + ' ' + (y + dy) + '"/>';
+        }
+        return s + '<circle cx="' + x + '" cy="' + y + '" r="1.4" fill="#FFFFFF" stroke="none"/></g>';
+      };
+      deco =
+        flake(40, 24, 5) + flake(54, 38, 4) + flake(38, 52, 4.4) + flake(56, 62, 3.4) +
+        '<circle cx="50" cy="20" r="1.6" fill="#FFFFFF"/><circle cx="36" cy="38" r="1.4" fill="#FFFFFF"/>' +
+        '<circle cx="58" cy="50" r="1.5" fill="#FFFFFF"/><circle cx="44" cy="66" r="1.4" fill="#FFFFFF"/>' +
+        // プレゼント(淡ピンクの箱＋金のリボン)
+        '<rect x="36" y="76" width="20" height="15" rx="2.5" fill="#F2C4CE"/>' +
+        '<rect x="34.5" y="72" width="23" height="5.5" rx="2.5" fill="#EFA9BC"/>' +
+        '<rect x="44.4" y="72" width="3.2" height="19" fill="#E8C87E"/>' +
+        '<g fill="#E8C87E"><path d="M46 72l-6-5q-1.8 4 .8 6.8zM46 72l6-5q1.8 4-.8 6.8z"/><circle cx="46" cy="72" r="1.9"/></g>' +
+        '<path d="M69 71 l13 8 q8 5 5.5 13 q-2 7 -11 8.5 q2 -15 -7.5 -29.5Z" fill="#FFF6EC" opacity=".9"/>';
+    }
+    return '<svg viewBox="0 0 100 120" role="img" aria-label="' +
+      (owned ? XMAS_SOCKS[kind].name : "クリスマス限定の靴下") + '" xmlns="http://www.w3.org/2000/svg">' +
+      '<defs><clipPath id="xc' + uid + '"><path d="' + body + '"/></clipPath>' +
+      '<linearGradient id="xg' + uid + '" x1="0" y1="0" x2="1" y2="0">' +
+      '<stop offset="0" stop-color="#ffffff" stop-opacity=".38"/><stop offset=".45" stop-color="#ffffff" stop-opacity="0"/>' +
+      '<stop offset="1" stop-color="' + deep + '" stop-opacity=".28"/></linearGradient></defs>' +
+      '<ellipse cx="52" cy="108" rx="30" ry="5" fill="#4A3B32" opacity=".10"/>' +
+      '<path d="' + body + '" fill="' + base + '"/>' +
+      '<g clip-path="url(#xc' + uid + ')">' + deco +
+      '<rect x="20" y="6" width="80" height="102" fill="url(#xg' + uid + ')"/></g>' +
+      '<path d="' + body + '" fill="none" stroke="' + (owned ? "#7A6655" : "#A08B6E") + '" stroke-width="2.2" stroke-linejoin="round"/>' +
+      (owned ? "" : '<text x="46" y="50" text-anchor="middle" font-size="22" font-weight="bold" fill="#A08B6E">?</text>') +
+      '</svg>';
+  }
+
+  function jstTodayKey(now) {
+    now = now || new Date();
+    var jst = new Date(now.getTime() + (9 * 60 + now.getTimezoneOffset()) * 60000);
+    return todayKey(jst);
+  }
+
+  // 24・25日に開いた時だけ、その日の限定靴下を渡す。見本(?xmas=preview)では渡さない。
+  function grantXmas(storage, today, preview) {
+    var owned = [];
+    try { owned = JSON.parse(storage.getItem("cocoXmasSocks2026") || "[]"); } catch (e) { owned = []; }
+    if (!Array.isArray(owned)) owned = [];
+    var isNew = null;
+    if (!preview) {
+      ["eve", "xmas"].forEach(function (kind) {
+        if (XMAS_SOCKS[kind].date === today && owned.indexOf(kind) < 0) {
+          owned.push(kind); isNew = kind;
+        }
+      });
+      if (isNew) storage.setItem("cocoXmasSocks2026", JSON.stringify(owned));
+    }
+    return { owned: owned, isNew: isNew, today: today };
+  }
+
+  var api = { COLORS: COLORS, PATTERNS: PATTERNS, CHARMS: CHARMS, TOTAL: TOTAL, sockInfo: sockInfo, sockSVG: sockSVG, todayKey: todayKey, grant: grant, XMAS_SOCKS: XMAS_SOCKS, xmasSVG: xmasSVG, jstTodayKey: jstTodayKey, grantXmas: grantXmas };
   global.CocoSocks = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;
 })(typeof window !== "undefined" ? window : globalThis);

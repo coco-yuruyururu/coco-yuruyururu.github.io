@@ -40,6 +40,16 @@ h2{font-size:1.25rem;margin-bottom:12px;border-left:8px solid var(--pink);paddin
 .progress{height:18px;background:#F1E2C8;border-radius:999px;overflow:hidden;margin:10px 0 4px}
 .progress i{display:block;height:100%;background:linear-gradient(90deg,var(--pink),var(--pink-deep));border-radius:999px;transition:width .6s}
 .note{font-size:.86rem;color:#8a7663}
+.xmas-box{background:linear-gradient(160deg,#FFF6EC,#FDECEF);border:2px solid #E8C87E;border-radius:18px;padding:16px;margin-top:16px}
+.xmas-box h3{font-size:1.05rem;text-align:center;margin-bottom:4px}
+.xmas-box .xmas-note{text-align:center;margin-bottom:12px}
+.xmas-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:420px;margin:0 auto}
+.xmas-cell{background:#fff;border:2px solid #F3DFC0;border-radius:14px;padding:10px 6px 8px;text-align:center}
+.xmas-cell svg{width:72%;max-width:110px;display:block;margin:0 auto}
+.xmas-cell .lbl{font-size:.72rem;font-weight:bold;color:#C4506E}
+.xmas-cell .nm{font-size:.78rem;font-weight:bold;line-height:1.4}
+.xmas-cell.locked{background:#FBF3E2}
+.xmas-cell.locked .nm{color:#A08B6E;font-weight:normal}
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
 .filters button{font:inherit;font-weight:bold;border:2px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:5px 16px;cursor:pointer}
 .filters button.on{background:var(--pink-deep);border-color:var(--pink-deep);color:#fff}
@@ -89,6 +99,11 @@ footer a{color:var(--pink-deep);text-decoration:none;font-weight:bold}
 <div class="sock" id="today-sock"></div>
 <div><b id="today-msg"></b><p id="today-name"></p><p class="note" id="today-note"></p></div>
 </div>
+<div class="xmas-box" id="xmas-box" hidden>
+<h3>🎄 クリスマス限定靴下 🎄</h3>
+<p class="note xmas-note" id="xmas-note"></p>
+<div class="xmas-pair" id="xmas-pair"></div>
+</div>
 <p style="margin-top:16px"><strong id="count-label"></strong></p>
 <div class="progress"><i id="progress-bar"></i></div>
 <p class="note" id="next-label"></p>
@@ -112,7 +127,7 @@ footer a{color:var(--pink-deep);text-decoration:none;font-weight:bold}
 </section>
 </main>
 <footer><p><a href="https://www.instagram.com/coco_yuruyururu/" target="_blank" rel="noopener">Instagram @coco_yuruyururu</a></p><p><a href="privacy.html">プライバシーポリシー</a></p><p>&copy; COCO</p></footer>
-<script src="socks.js?v=20261220a"></script>
+<script src="socks.js?v=20261224a"></script>
 <script>
 (function(){
   var result = CocoSocks.grant(localStorage, CocoSocks.todayKey());
@@ -132,6 +147,35 @@ footer a{color:var(--pink-deep);text-decoration:none;font-weight:bold}
     document.getElementById("today-name").textContent = "最新の靴下は No." + count + "「" + CocoSocks.sockInfo(count).name + "」";
     document.getElementById("today-note").textContent = "明日来たら、No." + (count + 1) + "がもらえるよ。";
   }
+  /* クリスマス限定靴下: 12/24・25に開くと、その日の限定が別枠でもらえる。
+     No.1〜200の順番は変えない。もらった分は26日以降も残る。
+     ?xmas=preview は見本表示だけで、もらったことにはならない。 */
+  (function(){
+    var preview = /[?&]xmas=preview/.test(location.search);
+    var xr = CocoSocks.grantXmas(localStorage, CocoSocks.jstTodayKey(), preview);
+    var isDay = xr.today === "2026-12-24" || xr.today === "2026-12-25";
+    if (!preview && !isDay && xr.owned.length === 0) return;
+    var box = document.getElementById("xmas-box");
+    box.hidden = false;
+    document.getElementById("xmas-note").textContent = preview
+      ? "見本だよ。24日と25日に来ると、その日の限定靴下がもらえるよ🎄"
+      : xr.isNew
+        ? "今日の限定靴下、もらえたよ🎄 明日も来てね🩷"
+        : isDay
+          ? "今日の限定靴下は、もうもらってるよ🎄"
+          : "クリスマスにもらった限定靴下だよ🎄";
+    document.getElementById("xmas-pair").innerHTML = ["eve", "xmas"].map(function(kind){
+      var info = CocoSocks.XMAS_SOCKS[kind];
+      var owned = preview || xr.owned.indexOf(kind) >= 0;
+      var sub = owned ? info.name
+        : info.date > xr.today ? "明日もらえるよ"
+        : "限定だったよ";
+      return '<div class="xmas-cell' + (owned ? "" : " locked") + '">' +
+        CocoSocks.xmasSVG(kind, "xmas-" + kind, owned) +
+        '<div class="lbl">' + info.label + '</div><div class="nm">' + sub + '</div></div>';
+    }).join("");
+  })();
+
   document.getElementById("count-label").textContent = count + " / 200 足";
   document.getElementById("progress-bar").style.width = (count / 2) + "%";
   var milestones = [10,25,50,100,150,200];
