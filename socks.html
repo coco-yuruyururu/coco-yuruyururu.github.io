@@ -96,6 +96,11 @@ footer a{color:var(--pink-deep);text-decoration:none;font-weight:bold}
 <p class="note xmas-note" id="xmas-note"></p>
 <div class="xmas-pair" id="xmas-pair"></div>
 </div>
+<div class="xmas-box" id="newyear-box" hidden>
+<h3>🎍 お正月限定靴下 🎍</h3>
+<p class="note xmas-note" id="newyear-note"></p>
+<div class="xmas-pair" id="newyear-pair" style="grid-template-columns:1fr;max-width:210px"></div>
+</div>
 <p style="margin-top:16px"><strong id="count-label"></strong></p>
 <div class="progress"><i id="progress-bar"></i></div>
 <p class="note" id="next-label"></p>
@@ -119,7 +124,7 @@ footer a{color:var(--pink-deep);text-decoration:none;font-weight:bold}
 </section>
 </main>
 <footer><p><a href="https://www.instagram.com/coco_yuruyururu/" target="_blank" rel="noopener">Instagram @coco_yuruyururu</a></p><p><a href="privacy.html">プライバシーポリシー</a></p><p>&copy; COCO</p></footer>
-<script src="socks.js?v=20261224a"></script>
+<script src="socks.js?v=20270101a"></script>
 <script>
 (function(){
   var result = CocoSocks.grant(localStorage, CocoSocks.todayKey());
@@ -166,6 +171,32 @@ footer a{color:var(--pink-deep);text-decoration:none;font-weight:bold}
         CocoSocks.xmasSVG(kind, "xmas-" + kind, owned) +
         '<div class="lbl">' + info.label + '</div><div class="nm">' + sub + '</div></div>';
     }).join("");
+  })();
+
+
+  /* お正月限定靴下: 2027-01-01(日本時間)に開くと別枠でもらえる。
+     No.1〜200・クリスマス限定は変えない。もらった分は後も残る。
+     ?newyear=preview は見本表示だけで、もらったことにはならない。 */
+  (function(){
+    var preview = /[?&]newyear=preview/.test(location.search);
+    var nr = CocoSocks.grantNewYear(localStorage, CocoSocks.jstTodayKey(), preview);
+    var isDay = nr.today === CocoSocks.NEWYEAR_SOCK.date;
+    if (!preview && !isDay && !nr.owned) return;
+    var box = document.getElementById("newyear-box");
+    box.hidden = false;
+    document.getElementById("newyear-note").textContent = preview
+      ? "見本だよ。1月1日に来ると、お正月限定靴下がもらえるよ🎍"
+      : nr.isNew
+        ? "お正月限定靴下、もらえたよ🎍 あけましておめでとう🩷"
+        : isDay
+          ? "お正月限定靴下は、もうもらってるよ🎍"
+          : "お正月にもらった限定靴下だよ🎍";
+    var owned = preview || nr.owned;
+    document.getElementById("newyear-pair").innerHTML =
+      '<div class="xmas-cell' + (owned ? "" : " locked") + '">' +
+      CocoSocks.newYearSVG("newyear", owned) +
+      '<div class="lbl">' + CocoSocks.NEWYEAR_SOCK.label + '</div>' +
+      '<div class="nm">' + (owned ? CocoSocks.NEWYEAR_SOCK.name : "限定だったよ") + '</div></div>';
   })();
 
   document.getElementById("count-label").textContent = count + " / 200 足";

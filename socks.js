@@ -416,7 +416,75 @@
     return { owned: owned, isNew: isNew, today: today };
   }
 
-  var api = { COLORS: COLORS, PATTERNS: PATTERNS, CHARMS: CHARMS, TOTAL: TOTAL, sockInfo: sockInfo, sockSVG: sockSVG, todayKey: todayKey, grant: grant, XMAS_SOCKS: XMAS_SOCKS, xmasSVG: xmasSVG, jstTodayKey: jstTodayKey, grantXmas: grantXmas };
+
+  /* お正月限定靴下(2026-12-25、ゆ〜希望「クリスマス終わったら
+     お正月限定の靴下をお願いします」「1/1だけ限定靴下」)。
+     2027-01-01(日本時間)に開いた時だけ別枠でもらえ、後は残る。
+     No.1〜200とクリスマス限定は変えない。 */
+  var NEWYEAR_SOCK = { kind: "newyear2027", date: "2027-01-01",
+    label: "1/1 お正月限定", name: "お正月限定・ふわふわ羊" };
+
+  function newYearSVG(uid, owned) {
+    var base = owned ? "#FFF4E2" : "#DDD2BE";
+    var deep = owned ? "#E7D3B2" : "#B3A487";
+    var body = "M33 9 h26 q2 0 2 2 v45 q0 9 8 15 l13 8 q8 5 5.5 13 q-2.5 9 -14 9 H48 q-17 0 -17 -17 V11 q0-2 2-2 Z";
+    var deco = "";
+    if (owned) {
+      deco =
+        // 金の星(見本1: クリーム地に小さな金の星)
+        '<g fill="#D9B45B">' +
+        '<path d="M37 24l1.1 2.7 2.7 1.1-2.7 1.1L37 31.6l-1.1-2.7-2.7-1.1 2.7-1.1Z"/>' +
+        '<path d="M56 20l.9 2.2 2.2.9-2.2.9L56 26.2l-.9-2.2-2.2-.9 2.2-.9Z"/>' +
+        '<path d="M35 66l.9 2.2 2.2.9-2.2.9L35 72.2l-.9-2.2-2.2-.9 2.2-.9Z"/>' +
+        '<path d="M57 72l1 2.5 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1Z"/>' +
+        '<circle cx="52" cy="31" r="1.1"/><circle cx="38" cy="76" r="1.1"/></g>' +
+        // ふわふわ羊(雲みたいな白い体)
+        '<g fill="#FFFFFF" stroke="#E3D2B4" stroke-width="1.4">' +
+        '<circle cx="38" cy="48" r="7"/><circle cx="44" cy="43" r="7.5"/><circle cx="51" cy="43" r="7"/>' +
+        '<circle cx="40" cy="54" r="7"/><circle cx="47" cy="53" r="7.5"/><circle cx="53" cy="52" r="6.5"/>' +
+        '<circle cx="56" cy="41" r="5.5"/></g>' +
+        // 黒い顔と耳
+        '<ellipse cx="57" cy="44" rx="5.2" ry="4.4" fill="#33302E"/>' +
+        '<ellipse cx="52.5" cy="41.5" rx="3" ry="1.8" fill="#33302E" transform="rotate(-24 52.5 41.5)"/>' +
+        '<circle cx="58.5" cy="43" r="1" fill="#FFF6EC"/>' +
+        // コーラルリボン
+        '<g fill="#F08A6B" stroke="#D96F52" stroke-width="1">' +
+        '<path d="M52 49l-6-3.4q-2.4 3.4 0 6.8Z"/><path d="M52 49l6-3.4q2.4 3.4 0 6.8Z"/>' +
+        '<path d="M50.5 51l-2.2 5.4 3-1.4 1.6 2.8.8-6Z"/></g>' +
+        '<circle cx="52" cy="49" r="2" fill="#E87A5C"/>' +
+        // 黒い脚
+        '<g stroke="#33302E" stroke-width="2.6" stroke-linecap="round">' +
+        '<path d="M39 60v4M46 61v4M53 60v4"/></g>' +
+        // コーラルのつま先
+        '<path d="M69 71 l13 8 q8 5 5.5 13 q-2 7 -11 8.5 q2 -15 -7.5 -29.5Z" fill="#F08A6B" opacity=".92"/>';
+    }
+    return '<svg viewBox="0 0 100 120" role="img" aria-label="' +
+      (owned ? NEWYEAR_SOCK.name : "お正月限定の靴下") + '" xmlns="http://www.w3.org/2000/svg">' +
+      '<defs><clipPath id="nyc' + uid + '"><path d="' + body + '"/></clipPath>' +
+      '<linearGradient id="nyg' + uid + '" x1="0" y1="0" x2="1" y2="0">' +
+      '<stop offset="0" stop-color="#ffffff" stop-opacity=".30"/><stop offset=".45" stop-color="#ffffff" stop-opacity="0"/>' +
+      '<stop offset="1" stop-color="' + deep + '" stop-opacity=".30"/></linearGradient></defs>' +
+      '<ellipse cx="52" cy="108" rx="30" ry="5" fill="#4A3B32" opacity=".10"/>' +
+      '<path d="' + body + '" fill="' + base + '"/>' +
+      '<g clip-path="url(#nyc' + uid + ')">' + deco +
+      '<rect x="20" y="6" width="80" height="102" fill="url(#nyg' + uid + ')"/></g>' +
+      '<path d="' + body + '" fill="none" stroke="' + (owned ? "#C9AE87" : "#A08B6E") + '" stroke-width="2.2" stroke-linejoin="round"/>' +
+      (owned ? "" : '<text x="46" y="50" text-anchor="middle" font-size="22" font-weight="bold" fill="#A08B6E">?</text>') +
+      '</svg>';
+  }
+
+  // 2027-01-01(日本時間)に開いた時だけ渡す。見本(?newyear=preview)では渡さない。
+  function grantNewYear(storage, today, preview) {
+    var owned = storage.getItem("cocoNewYearSock2027") === "1";
+    var isNew = false;
+    if (!preview && !owned && today === NEWYEAR_SOCK.date) {
+      owned = true; isNew = true;
+      storage.setItem("cocoNewYearSock2027", "1");
+    }
+    return { owned: owned, isNew: isNew, today: today };
+  }
+
+  var api = { COLORS: COLORS, PATTERNS: PATTERNS, CHARMS: CHARMS, TOTAL: TOTAL, sockInfo: sockInfo, sockSVG: sockSVG, todayKey: todayKey, grant: grant, XMAS_SOCKS: XMAS_SOCKS, xmasSVG: xmasSVG, jstTodayKey: jstTodayKey, grantXmas: grantXmas, NEWYEAR_SOCK: NEWYEAR_SOCK, newYearSVG: newYearSVG, grantNewYear: grantNewYear };
   global.CocoSocks = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;
 })(typeof window !== "undefined" ? window : globalThis);
