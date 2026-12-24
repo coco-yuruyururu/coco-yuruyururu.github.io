@@ -114,7 +114,7 @@
     <p>サンタさん、ありがと♡</p>
   </section>
 
-<section id="room"><h2>ココの部屋</h2><div style="position:relative;overflow:hidden;border-radius:16px"><img class="hero-img" src="coco-room2.jpg?v=20261221c" alt="ココの部屋"></div>
+<section id="room"><h2>ココの部屋</h2><div style="position:relative;overflow:hidden;border-radius:16px"><img class="hero-img" src="coco-room2.jpg?v=20261221c" alt="ココの部屋"><div id="room-garland" hidden aria-label="靴下のガーランド" style="position:absolute;top:1.5%;left:2%;right:2%;display:flex;justify-content:space-around;pointer-events:none;filter:drop-shadow(0 3px 3px rgba(74,59,50,.25))"></div></div>
 <div style="display:flex;gap:14px;align-items:center;background:linear-gradient(160deg,#FDECEF,#FFF3E2);border:2px dashed var(--pink);border-radius:18px;padding:14px 16px;margin-top:16px">
 <div id="sock-today" style="width:72px;flex:none"></div>
 <div><p style="font-weight:bold" id="sock-msg">🧦 ココのくつした図鑑</p><p id="sock-name"></p><p class="note">来てくれると1日1足、No.1から200種類集まるよ。</p><a class="btn" href="socks.html">くつした図鑑を見る</a></div></div></section>
@@ -235,8 +235,8 @@
   <p><a href="privacy.html">プライバシーポリシー</a></p>
   <p>&copy; COCO</p>
 </footer>
-<script src="socks.js?v=20261220a"></script>
-<script>(function(){var r=CocoSocks.grant(localStorage,CocoSocks.todayKey());var n=Math.max(1,r.count);document.getElementById("sock-today").innerHTML=CocoSocks.sockSVG(n,"top",r.count>0);document.getElementById("sock-msg").textContent=r.isNew?"🧦 今日のくつした、もらえたよ！":"🧦 ココのくつした図鑑（"+r.count+" / 200足）";document.getElementById("sock-name").textContent="No."+n+"「"+CocoSocks.sockInfo(n).name+"」";})();</script>
+<script src="socks.js?v=20261224a"></script>
+<script>(function(){var r=CocoSocks.grant(localStorage,CocoSocks.todayKey());var n=Math.max(1,r.count);document.getElementById("sock-today").innerHTML=CocoSocks.sockSVG(n,"top",r.count>0);document.getElementById("sock-msg").textContent=r.isNew?"🧦 今日のくつした、もらえたよ！":"🧦 ココのくつした図鑑（"+r.count+" / 200足）";document.getElementById("sock-name").textContent="No."+n+"「"+CocoSocks.sockInfo(n).name+"」";if(r.count>=10){var g=document.getElementById("room-garland");g.hidden=false;g.innerHTML=[1,2,3,4,5,6,7,8].map(function(k){return '<span style="width:10.5%;max-width:54px;display:block">'+CocoSocks.sockSVG(k,"roomgarland"+k,true)+"</span>";}).join("");}})();</script>
 
 <script>
 (function(){
