@@ -132,11 +132,11 @@
       </article>
       <article class="daily-card daily-fish">
         <div class="fish-head">
-          <img id="fish-icon" src="fish-moko2.png?v=20261222b" alt="モコ">
+          <img id="fish-icon" src="moko-beret.webp?v=20261226" alt="ベレー帽のモコ">
           <div><h3>🐟 おさかな日記</h3><span class="daily-date" id="fish-date"></span></div>
         </div>
         <p class="fish-diary" id="fish-diary">12月のはじまり。サンタ帽をかぶったら、ココが「似合うね」って笑ってくれた。ぼくは今日から、クリスマスのおさかなです。</p>
-        <p class="fish-sign" id="fish-sign">― サンタ帽のモコ</p>
+        <p class="fish-sign" id="fish-sign">― ベレー帽のモコ</p>
       </article>
     </div>
   </section>
@@ -251,8 +251,8 @@
   document.getElementById("fish-date").textContent = dateLabel;
   document.getElementById("fish-diary").textContent = fishData[now.getDate() - 1];
   var isChristmas = (now.getMonth() === 11 && now.getDate() <= 25);
-  document.getElementById("fish-icon").src = isChristmas ? "fish-moko2.png?v=20261222b" : "fish.webp";
-  document.getElementById("fish-sign").textContent = isChristmas ? "― サンタ帽のモコ" : "― モコ";
+  document.getElementById("fish-icon").src = isChristmas ? "fish-moko2.png?v=20261222b" : "moko-beret.webp?v=20261226";
+  document.getElementById("fish-sign").textContent = isChristmas ? "― サンタ帽のモコ" : "― ベレー帽のモコ";
   var btn = document.getElementById("fortune-btn");
   var result = document.getElementById("fortune-result");
   var last = -1;
