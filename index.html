@@ -40,6 +40,9 @@
   .osusume::after{content:""; position:absolute; left:1px; right:1px; bottom:-4px; height:3px; border-radius:999px; background:#F2A7B3; transform:rotate(-2deg);}
   .punipuni{position:absolute; top:-18px; right:-4px; z-index:2; font-family:"Yusei Magic","Hiragino Maru Gothic ProN",sans-serif; font-size:.92rem; font-weight:normal; line-height:1; color:#F06A8A; transform:rotate(8deg); white-space:nowrap; pointer-events:none; text-shadow:1px 1px 0 #fff,-1px 1px 0 #fff,1px -1px 0 #fff,-1px -1px 0 #fff;}
   .punipuni::after{content:""; position:absolute; left:1px; right:1px; bottom:-4px; height:3px; border-radius:999px; background:#F7B8C6; transform:rotate(2deg);}
+  nav a.nade-nav{background:#F9CBD8; color:#DE3E73; box-shadow:inset 0 0 0 2px #F06A8A;}
+  nav a.nade-nav:hover{background:#DE3E73; color:#fff;}
+  .nade-nav-new{display:inline-block; vertical-align:middle; margin:-2px 7px 0 -6px; padding:1px 9px 2px; background:linear-gradient(160deg,#F06A8A,#DE3E73); color:#fff; border:2px solid #fff; border-radius:999px; box-shadow:0 3px 8px rgba(222,62,115,.35); font-family:"Yusei Magic","Hiragino Maru Gothic ProN",sans-serif; font-size:.82rem; line-height:1.35; letter-spacing:.08em; transform:rotate(-8deg);}
   #nadenade{scroll-margin-top:16px;}
   nav a:hover{background:var(--pink); color:#fff;}
   main{max-width:880px; margin:0 auto; padding:24px 16px 48px;}
@@ -106,7 +109,7 @@
   <a href="themes.html">テーマ別のまとめ</a>
   <a href="#daily">毎日コラム</a>
   <a href="socks.html">くつした図鑑<span class="osusume" aria-hidden="true">お勧め♡</span></a>
-  <a href="#nadenade">なでなでココ<span class="punipuni" aria-hidden="true">ぷにぷに♡</span></a>
+  <a class="nade-nav" href="#nadenade"><span class="nade-nav-new">新</span>なでなでココ<span class="punipuni" aria-hidden="true">ぷにぷに♡</span></a>
   <a href="game.html">ミニゲーム</a>
   <a href="#stamps">LINEスタンプ</a>
   <a href="https://www.instagram.com/coco_yuruyururu/" target="_blank" rel="noopener">Instagram</a>
@@ -165,7 +168,7 @@
 .nade-hint{text-align:center;font-size:13px;opacity:.8;margin:12px 0 2px}
 @media(max-width:420px){.nade-stage{height:320px}#nade-moko{width:68px;top:0;right:0}}
 #nadenade{background:linear-gradient(180deg,#fffaf0,#fff3df);border:2px solid #e8d3ae;border-radius:28px;overflow:hidden}
-#nadenade h2{text-align:center;color:#DE3E73;border-left-color:#DE3E73}
+#nadenade h2{text-align:center}
 .nade-new{display:inline-block;vertical-align:middle;margin-right:9px;padding:2px 11px 3px;background:linear-gradient(160deg,#F06A8A,#DE3E73);color:#fff;border:2px solid #fff;border-radius:999px;box-shadow:0 3px 8px rgba(222,62,115,.35);font-family:"Yusei Magic","Hiragino Maru Gothic ProN",sans-serif;font-size:.82rem;line-height:1.35;letter-spacing:.08em;transform:rotate(-8deg)}
 .nade-sound{font:inherit;font-size:14px;background:#fff;border:1.5px solid #e8d3ae;border-radius:999px;padding:6px 14px;color:#5b4636;cursor:pointer}
 @media(prefers-reduced-motion:reduce){#nade-moko{animation:none}}
@@ -181,7 +184,7 @@
 .nade-letter-card p{line-height:1.9;margin:0 0 10px}
 .nade-letter-close{font:inherit;background:#f48fb1;color:#fff;border:none;border-radius:999px;padding:10px 28px;font-size:15px;cursor:pointer;margin-top:8px}
 </style>
-<h2><span class="nade-new">新</span>なでなでココ🩷</h2>
+<h2>なでなでココ🩷</h2>
 <p class="nade-sub">ココをタップしたり、なでなでしたりしてみてね</p>
 <div class="nade-stage" id="nade-stage">
 <div class="nade-floor"></div>
