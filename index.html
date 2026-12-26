@@ -178,7 +178,7 @@
 .nade-letter-btn.show{display:inline-block}
 #nade-letter{position:fixed;inset:0;overflow:hidden;background:rgba(91,70,54,.45);display:none;align-items:center;justify-content:center;z-index:9999;padding:14px}
 #nade-letter.open{display:flex}
-.nade-letter-card{width:min(80vw,340px);max-width:340px;padding:7px;border-radius:14px;background:repeating-linear-gradient(45deg,#f48fb1 0 14px,#fffaf0 14px 24px,#9fc8e8 24px 38px,#fffaf0 38px 48px);box-shadow:0 16px 42px rgba(91,70,54,.38);animation:nade-flyin 1.15s cubic-bezier(.22,.9,.32,1) both;will-change:transform,opacity;font-family:"Yomogi","Yusei Magic","Hiragino Maru Gothic ProN",sans-serif;transform:rotate(-1deg)}
+.nade-letter-card{width:min(80vw,340px);max-width:340px;padding:7px;border-radius:14px;background:repeating-linear-gradient(45deg,var(--pc1,#f48fb1) 0 14px,#fffaf0 14px 24px,var(--pc2,#9fc8e8) 24px 38px,#fffaf0 38px 48px);box-shadow:0 16px 42px rgba(91,70,54,.38);animation:nade-flyin 1.15s cubic-bezier(.22,.9,.32,1) both;will-change:transform,opacity;font-family:"Yomogi","Yusei Magic","Hiragino Maru Gothic ProN",sans-serif;font-weight:700;text-shadow:0 0 .45px currentColor;transform:rotate(-1deg)}
 .nade-postcard-inner{position:relative;background:radial-gradient(circle at 18% 12%,#fff 0,#fffaf0 55%,#fff3df 100%);border:1.5px solid #ecd9b8;border-radius:8px;padding:11px 12px 10px;overflow:hidden}
 .nade-postcard-inner:before{content:"♡  ♡  ♡";position:absolute;left:14px;bottom:8px;color:#f3b8cb;font-size:13px;letter-spacing:6px}
 @keyframes nade-flyin{0%{transform:translate(115vw,-62vh) rotate(32deg) scale(.55);opacity:0;box-shadow:0 4px 10px rgba(91,70,54,.15)}18%{opacity:1}42%{transform:translate(-9vw,7vh) rotate(-11deg) scale(1.04);box-shadow:0 26px 50px rgba(91,70,54,.42)}60%{transform:translate(4vw,-3.5vh) rotate(5deg) scale(.99)}76%{transform:translate(-1.6vw,1.6vh) rotate(-3.2deg) scale(1.01)}88%{transform:translate(.7vw,-.7vh) rotate(.6deg) scale(1)}100%{transform:translate(0,0) rotate(-1deg) scale(1);opacity:1;box-shadow:0 16px 42px rgba(91,70,54,.38)}}
@@ -189,21 +189,21 @@
 .nade-postcard-cols{display:flex;gap:10px;text-align:left}
 .nade-postcard-msg{flex:1.25;min-width:0}
 .nade-postcard-addr{flex:1;min-width:0;border-left:1.5px solid #ecd9b8;padding-left:10px;position:relative}
-.nade-letter-card h3{margin:1px 0 6px;font-size:16px;line-height:1.45;letter-spacing:.04em;color:#C94F76;font-weight:normal;transform:rotate(-1.5deg)}
+.nade-letter-card h3{margin:1px 0 6px;font-size:16px;line-height:1.45;letter-spacing:.04em;color:var(--pcAccent,#C94F76);font-weight:700;transform:rotate(-1.5deg)}
 .nade-letter-card p{font-size:13px;line-height:1.75;letter-spacing:.03em;color:#6B4A3F;margin:0 0 5px}
 .nade-postcard-sign{display:flex;align-items:flex-end;gap:6px;justify-content:flex-end;margin-top:4px}
 .nade-postcard-sign img{width:36px;height:auto;mix-blend-mode:multiply}
 .nade-postcard-sign p{margin:0;text-align:right}
 .nade-stamp{width:62px;margin-left:auto;background:#fff;padding:5px;border:2px dashed #f0a8c0;border-radius:4px;transform:rotate(3deg);box-shadow:0 3px 8px rgba(91,70,54,.18);text-align:center}
 .nade-stamp img{display:block;width:100%;height:44px;object-fit:cover;object-position:center 30%;border-radius:3px;background:#fff3df}
-.nade-stamp span{display:block;font-size:9px;color:#C94F76;letter-spacing:.14em;margin-top:2px}
+.nade-stamp span{display:block;font-size:9px;color:var(--pcAccent,#C94F76);letter-spacing:.14em;margin-top:2px}
 .nade-postmark{position:absolute;top:38px;right:50px;width:52px;height:52px;border:2.5px solid rgba(120,150,180,.75);border-radius:50%;color:rgba(90,125,160,.9);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:9px;line-height:1.3;letter-spacing:.08em;transform:rotate(-12deg);pointer-events:none;background:rgba(255,255,255,.12)}
 .nade-postmark:before,.nade-postmark:after{content:"〜〜〜";position:absolute;left:-30px;color:rgba(120,150,180,.65);font-size:11px;letter-spacing:-2px}
 .nade-postmark:before{top:14px}.nade-postmark:after{top:26px}
 .nade-addr-lines{margin-top:16px;color:#6B4A3F;font-size:12px;line-height:1.5}
-.nade-addr-lines .to{color:#C94F76;font-size:13px;transform:rotate(-1deg)}
+.nade-addr-lines .to{color:var(--pcAccent,#C94F76);font-size:13px;transform:rotate(-1deg)}
 .nade-addr-line{border-bottom:1.5px solid #dcc49e;height:20px}
-.nade-letter-close{display:block;margin:9px auto 1px;font-family:"Yomogi","Yusei Magic","Hiragino Maru Gothic ProN",sans-serif;background:#f48fb1;color:#fff;border:none;border-radius:999px;padding:6px 22px;font-size:14px;letter-spacing:.08em;cursor:pointer;box-shadow:0 4px 10px rgba(222,62,115,.3)}
+.nade-collection{display:none;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;margin:10px 4px 2px}.nade-collection.show{display:flex}.nade-collection-label{font-size:12px;color:#8a6a52;width:100%;text-align:center}.nade-card-chip{font:inherit;font-size:11px;border:1.5px solid #e8cfae;background:#fff;color:#8a6a52;border-radius:999px;padding:4px 9px;cursor:pointer}.nade-card-chip.got{color:#fff;border-color:#fff;box-shadow:0 2px 6px rgba(91,70,54,.22)}.nade-card-chip.locked{opacity:.55;cursor:default}.nade-letter-close{display:block;margin:9px auto 1px;font-family:"Yomogi","Yusei Magic","Hiragino Maru Gothic ProN",sans-serif;background:#f48fb1;color:#fff;border:none;border-radius:999px;padding:6px 22px;font-size:14px;letter-spacing:.08em;cursor:pointer;box-shadow:0 4px 10px rgba(222,62,115,.3)}
 @media(max-width:440px){.nade-letter-card{width:80vw}.nade-postcard-inner{padding:10px 11px 9px}.nade-postcard-cols{gap:9px}.nade-postcard-addr{padding-left:9px}.nade-letter-card h3{font-size:15px}.nade-letter-card p{font-size:12.5px}.nade-stamp{width:58px}.nade-stamp img{height:40px}.nade-postmark{width:48px;height:48px;top:36px;right:46px;font-size:8.5px}.nade-addr-lines{font-size:11.5px;margin-top:14px}}
 </style>
 <h2>なでなでココ🩷</h2>
@@ -216,20 +216,21 @@
 </div>
 <div class="nade-bar"><span id="nade-count">なでなで 0回</span><button class="nade-letter-btn" id="nade-letter-btn" type="button">💌 お手紙</button><button class="nade-sound" id="nade-sound" type="button">音：あり</button></div>
 <p class="nade-hint" id="nade-hint">指を置いたまま、ゆっくりなでるのも気持ちいいよ。100回なでると、いいことあるかも🩷</p>
+<div class="nade-collection" id="nade-collection" aria-label="ポストカードコレクション"></div>
 <div id="nade-letter" role="dialog" aria-modal="true" aria-label="ココからのお手紙">
-<div class="nade-letter-card">
+<div class="nade-letter-card" id="nade-letter-card">
 <div class="nade-postcard-inner">
 <div class="nade-postcard-head"><span>POST CARD</span><span>〒 coco</span></div>
 <div class="nade-postcard-cols">
 <div class="nade-postcard-msg">
-<h3>100回なでなで、<br>ありがとう🩷</h3>
-<p>いっぱいなでてくれて、<br>ココはとろとろに幸せだよ。</p>
-<p>モコも大喜びしてるね🐟<br>これからも、ぷにぷにしに来てね。</p>
+<h3 id="nade-letter-title">100回なでなで、<br>ありがとう🩷</h3>
+<p id="nade-letter-body1">とろとろに幸せだよ🩷</p>
+<p id="nade-letter-body2">モコも大喜び🐟</p>
 <div class="nade-postcard-sign"><img src="moko-beret.webp?v=20261226" alt="ベレー帽のモコ"><p>― ココと<br>モコより🩷</p></div>
 </div>
 <div class="nade-postcard-addr">
-<div class="nade-stamp"><img src="coco-newpose-special100.webp?v=20261226b" alt="冠をかぶったココの切手"><span>100 なでなで</span></div>
-<div class="nade-postmark"><span>ココ郵便</span><span>100回</span><span>♡</span></div>
+<div class="nade-stamp"><img id="nade-stamp-img" src="coco-newpose-special100.webp?v=20261226b" alt="ココの切手"><span id="nade-stamp-label">100 なでなで</span></div>
+<div class="nade-postmark"><span>ココ郵便</span><span id="nade-postmark-count">100回</span><span id="nade-postmark-icon">♡</span></div>
 <div class="nade-addr-lines">
 <div class="to">なでてくれた<br>あなたへ🩷</div>
 <div class="nade-addr-line"></div>
@@ -252,20 +253,52 @@ new Image().src=FACE_SPECIAL;
 FACES.forEach(s=>{const i=new Image();i.src=s;});
 let faceI=0,faceTimer=null;
 function cycleFace(){coco.src=FACES[faceI++%FACES.length];clearTimeout(faceTimer);faceTimer=setTimeout(()=>{coco.src=FACE_NORMAL;},1500);}
-let state={count:0,sound:true,phraseI:0,unlocked:false};try{state.count=+(localStorage.getItem('cocoNadenade')||0);state.unlocked=localStorage.getItem('cocoNadenade100')==='1'}catch(e){}
+const CARDS=[
+{n:100,icon:'♡',c1:'#f48fb1',c2:'#9fc8e8',accent:'#C94F76',img:'coco-newpose-special100.webp?v=20261226b',title:'100回なでなで、<br>ありがとう🩷',b1:'とろとろに幸せだよ🩷',b2:'モコも大喜び🐟'},
+{n:200,icon:'✿',c1:'#f7a8b8',c2:'#a8d8b9',accent:'#D95D7A',img:'coco-newpose-happy.webp?v=20261226',title:'200回だね、<br>うれしいな🩷',b1:'2枚目だよ🩷',b2:'モコもにこにこ🐟'},
+{n:300,icon:'♪',c1:'#a8c8ec',c2:'#f7c8d8',accent:'#5B84B8',img:'coco-newpose-wink.webp?v=20261226',title:'300回、<br>ぷにぷに名人だね♪',b1:'ほっぺが覚えちゃった🩷',b2:'次も楽しみにしててね♪'},
+{n:400,icon:'☆',c1:'#f9d976',c2:'#f48fb1',accent:'#C98A1B',img:'coco-newpose-surprised.webp?v=20261226',title:'400回！？<br>びっくりしちゃった☆',b1:'ありがとう🩷',b2:'モコもきらきら☆'},
+{n:500,icon:'☁',c1:'#b8a9e8',c2:'#a8d8ea',accent:'#7A63B8',img:'coco-newpose-melting.webp?v=20261226',title:'500回、<br>半分まで来たね☁',b1:'とろとろ雲だよ☁',b2:'あと半分、ゆっくりね🩷'},
+{n:600,icon:'♬',c1:'#8fd0c2',c2:'#f9d976',accent:'#2E8B7A',img:'coco-newpose-shy.webp?v=20261226',title:'600回、<br>照れちゃうな♬',b1:'ほっぺがぽかぽか🩷',b2:'モコもぽかぽか🐟'},
+{n:700,icon:'✦',c1:'#f2a65a',c2:'#d96c85',accent:'#C45A1B',img:'coco-newpose-happy.webp?v=20261226',title:'700回、<br>夕焼け色だね✦',b1:'今日もありがとう🩷',b2:'幸せな1日だね✦'},
+{n:800,icon:'❀',c1:'#e88bb0',c2:'#b5d99c',accent:'#B83A6B',img:'coco-newpose-wink.webp?v=20261226',title:'800回、<br>お花が咲いたみたい❀',b1:'春の風みたいだね❀',b2:'モコにもお花、似合うかな🐟'},
+{n:900,icon:'☾',c1:'#7a86c8',c2:'#c8a9e8',accent:'#4A55A0',img:'coco-newpose-melting.webp?v=20261226',title:'900回、<br>もうすぐだね☾',b1:'あと100回だね☾',b2:'どきどきしてるよ🩷'},
+{n:1000,icon:'👑',c1:'#e8b84b',c2:'#de3e73',accent:'#B8860B',img:'coco-newpose-special100.webp?v=20261226b',title:'1000回！！<br>すごいよ、ありがとう👑',b1:'全部そろったね👑',b2:'宝物だよ🩷'}];
+let state={count:0,sound:true,phraseI:0,unlocked:false,cards:[]};
+try{state.count=+(localStorage.getItem('cocoNadenade')||0);
+ state.cards=JSON.parse(localStorage.getItem('cocoNadenadeCards')||'[]');
+ if(localStorage.getItem('cocoNadenade100')==='1'&&!state.cards.includes(100))state.cards.push(100);
+ CARDS.forEach(c=>{if(state.count>=c.n&&!state.cards.includes(c.n))state.cards.push(c.n)});
+ state.cards.sort((a,b)=>a-b);state.unlocked=state.cards.length>0;}catch(e){}
 const soundBtn=document.getElementById('nade-sound');
 const moko=document.getElementById('nade-moko'),letter=document.getElementById('nade-letter'),
-letterBtn=document.getElementById('nade-letter-btn'),hintEl=document.getElementById('nade-hint');
+letterBtn=document.getElementById('nade-letter-btn'),hintEl=document.getElementById('nade-hint'),collectionEl=document.getElementById('nade-collection'),letterCard=document.getElementById('nade-letter-card');
 let actx=null,noteI=0;const notes=[392,440,494,523,587,659,784];
-function saveState(){try{localStorage.setItem('cocoNadenade',state.count);if(state.unlocked)localStorage.setItem('cocoNadenade100','1')}catch(e){}}
+function saveState(){try{localStorage.setItem('cocoNadenade',state.count);localStorage.setItem('cocoNadenadeCards',JSON.stringify(state.cards));if(state.cards.includes(100))localStorage.setItem('cocoNadenade100','1')}catch(e){}}
+function nextCard(){return CARDS.find(c=>!state.cards.includes(c.n))||null}
+function showCard(n){const c=CARDS.find(x=>x.n===n)||CARDS[0];
+ letterCard.style.setProperty('--pc1',c.c1);letterCard.style.setProperty('--pc2',c.c2);letterCard.style.setProperty('--pcAccent',c.accent);
+ document.getElementById('nade-letter-title').innerHTML=c.title;
+ document.getElementById('nade-letter-body1').innerHTML=c.b1;
+ document.getElementById('nade-letter-body2').innerHTML=c.b2;
+ document.getElementById('nade-stamp-img').src=c.img;
+ document.getElementById('nade-stamp-label').textContent=c.n+' なでなで';
+ document.getElementById('nade-postmark-count').textContent=c.n+'回';
+ document.getElementById('nade-postmark-icon').textContent=c.icon;
+ letter.classList.remove('open');void letter.offsetWidth;letter.classList.add('open');}
 function render(){countEl.textContent='なでなで '+state.count+'回';soundBtn.textContent='音：'+(state.sound?'あり':'なし');
  letterBtn.classList.toggle('show',state.unlocked);
- hintEl.textContent=state.unlocked?'100回達成🩷 お手紙ボタンからいつでも読めるよ':(state.count>=90?'あと'+(100-state.count)+'回で、いいことあるかも🩷':'指を置いたまま、ゆっくりなでるのも気持ちいいよ。100回なでると、いいことあるかも🩷');}
-letterBtn.onclick=()=>letter.classList.add('open');
+ const nx=nextCard();
+ hintEl.textContent=!nx?'ポストカード全部そろったよ👑 ありがとう🩷':(state.count>=nx.n-10?'あと'+(nx.n-state.count)+'回で、次のポストカードが飛んでくるよ🩷':(state.unlocked?'次のポストカードは'+nx.n+'回だよ🩷 あと'+(nx.n-state.count)+'回':'指を置いたまま、ゆっくりなでるのも気持ちいいよ。100回なでると、ポストカードが飛んでくるよ🩷'));
+ collectionEl.classList.toggle('show',state.unlocked);
+ collectionEl.innerHTML=state.unlocked?'<span class="nade-collection-label">ポストカード '+state.cards.length+' / '+CARDS.length+'枚</span>'+CARDS.map(c=>state.cards.includes(c.n)?'<button type="button" class="nade-card-chip got" data-card="'+c.n+'" style="background:'+c.accent+'">'+c.icon+' '+c.n+'回</button>':'<span class="nade-card-chip locked">？ '+c.n+'回</span>').join(''):'';
+ collectionEl.querySelectorAll('[data-card]').forEach(b=>b.onclick=()=>showCard(+b.dataset.card));}
+letterBtn.onclick=()=>showCard(state.cards[state.cards.length-1]||100);
 document.getElementById('nade-letter-close').onclick=()=>letter.classList.remove('open');
 letter.addEventListener('click',e=>{if(e.target===letter)letter.classList.remove('open')});
-function celebrate100(){
- state.unlocked=true;saveState();render();
+function celebrate100(milestone){
+ if(!state.cards.includes(milestone))state.cards.push(milestone);
+ state.cards.sort((a,b)=>a-b);state.unlocked=true;saveState();render();
  clearTimeout(faceTimer);coco.src=FACE_SPECIAL;
  faceTimer=setTimeout(()=>{coco.src=FACE_NORMAL;},4500);
  moko.classList.remove('joy');void moko.offsetWidth;moko.classList.add('joy');
@@ -278,10 +311,10 @@ function celebrate100(){
   s.style.setProperty('--dx',((Math.random()-.5)*120)+'px');
   s.style.setProperty('--t',(1.8+Math.random()*1.4)+'s');
   stage.appendChild(s);setTimeout(()=>s.remove(),3400);}
- bubble.textContent='100回だ〜🩷';bubble.classList.add('show');
+ bubble.textContent=milestone+'回だ〜🩷';bubble.classList.add('show');
  clearTimeout(bubbleTimer);bubbleTimer=setTimeout(()=>bubble.classList.remove('show'),2600);
  if(navigator.vibrate)navigator.vibrate([30,40,30,40,60]);
- setTimeout(()=>letter.classList.add('open'),900);
+ setTimeout(()=>showCard(milestone),900);
 }
 render();
 soundBtn.onclick=()=>{state.sound=!state.sound;render()};
@@ -323,9 +356,10 @@ function pop(){if(!state.sound)return;try{
 let bubbleTimer;
 function pet(x,y,strong){
  state.count++;saveState();render();
- if(state.count>=100&&!state.unlocked){celebrate100();}
- else if(state.count===50||state.count===90){cycleFace();
-  bubble.textContent=state.count===50?'半分きたね🩷':'もうすぐだね🩷';
+ const hit=CARDS.find(c=>state.count>=c.n&&!state.cards.includes(c.n));
+ if(hit){celebrate100(hit.n);}
+ else if(state.count%100===50||state.count%100===90){cycleFace();
+  bubble.textContent=state.count%100===50?'半分きたね🩷':'もうすぐだね🩷';
   bubble.classList.add('show');clearTimeout(bubbleTimer);
   bubbleTimer=setTimeout(()=>bubble.classList.remove('show'),1800);}
  else cycleFace();
@@ -346,7 +380,7 @@ function pet(x,y,strong){
   s.style.setProperty('--dx',((Math.random()-.5)*70)+'px');
   s.style.setProperty('--t',(1.4+Math.random())+'s');
   stage.appendChild(s);setTimeout(()=>s.remove(),2600);}
- if(state.count%3===1&&state.count!==100&&state.count!==50&&state.count!==90){bubble.textContent=phrases[state.phraseI%phrases.length];
+ if(state.count%3===1&&state.count%100!==0&&state.count%100!==50&&state.count%100!==90){bubble.textContent=phrases[state.phraseI%phrases.length];
    state={...state,phraseI:state.phraseI+1};saveState();
   bubble.classList.add('show');clearTimeout(bubbleTimer);
   bubbleTimer=setTimeout(()=>bubble.classList.remove('show'),1600);}
