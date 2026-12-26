@@ -178,30 +178,30 @@
 .nade-letter-btn.show{display:inline-block}
 #nade-letter{position:fixed;inset:0;background:rgba(91,70,54,.45);display:none;align-items:center;justify-content:center;z-index:9999;padding:14px}
 #nade-letter.open{display:flex}
-.nade-letter-card{width:100%;max-width:500px;padding:10px;border-radius:14px;background:repeating-linear-gradient(45deg,#f48fb1 0 14px,#fffaf0 14px 24px,#9fc8e8 24px 38px,#fffaf0 38px 48px);box-shadow:0 16px 42px rgba(91,70,54,.38);animation:nade-pop .45s cubic-bezier(.2,1.6,.4,1);font-family:"Yomogi","Yusei Magic","Hiragino Maru Gothic ProN",sans-serif;transform:rotate(-1deg)}
-.nade-postcard-inner{position:relative;background:radial-gradient(circle at 18% 12%,#fff 0,#fffaf0 55%,#fff3df 100%);border:1.5px solid #ecd9b8;border-radius:8px;padding:18px 20px 16px;overflow:hidden}
+.nade-letter-card{width:min(80vw,340px);max-width:340px;padding:7px;border-radius:14px;background:repeating-linear-gradient(45deg,#f48fb1 0 14px,#fffaf0 14px 24px,#9fc8e8 24px 38px,#fffaf0 38px 48px);box-shadow:0 16px 42px rgba(91,70,54,.38);animation:nade-pop .45s cubic-bezier(.2,1.6,.4,1);font-family:"Yomogi","Yusei Magic","Hiragino Maru Gothic ProN",sans-serif;transform:rotate(-1deg)}
+.nade-postcard-inner{position:relative;background:radial-gradient(circle at 18% 12%,#fff 0,#fffaf0 55%,#fff3df 100%);border:1.5px solid #ecd9b8;border-radius:8px;padding:11px 12px 10px;overflow:hidden}
 .nade-postcard-inner:before{content:"♡  ♡  ♡";position:absolute;left:14px;bottom:8px;color:#f3b8cb;font-size:13px;letter-spacing:6px}
 @keyframes nade-pop{from{transform:scale(.7) translateY(30px) rotate(-4deg);opacity:0}to{transform:rotate(-1deg);opacity:1}}
-.nade-postcard-head{display:flex;justify-content:space-between;align-items:center;color:#b08a68;font-size:13px;letter-spacing:.32em;border-bottom:1.5px dashed #e8cfae;padding-bottom:8px;margin-bottom:12px}
-.nade-postcard-cols{display:flex;gap:16px;text-align:left}
+.nade-postcard-head{display:flex;justify-content:space-between;align-items:center;color:#b08a68;font-size:10px;letter-spacing:.28em;border-bottom:1.5px dashed #e8cfae;padding-bottom:5px;margin-bottom:8px}
+.nade-postcard-cols{display:flex;gap:10px;text-align:left}
 .nade-postcard-msg{flex:1.25;min-width:0}
-.nade-postcard-addr{flex:1;min-width:0;border-left:1.5px solid #ecd9b8;padding-left:16px;position:relative}
-.nade-letter-card h3{margin:2px 0 10px;font-size:22px;line-height:1.55;letter-spacing:.04em;color:#C94F76;font-weight:normal;transform:rotate(-1.5deg)}
-.nade-letter-card p{font-size:17px;line-height:1.95;letter-spacing:.05em;color:#6B4A3F;margin:0 0 8px}
+.nade-postcard-addr{flex:1;min-width:0;border-left:1.5px solid #ecd9b8;padding-left:10px;position:relative}
+.nade-letter-card h3{margin:1px 0 6px;font-size:16px;line-height:1.45;letter-spacing:.04em;color:#C94F76;font-weight:normal;transform:rotate(-1.5deg)}
+.nade-letter-card p{font-size:13px;line-height:1.75;letter-spacing:.03em;color:#6B4A3F;margin:0 0 5px}
 .nade-postcard-sign{display:flex;align-items:flex-end;gap:6px;justify-content:flex-end;margin-top:4px}
-.nade-postcard-sign img{width:52px;height:auto;mix-blend-mode:multiply}
+.nade-postcard-sign img{width:36px;height:auto;mix-blend-mode:multiply}
 .nade-postcard-sign p{margin:0;text-align:right}
-.nade-stamp{width:92px;margin-left:auto;background:#fff;padding:5px;border:2px dashed #f0a8c0;border-radius:4px;transform:rotate(3deg);box-shadow:0 3px 8px rgba(91,70,54,.18);text-align:center}
-.nade-stamp img{display:block;width:100%;height:64px;object-fit:cover;object-position:center 30%;border-radius:3px;background:#fff3df}
-.nade-stamp span{display:block;font-size:12px;color:#C94F76;letter-spacing:.14em;margin-top:2px}
-.nade-postmark{position:absolute;top:52px;right:74px;width:76px;height:76px;border:2.5px solid rgba(120,150,180,.75);border-radius:50%;color:rgba(90,125,160,.9);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12px;line-height:1.35;letter-spacing:.08em;transform:rotate(-12deg);pointer-events:none;background:rgba(255,255,255,.12)}
-.nade-postmark:before,.nade-postmark:after{content:"〜〜〜";position:absolute;left:-42px;color:rgba(120,150,180,.65);font-size:15px;letter-spacing:-2px}
-.nade-postmark:before{top:20px}.nade-postmark:after{top:38px}
-.nade-addr-lines{margin-top:26px;color:#6B4A3F;font-size:16px;line-height:1.6}
-.nade-addr-lines .to{color:#C94F76;font-size:18px;transform:rotate(-1deg)}
-.nade-addr-line{border-bottom:1.5px solid #dcc49e;height:30px}
-.nade-letter-close{display:block;margin:14px auto 2px;font-family:"Yomogi","Yusei Magic","Hiragino Maru Gothic ProN",sans-serif;background:#f48fb1;color:#fff;border:none;border-radius:999px;padding:9px 30px;font-size:17px;letter-spacing:.08em;cursor:pointer;box-shadow:0 4px 10px rgba(222,62,115,.3)}
-@media(max-width:440px){.nade-postcard-inner{padding:14px 14px 12px}.nade-postcard-cols{gap:11px}.nade-postcard-addr{padding-left:11px}.nade-letter-card h3{font-size:19px}.nade-letter-card p{font-size:15px}.nade-stamp{width:74px}.nade-stamp img{height:52px}.nade-postmark{width:64px;height:64px;top:46px;right:58px;font-size:11px}.nade-addr-lines{font-size:14px;margin-top:20px}}
+.nade-stamp{width:62px;margin-left:auto;background:#fff;padding:5px;border:2px dashed #f0a8c0;border-radius:4px;transform:rotate(3deg);box-shadow:0 3px 8px rgba(91,70,54,.18);text-align:center}
+.nade-stamp img{display:block;width:100%;height:44px;object-fit:cover;object-position:center 30%;border-radius:3px;background:#fff3df}
+.nade-stamp span{display:block;font-size:9px;color:#C94F76;letter-spacing:.14em;margin-top:2px}
+.nade-postmark{position:absolute;top:38px;right:50px;width:52px;height:52px;border:2.5px solid rgba(120,150,180,.75);border-radius:50%;color:rgba(90,125,160,.9);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:9px;line-height:1.3;letter-spacing:.08em;transform:rotate(-12deg);pointer-events:none;background:rgba(255,255,255,.12)}
+.nade-postmark:before,.nade-postmark:after{content:"〜〜〜";position:absolute;left:-30px;color:rgba(120,150,180,.65);font-size:11px;letter-spacing:-2px}
+.nade-postmark:before{top:14px}.nade-postmark:after{top:26px}
+.nade-addr-lines{margin-top:16px;color:#6B4A3F;font-size:12px;line-height:1.5}
+.nade-addr-lines .to{color:#C94F76;font-size:13px;transform:rotate(-1deg)}
+.nade-addr-line{border-bottom:1.5px solid #dcc49e;height:20px}
+.nade-letter-close{display:block;margin:9px auto 1px;font-family:"Yomogi","Yusei Magic","Hiragino Maru Gothic ProN",sans-serif;background:#f48fb1;color:#fff;border:none;border-radius:999px;padding:6px 22px;font-size:14px;letter-spacing:.08em;cursor:pointer;box-shadow:0 4px 10px rgba(222,62,115,.3)}
+@media(max-width:440px){.nade-letter-card{width:80vw}.nade-postcard-inner{padding:10px 11px 9px}.nade-postcard-cols{gap:9px}.nade-postcard-addr{padding-left:9px}.nade-letter-card h3{font-size:15px}.nade-letter-card p{font-size:12.5px}.nade-stamp{width:58px}.nade-stamp img{height:40px}.nade-postmark{width:48px;height:48px;top:36px;right:46px;font-size:8.5px}.nade-addr-lines{font-size:11.5px;margin-top:14px}}
 </style>
 <h2>なでなでココ🩷</h2>
 <p class="nade-sub">ココをタップしたり、なでなでしたりしてみてね</p>
