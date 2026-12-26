@@ -141,6 +141,130 @@
     </div>
   </section>
 
+<section id="nadenade" aria-label="なでなでココ">
+<style>
+.nade-sub{text-align:center;text-align:center;margin:6px 0 4px;font-size:14px}
+.nade-stage{position:relative;height:360px;touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer}
+.nade-floor{position:absolute;left:6%;right:6%;bottom:26px;height:44px;background:radial-gradient(ellipse at center,rgba(214,178,128,.45),rgba(214,178,128,0) 70%);border-radius:50%}
+#nade-coco{position:absolute;left:50%;bottom:18px;width:min(94%,440px);transform-origin:50% 92%;will-change:transform;pointer-events:none;filter:drop-shadow(0 6px 6px rgba(120,90,50,.18))}
+#nade-moko{position:absolute;right:2px;top:2px;width:72px;pointer-events:none;animation:nade-bob 3.2s ease-in-out infinite;will-change:transform}
+@keyframes nade-bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-9px) rotate(2deg)}}
+#nade-bubble{position:absolute;left:4%;top:14px;max-width:62%;background:#fff;border:2px solid #f0c9d4;border-radius:18px;padding:8px 13px;font-size:16px;opacity:0;transform:translateY(6px) scale(.94);transition:opacity .25s,transform .25s;pointer-events:none}
+#nade-bubble.show{opacity:1;transform:none}
+#nade-bubble:after{content:"";position:absolute;right:26px;bottom:-9px;width:14px;height:14px;background:#fff;border-right:2px solid #f0c9d4;border-bottom:2px solid #f0c9d4;transform:rotate(45deg)}
+.nade-ripple{position:absolute;border:3px solid rgba(244,130,170,.85);border-radius:50%;pointer-events:none;transform:translate(-50%,-50%);animation:nade-rip 1.15s cubic-bezier(.16,.84,.3,1) forwards;box-shadow:0 0 0 6px rgba(255,190,215,.28),inset 0 0 18px rgba(255,190,215,.45)}
+@keyframes nade-rip{0%{width:10px;height:10px;opacity:1}55%{opacity:.55}100%{width:190px;height:190px;opacity:0}}
+@keyframes nade-rise{0%{transform:translate(0,0) scale(.6);opacity:0}15%{opacity:1}100%{transform:translate(var(--dx),-190px) scale(1.15);opacity:0}}
+.nade-heart{position:absolute;color:#f48fb1;pointer-events:none;animation:nade-rise var(--t) ease-out forwards;text-shadow:0 1px 2px rgba(255,255,255,.8)}
+.nade-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:2px 4px 0}
+#nade-count{font-size:14px;background:#fff;border:1.5px solid #e8d3ae;border-radius:999px;padding:6px 14px}
+.nade-hint{text-align:center;font-size:13px;opacity:.8;margin:12px 0 2px}
+@media(max-width:420px){.nade-stage{height:320px}#nade-moko{width:68px;top:0;right:0}}
+#nadenade{background:linear-gradient(180deg,#fffaf0,#fff3df);border:2px solid #e8d3ae;border-radius:28px;overflow:hidden}
+#nadenade h2{text-align:center}
+.nade-sound{font:inherit;font-size:14px;background:#fff;border:1.5px solid #e8d3ae;border-radius:999px;padding:6px 14px;color:#5b4636;cursor:pointer}
+@media(prefers-reduced-motion:reduce){#nade-moko{animation:none}}</style>
+<h2>なでなでココ🩷</h2>
+<p class="nade-sub">ココをタップしたり、なでなでしたりしてみてね</p>
+<div class="nade-stage" id="nade-stage">
+<div class="nade-floor"></div>
+<img id="nade-coco" src="coco-newpose-normal.webp?v=20261226" alt="クッションに寝そべるココ" draggable="false">
+<img id="nade-moko" src="moko-beret.webp?v=20261226" alt="ベレー帽のモコ" draggable="false">
+<div id="nade-bubble">えへへ🩷</div>
+</div>
+<div class="nade-bar"><span id="nade-count">なでなで 0回</span><button class="nade-sound" id="nade-sound" type="button">音：あり</button></div>
+<p class="nade-hint">指を置いたまま、ゆっくりなでるのも気持ちいいよ</p>
+<script>(function(){
+const stage=document.getElementById('nade-stage'),coco=document.getElementById('nade-coco'),
+bubble=document.getElementById('nade-bubble'),countEl=document.getElementById('nade-count');
+const phrases=['えへへ🩷','ぷにぷにだね🩷','気持ちいい〜','もっとなでて🩷','ふにゃ〜','ありがと🩷','とろけちゃう〜'];
+const FACES=["coco-newpose-happy.webp?v=20261226", "coco-newpose-melting.webp?v=20261226", "coco-newpose-surprised.webp?v=20261226", "coco-newpose-shy.webp?v=20261226", "coco-newpose-wink.webp?v=20261226"];
+const FACE_NORMAL="coco-newpose-normal.webp?v=20261226";
+FACES.forEach(s=>{const i=new Image();i.src=s;});
+let faceI=0,faceTimer=null;
+function cycleFace(){coco.src=FACES[faceI++%FACES.length];clearTimeout(faceTimer);faceTimer=setTimeout(()=>{coco.src=FACE_NORMAL;},1500);}
+let state={count:0,sound:true,phraseI:0};try{state.count=+(localStorage.getItem('cocoNadenade')||0)}catch(e){}
+const soundBtn=document.getElementById('nade-sound');
+function render(){countEl.textContent='なでなで '+state.count+'回';soundBtn.textContent='音：'+(state.sound?'あり':'なし');}
+render();
+soundBtn.onclick=()=>{state.sound=!state.sound;render()};
+// jelly spring
+let sq=0,vel=0,tilt=0,tiltV=0,pressing=false,lastT=performance.now();
+let fingerX=0,fingerY=0,leanX=0,leanY=0,leanXV=0,leanYV=0,pressStart=0;
+function loop(t){const dt=Math.min(.033,(t-lastT)/1000);lastT=t;
+ // held finger sinks in deeper and deeper, like real mochi
+ const held=pressing?Math.min(1,(t-pressStart)/650):0;
+ const target=pressing?0.85+held*.30:0; // middle squash: felt, but Coco keeps her shape
+ const k=pressing?70:26,damp=pressing?11:2.6; // slow, long jelly wobble on release
+ vel+=((target-sq)*k-vel*damp)*dt;sq+=vel*dt;
+ tiltV+=((0-tilt)*22-tiltV*3.2)*dt;tilt+=tiltV*dt;
+ // body leans / stretches toward the finger while stroking
+ const tx=pressing?fingerX:0, ty=pressing?fingerY:0;
+ leanXV+=((tx-leanX)*34-leanXV*5.5)*dt;leanX+=leanXV*dt;
+ leanYV+=((ty-leanY)*34-leanYV*5.5)*dt;leanY+=leanYV*dt;
+ const breathe=Math.sin(t/1600)*0.008;
+ const sx=1+sq*.16+breathe+Math.abs(leanX)*.05;
+ const sy=Math.max(.78,1-sq*.19-breathe+leanY*.06);
+ const skew=leanX*7+tilt*.35;
+ coco.style.transform=`translateX(calc(-50% + ${leanX*22}px)) translateY(${leanY*14+sq*7}px) scale(${sx},${sy}) rotate(${tilt+leanX*3}deg) skewX(${skew}deg)`;
+ requestAnimationFrame(loop)}requestAnimationFrame(loop);
+function pop(){if(!state.sound)return;try{
+ actx=actx||new(window.AudioContext||window.webkitAudioContext)();
+ if(actx.state==='suspended')actx.resume();
+ const t=actx.currentTime,o=actx.createOscillator(),o2=actx.createOscillator(),g=actx.createGain(),f=actx.createBiquadFilter();
+ const base=notes[noteI++%notes.length];
+ o.type='sine';o.frequency.setValueAtTime(base*1.25,t);
+ o.frequency.exponentialRampToValueAtTime(base*.72,t+.34);
+ o2.type='triangle';o2.frequency.setValueAtTime(base*.5,t);
+ o2.frequency.exponentialRampToValueAtTime(base*.36,t+.34);
+ f.type='lowpass';f.frequency.value=720;f.Q.value=.6;
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.20,t+.035);
+ g.gain.exponentialRampToValueAtTime(.0001,t+.52);
+ o.connect(f);o2.connect(f);f.connect(g).connect(actx.destination);
+ o.start(t);o2.start(t);o.stop(t+.55);o2.stop(t+.55);
+}catch(e){}}
+let bubbleTimer;
+function pet(x,y,strong){
+ state.count++;try{localStorage.setItem('cocoNadenade',state.count)}catch(e){}render();cycleFace();
+ vel+=strong?3.4:2.0; tiltV+=(Math.random()-.5)*20;
+ pop(); if(navigator.vibrate)navigator.vibrate(strong?[22,35,38,30,18]:[12,25,20]);
+ const r=stage.getBoundingClientRect();
+ for(let ri=0;ri<2;ri++){const rip=document.createElement('div');rip.className='nade-ripple';
+  rip.style.left=(x-r.left)+'px';rip.style.top=(y-r.top)+'px';
+  rip.style.animationDelay=(ri*.16)+'s';rip.style.opacity=ri?'.55':'1';
+  stage.appendChild(rip);setTimeout(()=>rip.remove(),1450);}
+ for(let i=0;i<(strong?8:5);i++){
+  const s=document.createElement('div');s.className='nade-heart';
+  if(s.className==='nade-heart')s.textContent='♡';
+  const size=12+Math.random()*26;s.style.width=s.style.height=size+'px';
+  s.style.fontSize=size+'px';
+  s.style.left=(x-r.left+(Math.random()-.5)*90)+'px';
+  s.style.top=(y-r.top-10)+'px';
+  s.style.setProperty('--dx',((Math.random()-.5)*70)+'px');
+  s.style.setProperty('--t',(1.4+Math.random())+'s');
+  stage.appendChild(s);setTimeout(()=>s.remove(),2600);}
+ if(state.count%3===1){bubble.textContent=phrases[state.phraseI%phrases.length];
+   state={...state,phraseI:state.phraseI+1};saveState();
+  bubble.classList.add('show');clearTimeout(bubbleTimer);
+  bubbleTimer=setTimeout(()=>bubble.classList.remove('show'),1600);}
+}
+let down=false,lastX=0,lastY=0,dist=0;
+function trackFinger(e){const r=stage.getBoundingClientRect();
+ fingerX=Math.max(-1,Math.min(1,((e.clientX-r.left)/r.width-.5)*2));
+ fingerY=Math.max(-1,Math.min(1,((e.clientY-r.top)/r.height-.55)*2));}
+stage.addEventListener('pointerdown',e=>{down=true;pressing=true;dist=0;pressStart=performance.now();
+ lastX=e.clientX;lastY=e.clientY;trackFinger(e);stage.setPointerCapture(e.pointerId);
+ pet(e.clientX,e.clientY,true);});
+stage.addEventListener('pointermove',e=>{if(!down)return;
+ trackFinger(e);
+ dist+=Math.hypot(e.clientX-lastX,e.clientY-lastY);lastX=e.clientX;lastY=e.clientY;
+ tiltV+=Math.max(-9,Math.min(9,(e.movementX||0)*.10));
+ if(dist>46){dist=0;pet(e.clientX,e.clientY,false);}});
+const end=()=>{down=false;pressing=false;vel-=1.6;}; // release bounce-back
+stage.addEventListener('pointerup',end);stage.addEventListener('pointercancel',end);
+})();</script>
+</section>
+
   <section id="about">
     <h2>ココについて</h2>
     <img class="hero-img" src="coco-about-bubble-20261225.jpg?v=20261225" alt="シャボン玉ガーデンで遊ぶエキゾチックショートヘアのココ">
@@ -226,7 +350,7 @@
     </ul>
     <p class="note">グッズ（SUZURI）も準備中です。</p>
   </section>
-<section class="card"><h2>ミニゲーム</h2><p>ココのおさかなキャッチで遊べるよ🐟</p><p><a class="btn" href="game.html">遊ぶ</a></p></section><section class="card"><h2>ココの公式サイトへようこそ</h2><p>ここは、エキゾチックショートヘアの女の子「ココ（COCO）」の公式サイトです。ブルーグレーの短い毛と丸い顔、ぺちゃんこなお鼻がチャームポイントのココは、自分がブサカワなのを自覚しながら、いつかペルシャ猫みたいな美人さんになることを夢見ています。明るくてお茶目で、サバサバしていて芯の強い子。ドジかと思いきや、なぜか毎回ラッキーで終わるのがココの特技です。</p><p>このサイトでは、ココの6コマ漫画をまとめて読める「まんが図書館」、毎日1足ずつ集められる「ココのくつした図鑑」、おさかなをキャッチするミニゲーム、日替わりの「きょうのココ」「ココのひとこと占い」「おさかな日記」を楽しめます。漫画のセリフは絵の下に文字でも載せているので、ブラウザの翻訳機能で各国の言葉でも読めます。クリスマスのお話など、公式サイトでしか読めない限定回もあります。</p><p>ココの相棒は、クリスマスマーケットで出会ったおさかなの「モコ」。友達猫や、推しの「王子さま」も登場します。キャラクターの紹介は<a href="about.html">ココについて</a>のページに、ココ本人の文章は<a href="diary.html">ココの日記</a>に、気分で選べる漫画の一覧は<a href="themes.html">テーマ別のまとめ</a>にまとめました。ゆるくてブサカワなココの日常を、どうぞゆっくり楽しんでください。</p></section></main>
+<section class="card"><h2>ミニゲーム</h2><p>ココのおさかなキャッチで遊べるよ🐟</p><p><a class="btn" href="game.html">遊ぶ</a></p></section><section class="card"><h2>ココの公式サイトへようこそ</h2><p>ここは、エキゾチックショートヘアの女の子「ココ（COCO）」の公式サイトです。ブルーグレーの短い毛と丸い顔、ぺちゃんこなお鼻がチャームポイントのココは、自分がブサカワなのを自覚しながら、いつかペルシャ猫みたいな美人さんになることを夢見ています。明るくてお茶目で、サバサバしていて芯の強い子。ドジかと思いきや、なぜか毎回ラッキーで終わるのがココの特技です。</p><p>このサイトでは、ココの6コマ漫画をまとめて読める「まんが図書館」、毎日1足ずつ集められる「ココのくつした図鑑」、おさかなをキャッチするミニゲーム、日替わりの「きょうのココ」「ココのひとこと占い」「おさかな日記」、タップして癒される「なでなでココ」を楽しめます。漫画のセリフは絵の下に文字でも載せているので、ブラウザの翻訳機能で各国の言葉でも読めます。クリスマスのお話など、公式サイトでしか読めない限定回もあります。</p><p>ココの相棒は、クリスマスマーケットで出会ったおさかなの「モコ」。友達猫や、推しの「王子さま」も登場します。キャラクターの紹介は<a href="about.html">ココについて</a>のページに、ココ本人の文章は<a href="diary.html">ココの日記</a>に、気分で選べる漫画の一覧は<a href="themes.html">テーマ別のまとめ</a>にまとめました。ゆるくてブサカワなココの日常を、どうぞゆっくり楽しんでください。</p></section></main>
 <footer>
   <p><a href="https://www.instagram.com/coco_yuruyururu/" target="_blank" rel="noopener">Instagram @coco_yuruyururu</a></p>
   <p><a href="privacy.html">プライバシーポリシー</a></p>
