@@ -167,7 +167,19 @@
 #nadenade{background:linear-gradient(180deg,#fffaf0,#fff3df);border:2px solid #e8d3ae;border-radius:28px;overflow:hidden}
 #nadenade h2{text-align:center}
 .nade-sound{font:inherit;font-size:14px;background:#fff;border:1.5px solid #e8d3ae;border-radius:999px;padding:6px 14px;color:#5b4636;cursor:pointer}
-@media(prefers-reduced-motion:reduce){#nade-moko{animation:none}}</style>
+@media(prefers-reduced-motion:reduce){#nade-moko{animation:none}}
+#nade-moko.joy{animation:nade-joy .55s ease-in-out 6}
+@keyframes nade-joy{0%,100%{transform:translateY(0) rotate(-6deg) scale(1)}30%{transform:translateY(-26px) rotate(10deg) scale(1.12)}60%{transform:translateY(-6px) rotate(-12deg) scale(1.05)}}
+.nade-letter-btn{display:none;font:inherit;font-size:14px;background:#ffe3ee;border:1.5px solid #f0a8c0;border-radius:999px;padding:6px 14px;color:#8a3b57;cursor:pointer}
+.nade-letter-btn.show{display:inline-block}
+#nade-letter{position:fixed;inset:0;background:rgba(91,70,54,.45);display:none;align-items:center;justify-content:center;z-index:9999;padding:18px}
+#nade-letter.open{display:flex}
+.nade-letter-card{background:#fffaf0;border:3px solid #f0c9d4;border-radius:24px;max-width:420px;width:100%;padding:26px 24px;text-align:center;box-shadow:0 14px 40px rgba(91,70,54,.35);animation:nade-pop .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes nade-pop{from{transform:scale(.7) translateY(30px);opacity:0}to{transform:none;opacity:1}}
+.nade-letter-card h3{margin:4px 0 12px;font-size:20px;color:#8a3b57}
+.nade-letter-card p{line-height:1.9;margin:0 0 10px}
+.nade-letter-close{font:inherit;background:#f48fb1;color:#fff;border:none;border-radius:999px;padding:10px 28px;font-size:15px;cursor:pointer;margin-top:8px}
+</style>
 <h2>なでなでココ🩷</h2>
 <p class="nade-sub">ココをタップしたり、なでなでしたりしてみてね</p>
 <div class="nade-stage" id="nade-stage">
@@ -176,20 +188,60 @@
 <img id="nade-moko" src="moko-beret.webp?v=20261226" alt="ベレー帽のモコ" draggable="false">
 <div id="nade-bubble">えへへ🩷</div>
 </div>
-<div class="nade-bar"><span id="nade-count">なでなで 0回</span><button class="nade-sound" id="nade-sound" type="button">音：あり</button></div>
-<p class="nade-hint">指を置いたまま、ゆっくりなでるのも気持ちいいよ</p>
+<div class="nade-bar"><span id="nade-count">なでなで 0回</span><button class="nade-letter-btn" id="nade-letter-btn" type="button">💌 お手紙</button><button class="nade-sound" id="nade-sound" type="button">音：あり</button></div>
+<p class="nade-hint" id="nade-hint">指を置いたまま、ゆっくりなでるのも気持ちいいよ。100回なでると、いいことあるかも🩷</p>
+<div id="nade-letter" role="dialog" aria-modal="true" aria-label="ココからのお手紙">
+<div class="nade-letter-card">
+<div style="font-size:34px">💌</div>
+<h3>100回なでなで、ありがとう🩷</h3>
+<p>いっぱいなでてくれて、<br>ココはとろとろに幸せだよ。</p>
+<p>モコも大喜びしてるね🐟<br>これからも、ぷにぷにしに来てね。</p>
+<p style="text-align:right">― ココとモコより🩷</p>
+<button class="nade-letter-close" id="nade-letter-close" type="button">とじる</button>
+</div>
+</div>
 <script>(function(){
 const stage=document.getElementById('nade-stage'),coco=document.getElementById('nade-coco'),
 bubble=document.getElementById('nade-bubble'),countEl=document.getElementById('nade-count');
 const phrases=['えへへ🩷','ぷにぷにだね🩷','気持ちいい〜','もっとなでて🩷','ふにゃ〜','ありがと🩷','とろけちゃう〜'];
 const FACES=["coco-newpose-happy.webp?v=20261226", "coco-newpose-melting.webp?v=20261226", "coco-newpose-surprised.webp?v=20261226", "coco-newpose-shy.webp?v=20261226", "coco-newpose-wink.webp?v=20261226"];
 const FACE_NORMAL="coco-newpose-normal.webp?v=20261226";
+const FACE_SPECIAL="coco-newpose-special100.webp?v=20261226b";
+new Image().src=FACE_SPECIAL;
 FACES.forEach(s=>{const i=new Image();i.src=s;});
 let faceI=0,faceTimer=null;
 function cycleFace(){coco.src=FACES[faceI++%FACES.length];clearTimeout(faceTimer);faceTimer=setTimeout(()=>{coco.src=FACE_NORMAL;},1500);}
-let state={count:0,sound:true,phraseI:0};try{state.count=+(localStorage.getItem('cocoNadenade')||0)}catch(e){}
+let state={count:0,sound:true,phraseI:0,unlocked:false};try{state.count=+(localStorage.getItem('cocoNadenade')||0);state.unlocked=localStorage.getItem('cocoNadenade100')==='1'}catch(e){}
 const soundBtn=document.getElementById('nade-sound');
-function render(){countEl.textContent='なでなで '+state.count+'回';soundBtn.textContent='音：'+(state.sound?'あり':'なし');}
+const moko=document.getElementById('nade-moko'),letter=document.getElementById('nade-letter'),
+letterBtn=document.getElementById('nade-letter-btn'),hintEl=document.getElementById('nade-hint');
+let actx=null,noteI=0;const notes=[392,440,494,523,587,659,784];
+function saveState(){try{localStorage.setItem('cocoNadenade',state.count);if(state.unlocked)localStorage.setItem('cocoNadenade100','1')}catch(e){}}
+function render(){countEl.textContent='なでなで '+state.count+'回';soundBtn.textContent='音：'+(state.sound?'あり':'なし');
+ letterBtn.classList.toggle('show',state.unlocked);
+ hintEl.textContent=state.unlocked?'100回達成🩷 お手紙ボタンからいつでも読めるよ':(state.count>=90?'あと'+(100-state.count)+'回で、いいことあるかも🩷':'指を置いたまま、ゆっくりなでるのも気持ちいいよ。100回なでると、いいことあるかも🩷');}
+letterBtn.onclick=()=>letter.classList.add('open');
+document.getElementById('nade-letter-close').onclick=()=>letter.classList.remove('open');
+letter.addEventListener('click',e=>{if(e.target===letter)letter.classList.remove('open')});
+function celebrate100(){
+ state.unlocked=true;saveState();render();
+ clearTimeout(faceTimer);coco.src=FACE_SPECIAL;
+ faceTimer=setTimeout(()=>{coco.src=FACE_NORMAL;},4500);
+ moko.classList.remove('joy');void moko.offsetWidth;moko.classList.add('joy');
+ setTimeout(()=>moko.classList.remove('joy'),3400);
+ const r=stage.getBoundingClientRect(),mr=moko.getBoundingClientRect();
+ for(let i=0;i<26;i++){const s=document.createElement('div');s.className='nade-heart';s.textContent='♡';
+  const size=16+Math.random()*30;s.style.width=s.style.height=size+'px';s.style.fontSize=size+'px';
+  s.style.left=(mr.left-r.left+mr.width/2+(Math.random()-.5)*130)+'px';
+  s.style.top=(mr.top-r.top+10)+'px';
+  s.style.setProperty('--dx',((Math.random()-.5)*120)+'px');
+  s.style.setProperty('--t',(1.8+Math.random()*1.4)+'s');
+  stage.appendChild(s);setTimeout(()=>s.remove(),3400);}
+ bubble.textContent='100回だ〜🩷';bubble.classList.add('show');
+ clearTimeout(bubbleTimer);bubbleTimer=setTimeout(()=>bubble.classList.remove('show'),2600);
+ if(navigator.vibrate)navigator.vibrate([30,40,30,40,60]);
+ setTimeout(()=>letter.classList.add('open'),900);
+}
 render();
 soundBtn.onclick=()=>{state.sound=!state.sound;render()};
 // jelly spring
@@ -229,7 +281,13 @@ function pop(){if(!state.sound)return;try{
 }catch(e){}}
 let bubbleTimer;
 function pet(x,y,strong){
- state.count++;try{localStorage.setItem('cocoNadenade',state.count)}catch(e){}render();cycleFace();
+ state.count++;saveState();render();
+ if(state.count>=100&&!state.unlocked){celebrate100();}
+ else if(state.count===50||state.count===90){cycleFace();
+  bubble.textContent=state.count===50?'半分きたね🩷':'もうすぐだね🩷';
+  bubble.classList.add('show');clearTimeout(bubbleTimer);
+  bubbleTimer=setTimeout(()=>bubble.classList.remove('show'),1800);}
+ else cycleFace();
  vel+=strong?3.4:2.0; tiltV+=(Math.random()-.5)*20;
  pop(); if(navigator.vibrate)navigator.vibrate(strong?[22,35,38,30,18]:[12,25,20]);
  const r=stage.getBoundingClientRect();
@@ -247,7 +305,7 @@ function pet(x,y,strong){
   s.style.setProperty('--dx',((Math.random()-.5)*70)+'px');
   s.style.setProperty('--t',(1.4+Math.random())+'s');
   stage.appendChild(s);setTimeout(()=>s.remove(),2600);}
- if(state.count%3===1){bubble.textContent=phrases[state.phraseI%phrases.length];
+ if(state.count%3===1&&state.count!==100&&state.count!==50&&state.count!==90){bubble.textContent=phrases[state.phraseI%phrases.length];
    state={...state,phraseI:state.phraseI+1};saveState();
   bubble.classList.add('show');clearTimeout(bubbleTimer);
   bubbleTimer=setTimeout(()=>bubble.classList.remove('show'),1600);}
