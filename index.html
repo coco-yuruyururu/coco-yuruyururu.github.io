@@ -176,12 +176,15 @@
 @keyframes nade-joy{0%,100%{transform:translateY(0) rotate(-6deg) scale(1)}30%{transform:translateY(-26px) rotate(10deg) scale(1.12)}60%{transform:translateY(-6px) rotate(-12deg) scale(1.05)}}
 .nade-letter-btn{display:none;font-family:"Yomogi","Yusei Magic","Hiragino Maru Gothic ProN",sans-serif;font-size:16px;background:#ffe3ee;border:1.5px solid #f0a8c0;border-radius:999px;padding:6px 14px;color:#C94F76;cursor:pointer}
 .nade-letter-btn.show{display:inline-block}
-#nade-letter{position:fixed;inset:0;background:rgba(91,70,54,.45);display:none;align-items:center;justify-content:center;z-index:9999;padding:14px}
+#nade-letter{position:fixed;inset:0;overflow:hidden;background:rgba(91,70,54,.45);display:none;align-items:center;justify-content:center;z-index:9999;padding:14px}
 #nade-letter.open{display:flex}
-.nade-letter-card{width:min(80vw,340px);max-width:340px;padding:7px;border-radius:14px;background:repeating-linear-gradient(45deg,#f48fb1 0 14px,#fffaf0 14px 24px,#9fc8e8 24px 38px,#fffaf0 38px 48px);box-shadow:0 16px 42px rgba(91,70,54,.38);animation:nade-pop .45s cubic-bezier(.2,1.6,.4,1);font-family:"Yomogi","Yusei Magic","Hiragino Maru Gothic ProN",sans-serif;transform:rotate(-1deg)}
+.nade-letter-card{width:min(80vw,340px);max-width:340px;padding:7px;border-radius:14px;background:repeating-linear-gradient(45deg,#f48fb1 0 14px,#fffaf0 14px 24px,#9fc8e8 24px 38px,#fffaf0 38px 48px);box-shadow:0 16px 42px rgba(91,70,54,.38);animation:nade-flyin 1.15s cubic-bezier(.22,.9,.32,1) both;will-change:transform,opacity;font-family:"Yomogi","Yusei Magic","Hiragino Maru Gothic ProN",sans-serif;transform:rotate(-1deg)}
 .nade-postcard-inner{position:relative;background:radial-gradient(circle at 18% 12%,#fff 0,#fffaf0 55%,#fff3df 100%);border:1.5px solid #ecd9b8;border-radius:8px;padding:11px 12px 10px;overflow:hidden}
 .nade-postcard-inner:before{content:"♡  ♡  ♡";position:absolute;left:14px;bottom:8px;color:#f3b8cb;font-size:13px;letter-spacing:6px}
-@keyframes nade-pop{from{transform:scale(.7) translateY(30px) rotate(-4deg);opacity:0}to{transform:rotate(-1deg);opacity:1}}
+@keyframes nade-flyin{0%{transform:translate(115vw,-62vh) rotate(32deg) scale(.55);opacity:0;box-shadow:0 4px 10px rgba(91,70,54,.15)}18%{opacity:1}42%{transform:translate(-9vw,7vh) rotate(-11deg) scale(1.04);box-shadow:0 26px 50px rgba(91,70,54,.42)}60%{transform:translate(4vw,-3.5vh) rotate(5deg) scale(.99)}76%{transform:translate(-1.6vw,1.6vh) rotate(-3.2deg) scale(1.01)}88%{transform:translate(.7vw,-.7vh) rotate(.6deg) scale(1)}100%{transform:translate(0,0) rotate(-1deg) scale(1);opacity:1;box-shadow:0 16px 42px rgba(91,70,54,.38)}}
+#nade-letter.open{animation:nade-backdrop .5s ease both}
+@keyframes nade-backdrop{from{background:rgba(91,70,54,0)}to{background:rgba(91,70,54,.45)}}
+@media (prefers-reduced-motion:reduce){.nade-letter-card{animation:nade-pop .3s ease both}#nade-letter.open{animation:none}@keyframes nade-pop{from{opacity:0}to{opacity:1;transform:rotate(-1deg)}}}
 .nade-postcard-head{display:flex;justify-content:space-between;align-items:center;color:#b08a68;font-size:10px;letter-spacing:.28em;border-bottom:1.5px dashed #e8cfae;padding-bottom:5px;margin-bottom:8px}
 .nade-postcard-cols{display:flex;gap:10px;text-align:left}
 .nade-postcard-msg{flex:1.25;min-width:0}
