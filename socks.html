@@ -75,6 +75,14 @@ summary{cursor:pointer;font-weight:bold;color:var(--pink-deep)}
 .moko img{width:100%;display:block;border-radius:50%;background:#fff;border:2px solid #DCEBF2}
 .moko .ribbon{position:absolute;top:-8px;right:-4px;font-size:1.7rem;transform:rotate(14deg)}
 .btn{display:inline-block;background:var(--pink-deep);color:#fff;text-decoration:none;font-weight:bold;padding:10px 22px;border-radius:999px;margin-top:10px}
+
+.sock-detail{background:#fff;border:2px solid var(--line);border-radius:18px;padding:16px;margin-top:16px}
+.sock-detail h3{font-size:1.05rem;margin-bottom:8px;color:var(--pink-deep)}
+.sock-detail dl{display:grid;grid-template-columns:5.5em 1fr;gap:4px 10px;margin:10px 0}
+.sock-detail dt{font-weight:bold;color:#8a7663}
+.sock-detail dd{margin:0}
+.detail-sec h3{font-size:1.05rem;margin:16px 0 6px;color:var(--pink-deep)}
+.detail-sec p{margin-bottom:10px}
 footer{text-align:center;padding:24px 16px 40px;font-size:.85rem;color:#8a7663}
 footer a{color:var(--pink-deep);text-decoration:none;font-weight:bold}
 </style>
@@ -90,6 +98,18 @@ footer a{color:var(--pink-deep);text-decoration:none;font-weight:bold}
 <div class="today">
 <div class="sock" id="today-sock"></div>
 <div><b id="today-msg"></b><p id="today-name"></p><p class="note" id="today-note"></p></div>
+</div>
+<div class="sock-detail" id="sock-detail">
+<h3>🧦 今日のくつした紹介</h3>
+<p id="detail-lead"></p>
+<dl>
+<dt>色</dt><dd id="detail-color"></dd>
+<dt>柄</dt><dd id="detail-pattern"></dd>
+<dt>飾り</dt><dd id="detail-charm"></dd>
+<dt>素材感</dt><dd id="detail-fabric"></dd>
+<dt>形</dt><dd id="detail-shape"></dd>
+</dl>
+<p class="note" id="detail-note"></p>
 </div>
 <div class="xmas-box" id="xmas-box" hidden>
 <h3>🎄 クリスマス限定靴下 🎄</h3>
@@ -110,6 +130,21 @@ footer a{color:var(--pink-deep);text-decoration:none;font-weight:bold}
 <h2>くつした図鑑の楽しみ方</h2>
 <p>ココのくつした図鑑は、公式サイトに来てくれると1日1足、No.1から順番に靴下がもらえるコレクションです。全200種類で、色も柄も飾りも毎日違います。男女どちらも履ける落ち着いた現代風のデザインを中心に、たまに女の子らしい色や、無地に筆記体の刺繍が入ったおしゃれな一足も混ざります。まだ持っていない靴下は影と「？」で表示されるので、明日はどんな一足がもらえるか、わくわくしながら集めてください。クリスマスやお正月には、その日だけの限定靴下も別枠でもらえます。もらった限定靴下は、その後も図鑑の限定枠に残ります。</p>
 <p>達成のごほうびは、10足でココの部屋にガーランド、25足でベレー帽のモコ、50足で特別な靴下とココのお手紙、100足で金の靴下と秘密の1コマ、150足で部屋の金の縁取り、200足で記念イラストです。毎日少しずつ集めて、ココの部屋を一緒に飾ってくださいね。漫画は<a href="manga.html">まんが図書館</a>、ココの文章は<a href="diary.html">ココの日記</a>でも楽しめます。</p>
+</section>
+
+<section class="detail-sec">
+<h2>靴下の素材・柄・色のこだわり</h2>
+<p>図鑑の中の靴下は、ココが毎日一足ずつ選んでくれる、ココの世界の靴下です。実物の商品ではないけれど、ココの中では一足ごとに素材の手ざわりや柄の意味が決まっていて、今日の靴下紹介にもその日の一足のことが書かれます。ここでは、200種類全体のこだわりを紹介しますね。</p>
+<h3>素材感は、季節と気分で</h3>
+<p>冬の寒い日には、内側がふわふわのパイル編みで足を包んでくれるような、あたたかい素材感の靴下が多めです。春や秋にはさらっとした綿のような手ざわり、夏には風が通るような薄手の編み目、というふうに、ココは季節に合わせて素材感を変えています。同じ色でも、ふわふわなのか、さらさらなのかで印象がずいぶん変わるので、素材感も図鑑の楽しみのひとつです。雨の日には少し厚めで頼もしい一足、晴れた日には軽やかな一足、という選び方もココらしいところです。</p>
+<h3>柄は、水玉から星空まで</h3>
+<p>柄は全部でたくさんあります。定番の水玉・しましま・ハート・星・チェックに加えて、小さいモコが並ぶ「モコいっぱい」、夕焼けのグラデーション、流れ星の星空、波のうねり、幾何学アート、おさかなの群れなど、ちょっと意外な柄も混ざります。連続する日は色だけでなく柄も飾りも全部変わるように並んでいるので、昨日と今日でまったく違う一足に出会えます。無地の日は、イニシャルや英語の刺繍が主役になる、すっきりした一足です。</p>
+<h3>色は、落ち着いた色を中心に</h3>
+<p>色はネイビー・グレー・オリーブ・ベージュ・くすみブルー・ブラウン・チャコールといった、男女どちらも履ける落ち着いた現代風の色が中心です。その中に、さくら・ラベンダー・ベリーのような女の子らしい色がたまに混ざって、図鑑全体がやわらかい雰囲気になっています。派手すぎず、でも地味にもならない色の組み合わせは、ココの部屋や漫画の色合いともそろえています。</p>
+<h3>履き口なしの、すーっとした形</h3>
+<p>形のこだわりは、履き口の帯がない、すーっとしたシルエットが大半なことです。足首まわりがすっきりして、柄や刺繍がきれいに見えるからです。ときどき履き口ありの一足も出てくるので、形の違いを見比べるのも楽しいですよ。無地に筆記体で「Coco」や「Moko」のイニシャルが刺繍された靴下や、「Lucky day」「Sweet dreams」のような手書き風の英語が入った靴下は、かっこよさと可愛さの両方を狙ったココのお気に入りです。</p>
+<h3>毎日来たくなる理由</h3>
+<p>くつした図鑑は、1日1足しかもらえません。だからこそ、明日はどんな色で、どんな柄で、どんな素材感の一足が来るのか、毎日ちょっとした楽しみになります。集まった靴下はリストでいつでも見返せて、まだ持っていない靴下は影と「？」で表示されます。10足、25足と集まるごとにココの部屋に飾りが増えていくので、コレクションと部屋の変化を一緒に楽しんでください。漫画は<a href="manga.html">まんが図書館</a>、登場人物の紹介は<a href="characters.html">登場人物ページ</a>でも読めます。</p>
 </section>
 
 <section>
@@ -246,6 +281,106 @@ footer a{color:var(--pink-deep);text-decoration:none;font-weight:bold}
       draw(btn.dataset.f);
     });
   });
+})();
+</script>
+<script>
+/* 今日のくつした紹介: その日の一足(No.)に合わせて素材・柄・色の紹介文を出し分ける。
+   既存の収集・限定枠・localStorageには触らない読み取り専用。 */
+(function(){
+  if (!window.CocoSocks) return;
+  var count = Math.min(200, Math.max(0, parseInt(localStorage.getItem("cocoSocksCount") || "0", 10) || 0));
+  var no = Math.max(1, count);
+  var info = CocoSocks.sockInfo(no);
+  var colorName = CocoSocks.COLORS[info.colorIndex][0];
+  var patternName = CocoSocks.PATTERNS[info.pattern];
+  var charmName = CocoSocks.CHARMS[info.charm];
+
+  var COLOR_TEXT = {
+    "ネイビー": "深い夜空みたいなネイビー。落ち着いていて、どんな柄とも相性がいい色だよ。",
+    "さくら": "やわらかい桜色。ココのほっぺみたいに、ふんわり優しい気持ちになる色だよ。",
+    "グレー": "すっきりしたグレー。男女どちらも履きやすい、頼もしい定番カラーだよ。",
+    "オリーブ": "若葉みたいなオリーブ。自然の色で、のんびりした気分になれるよ。",
+    "ベージュ": "あたたかいベージュ。ココの漫画の背景みたいに、ほっとする色だよ。",
+    "ラベンダー": "淡いラベンダー。シャボン玉に映る光みたいに、夢のある色だよ。",
+    "くすみブルー": "少し灰色がかった、くすみブルー。海と空の間の色で、おしゃれな雰囲気だよ。",
+    "ブラウン": "ほっとするブラウン。ココアみたいにあたたかくて、秋冬にぴったりだよ。",
+    "ベリー": "甘酸っぱいベリー色。女の子らしい可愛さが、ちょうどいい濃さだよ。",
+    "チャコール": "きりっとしたチャコール。かっこよく決めたい日の一足だよ。"
+  };
+  var PATTERN_TEXT = {
+    "水玉": "丸い水玉が並ぶ柄。シャボン玉みたいで、ココのお気に入りだよ。",
+    "しましま": "すっきりした、しましま模様。歩くたびにリズムが出る柄だよ。",
+    "ハート": "小さいハートが散らばる柄。見るだけで嬉しくなるね。",
+    "星": "星がきらめく柄。夜空を足元に連れて歩けるよ。",
+    "チェック": "格子模様のチェック。きちんとした感じと可愛さの両方がある柄だよ。",
+    "無地": "飾りのない無地。だからこそ、刺繍や色の美しさが引き立つ一足だよ。",
+    "モコいっぱい": "小さいモコがたくさん並ぶ柄。どこを見てもモコで、にこにこしちゃうね。",
+    "斜め切り替えペア": "斜めに色が切り替わる、左右で少し違うペア。見る角度で表情が変わるよ。",
+    "夕焼けグラデーション": "夕焼け空みたいに色が移り変わる柄。帰り道の空を思い出すね。",
+    "星空・流れ星": "星空に流れ星が走る柄。お願いごとをしながら履きたい一足だよ。",
+    "波のうねり": "海の波みたいにうねる柄。モコが泳ぐ海を思い出すね。",
+    "幾何学アート": "図形が組み合わさる幾何学アート。美術館みたいな、かっこいい柄だよ。",
+    "半分チェック切り替え": "半分だけチェックに切り替わる柄。左右の違いを楽しめるよ。",
+    "かかとだけベリー": "かかとだけベリー色の、さりげない柄。後ろ姿が可愛い一足だよ。",
+    "つま先にじみピンク": "つま先にピンクがにじむ柄。ほっぺが染まるみたいで可愛いね。",
+    "流れるライン": "線が流れるように走る柄。風みたいに軽やかな印象だよ。",
+    "大きなモコ横切り": "大きなモコが横切る柄。主役級の存在感で、思わず笑っちゃうね。",
+    "おさかなの群れ": "おさかなの群れが泳ぐ柄。モコの友達がいっぱいだよ。",
+    "斜めに流れる文字": "文字が斜めに流れる柄。手書きの手紙みたいな、おしゃれな一足だよ。"
+  };
+  var CHARM_TEXT = {
+    "おさかな": "小さいおさかなの刺繍がワンポイント。ココの耳横の飾りとおそろいだよ。",
+    "リボン": "小さいリボンの飾り。しっぽのリボンとおそろいで、特別な気分だよ。",
+    "お花": "小さいお花の飾り。春の野原みたいに、やさしい気持ちになるね。",
+    "肉球": "肉球の飾り。ココのハート型の肉球がモデルだよ。",
+    "イニシャル": "筆記体のイニシャル刺繍だけの、すっきりかっこいい一足だよ。",
+    "英語文字": "手書き風の英語の刺繍が入った一足。言葉の意味も楽しんでね。",
+    "モコ": "モコが主役の飾り。相棒と一緒にお出かけできるね。",
+    "アート": "アートなデザインそのものが飾り。眺めるだけでも楽しい一足だよ。"
+  };
+  var FABRICS = [
+    "内側がふわふわのパイル編みで、足を包んでくれるようなあたたかい素材感だよ。",
+    "さらっとした綿のような手ざわりで、一年中履きやすい素材感だよ。",
+    "少し厚めで頼もしい編み地。寒い日のお出かけにぴったりの素材感だよ。",
+    "風が通るような薄手の編み目で、軽やかな素材感だよ。",
+    "もちっとした伸びのいい編み地で、足にやさしくフィットする素材感だよ。",
+    "起毛したやわらかい表面で、なでたくなるような素材感だよ。"
+  ];
+
+  var lead, note;
+  if (no === 50) {
+    lead = "No.50「特別なさくら靴下」は、50足集めた記念の特別な一足だよ。";
+  } else if (no === 100) {
+    lead = "No.100「金の靴下」は、100足集めた記念の、きらきら輝く特別な一足だよ。";
+  } else if (no === 200) {
+    lead = "No.200「記念の虹色靴下」は、200種類全部そろった記念の、虹色の特別な一足だよ。";
+  } else {
+    lead = "今日の一足は No." + no + "「" + info.name + "」。ココが選んだ理由を紹介するね。";
+  }
+  note = count >= 200
+    ? "200種類ぜんぶ集めてくれてありがとう。図鑑の靴下は、リストでいつでも見返せるよ🧦"
+    : "明日来たら、No." + (no + 1) + "の紹介に変わるよ。どんな一足か楽しみにしててね🧦";
+
+  var SPECIAL = {
+    50: ["さくら色。特別な記念の一足らしく、やわらかい桜色だよ。", "記念の特別デザイン。50足の節目にふさわしい一足だよ。", "ココのお手紙と一緒にもらえる、特別な飾りだよ。"],
+    100: ["金色。きらきら輝く、100足記念の特別な色だよ。", "記念の特別デザイン。秘密の1コマと一緒にもらえる一足だよ。", "金の輝きそのものが飾りだよ。"],
+    200: ["虹色。200種類全部そろった記念に、虹みたいに色とりどりだよ。", "記念の特別デザイン。図鑑の最後を飾る一足だよ。", "記念イラストと一緒にもらえる、特別な飾りだよ。"]
+  };
+  document.getElementById("detail-lead").textContent = lead;
+  if (SPECIAL[no]) {
+    document.getElementById("detail-color").textContent = SPECIAL[no][0];
+    document.getElementById("detail-pattern").textContent = SPECIAL[no][1];
+    document.getElementById("detail-charm").textContent = SPECIAL[no][2];
+  } else {
+    document.getElementById("detail-color").textContent = colorName + "。" + (COLOR_TEXT[colorName] || "");
+    document.getElementById("detail-pattern").textContent = patternName + "。" + (PATTERN_TEXT[patternName] || "");
+    document.getElementById("detail-charm").textContent = charmName + "。" + (CHARM_TEXT[charmName] || "");
+  }
+  document.getElementById("detail-fabric").textContent = FABRICS[no % FABRICS.length];
+  document.getElementById("detail-shape").textContent = info.sleek
+    ? "履き口の帯がない、すーっとした形。足首まわりがすっきりして、柄がきれいに見えるよ。"
+    : "履き口のある、しっかりした形。ずり落ちにくくて、元気にお出かけできるよ。";
+  document.getElementById("detail-note").textContent = note;
 })();
 </script>
 <script src="christmas2026.js?v=20261224a" defer></script>
