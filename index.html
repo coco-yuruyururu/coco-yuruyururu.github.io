@@ -388,6 +388,24 @@ p,li,a,button{overflow-wrap:break-word}
   #otoshidama-omikuji .ny-card{padding:16px 12px}
   #otoshidama-omikuji .ny-result{min-height:96px}
 }
+/* あつめたお年玉コレクション */
+#otoshidama-omikuji .ny-collection{max-width:920px;margin:16px auto 0;padding:18px 16px;border:2px dashed rgba(201,95,125,.45);border-radius:18px;background:rgba(255,255,255,.72);text-align:center}
+#otoshidama-omikuji .ny-collection h3{margin:0 0 6px;color:#8a4b3a;font-size:1.2rem}
+#otoshidama-omikuji .ny-collection-note{margin:0 0 12px;line-height:1.65;font-size:.94rem}
+#otoshidama-omikuji .ny-collection-empty{margin:0;line-height:1.7;color:#9c7a6d}
+#otoshidama-collection-keep{box-sizing:border-box;max-width:100%;margin:14px 0;padding:14px 16px;border:2px dashed rgba(201,95,125,.45);border-radius:18px;background:linear-gradient(145deg,#fff7e8,#ffe9ef);color:#6b4a3f}
+#otoshidama-collection-keep[hidden]{display:none}
+#otoshidama-collection-keep summary{cursor:pointer;font-weight:bold;color:#8a4b3a;text-align:center;list-style-position:inside}
+#otoshidama-collection-keep .ny-collection-note{margin:10px 0 12px;line-height:1.65;font-size:.94rem;text-align:center}
+#otoshidama-omikuji .ny-collection-list,#otoshidama-collection-keep .ny-collection-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px;max-width:920px;margin:0 auto}
+#otoshidama-omikuji .ny-collection-card,#otoshidama-collection-keep .ny-collection-card{box-sizing:border-box;min-width:0;padding:12px 8px 10px;border:2px solid #f2b8c6;border-radius:15px;background:#fff8ec;color:#6b4a3f;font:inherit;cursor:pointer;text-align:center;transition:transform .2s ease,box-shadow .2s ease;-webkit-tap-highlight-color:transparent}
+#otoshidama-omikuji .ny-collection-card:hover,#otoshidama-omikuji .ny-collection-card:focus-visible,#otoshidama-collection-keep .ny-collection-card:hover,#otoshidama-collection-keep .ny-collection-card:focus-visible{transform:translateY(-3px) rotate(-1deg);box-shadow:0 7px 14px rgba(180,90,80,.2);outline:3px solid rgba(242,184,198,.75);outline-offset:2px}
+#otoshidama-omikuji .ny-collection-card.is-rare,#otoshidama-collection-keep .ny-collection-card.is-rare{border-color:#e9b44c;background:linear-gradient(160deg,#fff8dc,#ffe9a8);box-shadow:0 4px 14px rgba(217,154,53,.35)}
+#otoshidama-omikuji .ny-collection-date,#otoshidama-collection-keep .ny-collection-date{display:block;font-size:.78rem;color:#9c7a6d}
+#otoshidama-omikuji .ny-collection-icon,#otoshidama-collection-keep .ny-collection-icon{display:block;margin:3px 0;font-size:1.7rem;line-height:1.3}
+#otoshidama-omikuji .ny-collection-name,#otoshidama-collection-keep .ny-collection-name{display:block;font-size:.88rem;font-weight:bold;line-height:1.45;color:#b94f70;overflow-wrap:anywhere}
+#otoshidama-omikuji .ny-collection-card.is-rare .ny-collection-name,#otoshidama-collection-keep .ny-collection-card.is-rare .ny-collection-name{color:#a86a08}
+@media(max-width:420px){#otoshidama-omikuji .ny-collection-list,#otoshidama-collection-keep .ny-collection-list{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}}
 /* お年玉・おみくじ ポップアップ */
 #ny-popup{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:18px;box-sizing:border-box}
 #ny-popup[hidden]{display:none}
@@ -475,6 +493,12 @@ p,li,a,button{overflow-wrap:break-word}
 <div class="ny-result ny-paper" id="ny-omikuji-result" hidden aria-live="polite"></div>
 </div>
 </div>
+<div class="ny-collection" id="ny-collection">
+<h3>🧧 あつめたお年玉</h3>
+<p class="ny-collection-note">引いた中身は、カードになってここに残るよ。<br>タップすると、大きく見返せるよ🩷</p>
+<p class="ny-collection-empty" id="ny-collection-empty">まだないよ。お年玉をあけると、ここに残るよ🧧</p>
+<div class="ny-collection-list" id="ny-collection-list"></div>
+</div>
 <div id="ny-popup" hidden role="dialog" aria-modal="true" aria-labelledby="ny-popup-title">
 <div class="ny-popup-backdrop" id="ny-popup-backdrop"></div>
 <div class="ny-popup-card">
@@ -493,9 +517,9 @@ p,li,a,button{overflow-wrap:break-word}
   var preview=false;
   try{preview=new URLSearchParams(window.location.search).get('otoshidama')==='preview';}catch(e){}
   var isNewYear=now.getFullYear()===2027&&now.getMonth()===0&&now.getDate()>=1&&now.getDate()<=3;
-  if(!isNewYear&&!preview){return;}
   var section=document.getElementById('otoshidama-omikuji');
-  section.hidden=false;
+  var sectionVisible=isNewYear||preview;
+  if(sectionVisible){section.hidden=false;}
   var pad=function(n){return (n<10?'0':'')+n;};
   var dateKey=now.getFullYear()+'-'+pad(now.getMonth()+1)+'-'+pad(now.getDate());
   var prizes=[
@@ -531,6 +555,7 @@ p,li,a,button{overflow-wrap:break-word}
     {name:'吉',text:'ココ「ココママのごはんみたいに、ほっとする時間が力になりそうだね」',lucky:'ラッキー：温かいスープ'}
   ];
 var popup=document.getElementById('ny-popup');
+  document.body.appendChild(popup);
   var popupKicker=document.getElementById('ny-popup-kicker');
   var popupIcon=document.getElementById('ny-popup-icon');
   var popupTitle=document.getElementById('ny-popup-title');
@@ -586,6 +611,105 @@ var popup=document.getElementById('ny-popup');
   function save(key,index){
     try{window.localStorage.setItem(key,String(index));}catch(e){}
   }
+  var collectionKey='cocoOtoshidamaCollectionV1';
+  function loadCollection(){
+    try{
+      var list=JSON.parse(window.localStorage.getItem(collectionKey)||'[]');
+      return Array.isArray(list)?list:[];
+    }catch(e){return[];}
+  }
+  function storeCollection(list){
+    try{window.localStorage.setItem(collectionKey,JSON.stringify(list));}catch(e){}
+  }
+  function formatCollectionDate(date){
+    var parts=String(date).split('-');
+    if(parts.length!==3){return String(date);}
+    return parseInt(parts[0],10)+'年'+parseInt(parts[1],10)+'月'+parseInt(parts[2],10)+'日';
+  }
+  function renderCollection(){
+    var list=loadCollection().slice().sort(function(a,b){return a.date<b.date?-1:(a.date>b.date?1:0);});
+    var targets=[document.getElementById('ny-collection-list'),document.getElementById('ny-collection-keep-list')];
+    for(var t=0;t<targets.length;t++){
+      var box=targets[t];
+      if(!box){continue;}
+      box.innerHTML='';
+      for(var i=0;i<list.length;i++){
+        (function(item){
+          var card=document.createElement('button');
+          card.type='button';
+          card.className='ny-collection-card'+(item.rare?' is-rare':'');
+          card.setAttribute('aria-label',formatCollectionDate(item.date)+'のお年玉「'+item.title+'」を大きく見る');
+          var dateEl=document.createElement('span');
+          dateEl.className='ny-collection-date';
+          dateEl.textContent=formatCollectionDate(item.date);
+          var iconEl=document.createElement('span');
+          iconEl.className='ny-collection-icon';
+          iconEl.setAttribute('aria-hidden','true');
+          iconEl.textContent=item.icon;
+          var nameEl=document.createElement('span');
+          nameEl.className='ny-collection-name';
+          nameEl.textContent=(item.rare?'🎉 ':'')+item.title;
+          card.appendChild(dateEl);
+          card.appendChild(iconEl);
+          card.appendChild(nameEl);
+          card.addEventListener('click',function(){
+            showPopup(item.rare?'🎉 大当たり！ 🎉':'🧧 あつめたお年玉',item.icon,item.title,item.text,formatCollectionDate(item.date)+'にもらったよ',!!item.rare);
+          });
+          box.appendChild(card);
+        })(list[i]);
+      }
+    }
+    var empty=document.getElementById('ny-collection-empty');
+    if(empty){empty.hidden=list.length>0;}
+    var keep=document.getElementById('otoshidama-collection-keep');
+    if(keep){keep.hidden=sectionVisible||list.length===0;}
+    var summary=document.getElementById('otoshidama-collection-summary');
+    if(summary){summary.textContent='🧧 あつめたお年玉（'+list.length+'こ）';}
+  }
+  function addToCollection(date,prize){
+    var list=loadCollection();
+    var entry={date:date,icon:prize.icon,title:prize.title,text:prize.text,rare:!!prize.rare};
+    var found=false;
+    for(var i=0;i<list.length;i++){
+      if(list[i].date===date){list[i]=entry;found=true;break;}
+    }
+    if(!found){list.push(entry);}
+    storeCollection(list);
+    renderCollection();
+  }
+  function migrateCollection(){
+    var found={};
+    try{
+      for(var i=0;i<window.localStorage.length;i++){
+        var key=window.localStorage.key(i);
+        var match=/^cocoOtoshidama:(\d{4}-\d{2}-\d{2})$/.exec(key||'');
+        var pool=legacyPrizes;
+        if(!match){
+          match=/^cocoOtoshidamaV2:(\d{4}-\d{2}-\d{2})$/.exec(key||'');
+          pool=prizes;
+        }
+        if(!match){continue;}
+        var index=parseInt(window.localStorage.getItem(key),10);
+        if(!isNaN(index)&&pool[index]){
+          var prize=pool[index];
+          found[match[1]]={date:match[1],icon:prize.icon,title:prize.title,text:prize.text,rare:!!prize.rare};
+        }
+      }
+    }catch(e){}
+    var list=loadCollection();
+    var have={};
+    for(var j=0;j<list.length;j++){have[list[j].date]=true;}
+    var changed=false;
+    for(var date in found){
+      if(Object.prototype.hasOwnProperty.call(found,date)&&!have[date]){
+        list.push(found[date]);
+        changed=true;
+      }
+    }
+    if(changed){storeCollection(list);}
+  }
+  migrateCollection();
+  renderCollection();
   function randomIndex(length){return Math.floor(Math.random()*length);}
   function weightedPrizeIndex(){
     var total=0,i;
@@ -618,6 +742,7 @@ var popup=document.getElementById('ny-popup');
   bagButton.addEventListener('click',function(){
     var index=weightedPrizeIndex();
     save(prizeKey,index);
+    addToCollection(dateKey,prizes[index]);
     showPrize(prizes[index],false);
     window.setTimeout(function(){
       var prize=prizes[index];
@@ -917,6 +1042,12 @@ const end=()=>{down=false;pressing=false;vel-=1.6;}; // release bounce-back
 stage.addEventListener('pointerup',end);stage.addEventListener('pointercancel',end);
 })();</script>
 </section>
+
+<details id="otoshidama-collection-keep" hidden>
+<summary id="otoshidama-collection-summary">🧧 あつめたお年玉</summary>
+<p class="ny-collection-note">お正月にもらったお年玉だよ。タップすると、大きく見返せるよ🩷</p>
+<div class="ny-collection-list" id="ny-collection-keep-list"></div>
+</details>
 
 <section id="daily">
     <h2>毎日コラム</h2>
