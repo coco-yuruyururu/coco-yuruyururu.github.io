@@ -95,6 +95,11 @@
   .countdown-card img{width:min(520px,100%);border-radius:18px;display:block;margin:0 auto;box-shadow:0 4px 14px rgba(74,59,50,.12);}
   .countdown-card p{margin-top:12px;font-weight:bold;color:var(--pink-deep);}
   .fish-sign{text-align:right; font-size:.85rem; color:#8a7663; margin-top:8px;}
+  .daily-mama{background:linear-gradient(160deg,#FFF3E2,#EFF6E9);}
+  @media(min-width:760px){.daily-mama{grid-column:1/-1;}}
+  .mama-theme{font-weight:bold; color:var(--pink-deep); font-size:1.02rem; margin-bottom:6px;}
+  .mama-text{font-size:1rem; line-height:1.9;}
+  .mama-coco{margin-top:10px; background:rgba(255,255,255,.75); border:2px dashed var(--pink); border-radius:14px; padding:10px 14px; font-weight:bold; line-height:1.7;}
 </style>
 <!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtag/js?id=G-9YZEHSS7JV"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-9YZEHSS7JV');</script></head>
 <body>
@@ -377,7 +382,7 @@ stage.addEventListener('pointerup',end);stage.addEventListener('pointercancel',e
 
   <section id="daily">
     <h2>毎日コラム</h2>
-    <p class="daily-lead">毎日少しずつ変わるよ。今日のココと、おさかな日記を見に来てね🩷</p>
+    <p class="daily-lead">毎日少しずつ変わるよ。今日のココと、おさかな日記と、ココママの食卓コラムを見に来てね🩷</p>
     <div class="daily-grid">
       <article class="daily-card daily-today">
         <h3>🐱 今日のココ <span class="daily-date" id="daily-today-date"></span></h3>
@@ -400,7 +405,19 @@ stage.addEventListener('pointerup',end);stage.addEventListener('pointercancel',e
         <p class="fish-diary" id="fish-diary">12月のはじまり。サンタ帽をかぶったら、ココが「似合うね」って笑ってくれた。ぼくは今日から、クリスマスのおさかなです。</p>
         <p class="fish-sign" id="fish-sign">― ベレー帽のモコ</p>
       </article>
+      <article class="daily-card daily-mama">
+        <h3>🍲 ココママの食卓コラム <span class="daily-date" id="mama-date"></span></h3>
+        <p class="mama-theme" id="mama-theme">体がだるい日は</p>
+        <p class="mama-text" id="mama-text">ママ「体がだるい日は、ほうれん草と卵の温かいスープがおすすめ。みかんみたいな果物も添えると、さっぱりした甘さでほっとするよ」</p>
+        <p class="mama-coco" id="mama-coco">ココ「あったかいスープ、元気が出る気がするね🩷」</p>
+        <p class="daily-sub">料理大好きなママの、今日のおすすめだよ。体調が気になる時は、無理しないでね。</p>
+      </article>
     </div>
+  </section>
+
+<section id="mama-column-about">
+    <h2>ココママの食卓コラムについて</h2>
+    <p>「ココママの食卓コラム」は、料理が大好きなココのママが、毎日の食卓にそっと添える食事のメモです。体がだるい日、冷える日、眠い朝、お腹が重い日など、その日の調子に合わせて、野菜や果物、温かいスープやお味噌汁みたいな、ほっとする一品をママとココの会話で紹介します。健康な食卓は、無理をすることではなく、季節の食材を楽しんで、温かいものをゆっくり味わうことから始まるとママは考えています。毎日のコラムは日替わりで変わるので、今日の調子に合う一品を探しに来てください。食事の時間が、ほっとする時間になりますように。ママやココ、モコの紹介は<a href="characters.html">登場人物</a>のページに、ココの日々の文章は<a href="diary.html">ココの日記</a>にまとめています。</p>
   </section>
 
 <section id="about">
@@ -492,7 +509,7 @@ stage.addEventListener('pointerup',end);stage.addEventListener('pointercancel',e
     </ul>
     <p class="note">グッズ（SUZURI）も準備中です。</p>
   </section>
-<section class="card"><h2>ミニゲーム</h2><p>ココのおさかなキャッチで遊べるよ🐟</p><p><a class="btn" href="game.html">遊ぶ</a></p></section><section class="card"><h2>ココの公式サイトへようこそ</h2><p>ここは、エキゾチックショートヘアの女の子「ココ（COCO）」の公式サイトです。ブルーグレーの短い毛と丸い顔、ぺちゃんこなお鼻がチャームポイントのココは、自分がブサカワなのを自覚しながら、いつかペルシャ猫みたいな美人さんになることを夢見ています。明るくてお茶目で、サバサバしていて芯の強い子。寒がり猫なのに、雪が大好きで、シャボン玉とクリスマスも大好きです。ドジかと思いきや、なぜか毎回ラッキーで終わるのがココの特技です。</p><p>このサイトでは、ココの6コマ漫画をまとめて読める「まんが図書館」、毎日1足ずつ集められる「ココのくつした図鑑」、おさかなをキャッチするミニゲーム、日替わりの「きょうのココ」「ココのひとこと占い」「おさかな日記」、タップして癒される「なでなでココ」を楽しめます。漫画のセリフは絵の下に文字でも載せているので、ブラウザの翻訳機能で各国の言葉でも読めます。クリスマスのお話など、公式サイトでしか読めない限定回もあります。</p><p>ココの相棒は、クリスマスマーケットで出会ったおさかなの「モコ」。友達猫や、推しの「王子さま」も登場します。キャラクターの紹介は<a href="about.html">ココについて</a>のページに、ココ本人の文章は<a href="diary.html">ココの日記</a>に、気分で選べる漫画の一覧は<a href="themes.html">テーマ別のまとめ</a>にまとめました。ゆるくてブサカワなココの日常を、どうぞゆっくり楽しんでください。</p></section><section class="card"><h2>ブサカワ猫ココの6コマ漫画について</h2><p>ココ（COCO）は、エキゾチックショートヘアの女の子です。丸い顔とぺちゃんこなお鼻がチャームポイントで、自分がブサカワなのは自覚あり。相棒は、クリスマスマーケットで出会ったおさかなの飾り「モコ」です。この公式サイトでは、ココの6コマ漫画をまとめて読めるほか、公式サイトでしか読めない限定回、日替わりのコラム、ココをなでなでできるコーナー、毎日1足ずつ集めるくつした図鑑、ミニゲームを楽しめます。大人の段取りを子供のココが真剣にやる、ゆるくて温かい日常を、どうぞゆっくり読んでください。まずは<a href="manga.html">まんが図書館</a>や<a href="diary.html">ココの日記</a>、<a href="about.html">ココについて</a>、<a href="characters.html">登場人物</a>からどうぞ。</p></section></main>
+<section class="card"><h2>ミニゲーム</h2><p>ココのおさかなキャッチで遊べるよ🐟</p><p><a class="btn" href="game.html">遊ぶ</a></p></section><section class="card"><h2>ココの公式サイトへようこそ</h2><p>ここは、エキゾチックショートヘアの女の子「ココ（COCO）」の公式サイトです。ブルーグレーの短い毛と丸い顔、ぺちゃんこなお鼻がチャームポイントのココは、自分がブサカワなのを自覚しながら、いつかペルシャ猫みたいな美人さんになることを夢見ています。明るくてお茶目で、サバサバしていて芯の強い子。寒がり猫なのに、雪が大好きで、シャボン玉とクリスマスも大好きです。ドジかと思いきや、なぜか毎回ラッキーで終わるのがココの特技です。</p><p>このサイトでは、ココの6コマ漫画をまとめて読める「まんが図書館」、毎日1足ずつ集められる「ココのくつした図鑑」、おさかなをキャッチするミニゲーム、日替わりの「きょうのココ」「ココのひとこと占い」「おさかな日記」「ココママの食卓コラム」、タップして癒される「なでなでココ」を楽しめます。漫画のセリフは絵の下に文字でも載せているので、ブラウザの翻訳機能で各国の言葉でも読めます。クリスマスのお話など、公式サイトでしか読めない限定回もあります。</p><p>ココの相棒は、クリスマスマーケットで出会ったおさかなの「モコ」。友達猫や、推しの「王子さま」も登場します。キャラクターの紹介は<a href="about.html">ココについて</a>のページに、ココ本人の文章は<a href="diary.html">ココの日記</a>に、気分で選べる漫画の一覧は<a href="themes.html">テーマ別のまとめ</a>にまとめました。ゆるくてブサカワなココの日常を、どうぞゆっくり楽しんでください。</p></section><section class="card"><h2>ブサカワ猫ココの6コマ漫画について</h2><p>ココ（COCO）は、エキゾチックショートヘアの女の子です。丸い顔とぺちゃんこなお鼻がチャームポイントで、自分がブサカワなのは自覚あり。相棒は、クリスマスマーケットで出会ったおさかなの飾り「モコ」です。この公式サイトでは、ココの6コマ漫画をまとめて読めるほか、公式サイトでしか読めない限定回、日替わりのコラム、ココをなでなでできるコーナー、毎日1足ずつ集めるくつした図鑑、ミニゲームを楽しめます。大人の段取りを子供のココが真剣にやる、ゆるくて温かい日常を、どうぞゆっくり読んでください。まずは<a href="manga.html">まんが図書館</a>や<a href="diary.html">ココの日記</a>、<a href="about.html">ココについて</a>、<a href="characters.html">登場人物</a>からどうぞ。</p></section></main>
 <footer>
   <p><a href="https://www.instagram.com/coco_yuruyururu/" target="_blank" rel="noopener">Instagram @coco_yuruyururu</a></p>
   <p><a href="privacy.html">プライバシーポリシー</a></p>
@@ -522,6 +539,12 @@ stage.addEventListener('pointerup',end);stage.addEventListener('pointercancel',e
   var isChristmas = (now.getMonth() === 11 && now.getDate() <= 25);
   document.getElementById("fish-icon").src = isChristmas ? "fish-moko2.png?v=20261222b" : "moko-beret.webp?v=20261226";
   document.getElementById("fish-sign").textContent = isChristmas ? "― サンタ帽のモコ" : "― ベレー帽のモコ";
+  var mamaData = [{"theme": "眠い朝は", "mama": "ママ「朝、ぼんやりする日は、りんごを一切れどうぞ。シャキッとした甘さと香りで、気持ちが切り替わる気がするよ。温かいお茶も一緒にね」", "coco": "ココ「しゃきしゃき、おいしいね🍎」"}, {"theme": "お腹が重い日は", "mama": "ママ「お腹が重い日は、大根おろしを添えた温かいお味噌汁がおすすめ。あっさりした味で、ほっと一息つけるよ」", "coco": "ココ「あったかくて、ほっとするね」"}, {"theme": "体が冷える日は", "mama": "ママ「冷える日は、生姜を少し入れた野菜スープをどうぞ。かぼちゃやにんじんの甘さで、体も心もほんのり温まる気がするよ」", "coco": "ココ「寒がり猫にも、うれしいね🩷」"}, {"theme": "肌が乾燥する日は", "mama": "ママ「乾燥が気になる日は、みかんやキウイみたいな果物をひとつ。みずみずしい甘さで、食卓が明るくなるよ」", "coco": "ココ「みかんの色、元気が出るね🍊」"}, {"theme": "喉がイガイガする日は", "mama": "ママ「喉がイガイガする日は、温かいレモンの飲み物でゆっくり休んでね。はちみつの甘さが、ほっとさせてくれるよ」", "coco": "ココ「甘くて、ほっとするね」"}, {"theme": "目が疲れた日は", "mama": "ママ「目をたくさん使った日は、にんじんやほうれん草の彩りを食卓に。ブルーベリーを少し添えると、見た目も楽しいよ」", "coco": "ココ「色がきれいだと、うれしいね」"}, {"theme": "食欲がわかない日は", "mama": "ママ「食欲がわかない日は、梅干しをのせたおかゆみたいに、さっぱりしたものから少しずつ。無理しないのが一番だよ」", "coco": "ココ「少しずつで、いいんだね」"}, {"theme": "甘いものがほしい日は", "mama": "ママ「甘いものがほしい日は、焼き芋や蒸したさつまいもがおすすめ。自然な甘さで、お腹もほっと満たされるよ」", "coco": "ココ「ほくほく、幸せだね🍠」"}, {"theme": "むくみが気になる日は", "mama": "ママ「むくみが気になる日は、きゅうりやバナナみたいな、さっぱりしたものを食卓に。温かいお茶でゆっくりするのもいいよ」", "coco": "ココ「さっぱり、気持ちいいね」"}, {"theme": "お腹をすっきりさせたい日は", "mama": "ママ「お腹をすっきりさせたい日は、ごぼうやわかめのお味噌汁がおすすめ。よく噛んで、ゆっくり食べるのも大事だよ」", "coco": "ココ「よく噛むね、もぐもぐ」"}, {"theme": "寒気がする日は", "mama": "ママ「寒気がする日は、ねぎをたっぷり入れた温かいうどんに、卵を落としてどうぞ。湯気を見るだけでも、ほっとするよ」", "coco": "ココ「湯気まで、おいしそうだね」"}, {"theme": "イライラする日は", "mama": "ママ「イライラする日は、温かいミルクで一息ついてね。ナッツを少しつまむと、気持ちが落ち着く気がするよ」", "coco": "ココ「ほっと一息、大事だね」"}, {"theme": "集中したい日は", "mama": "ママ「集中したい日は、ほうれん草と卵の炒めものみたいに、彩りのある一皿を。朝ごはんをしっかり食べるのもおすすめだよ」", "coco": "ココ「朝ごはん、任せて✌️」"}, {"theme": "肩がこる日は", "mama": "ママ「肩がこる日は、トマトや玉ねぎの温かいスープでほっと休んでね。食事の合間に、少し体を伸ばすのもいいよ」", "coco": "ココ「伸び〜って、気持ちいいね」"}, {"theme": "寝つきが気になる夜は", "mama": "ママ「夜は、温かいミルクやバナナでゆったり過ごしてね。食べすぎず、ほっとする時間が眠りの準備になる気がするよ」", "coco": "ココ「ゆったり、おやすみだね🌙」"}, {"theme": "朝ごはんに迷う日は", "mama": "ママ「迷ったら、ごはんとお味噌汁、焼き魚の組み合わせがおすすめ。温かい汁物があると、一日が始まる気がするよ」", "coco": "ココ「お味噌汁の匂い、好きだね」"}, {"theme": "野菜が足りない気がする日は", "mama": "ママ「野菜が足りない気がする日は、ブロッコリーやトマトを一品足してみて。緑と赤の彩りで、食卓がにぎやかになるよ」", "coco": "ココ「色とりどりで、楽しいね🥦」"}, {"theme": "体がだるい日は", "mama": "ママ「体がだるい日は、ほうれん草と卵の温かいスープがおすすめ。みかんみたいな果物も添えると、さっぱりした甘さでほっとするよ」", "coco": "ココ「あったかいスープ、元気が出る気がするね🩷」"}, {"theme": "体が冷える日は", "mama": "ママ「寒い日は、かぼちゃと生姜のポタージュをどうぞ。ほんのり甘くて温かい一杯で、寒がりさんもほっとできるよ」", "coco": "ココ「寒がり猫なのに、雪が大好き。でもスープはもっと好きかも」"}, {"theme": "胃がもたれる日は", "mama": "ママ「胃がもたれる日は、温かいおかゆやキャベツのスープみたいに、やさしい味のものを少しずつ。ゆっくり休むのも大事だよ」", "coco": "ココ「やさしい味、ほっとするね」"}, {"theme": "肌の調子が気になる日は", "mama": "ママ「肌の調子が気になる日は、鮭やアボカドみたいな、彩りとコクのある一皿を。みかんを添えると食卓も明るくなるよ」", "coco": "ココ「鮭の色、きれいだね」"}, {"theme": "眠い午後は", "mama": "ママ「午後に眠くなる日は、柑橘やキウイのさっぱりした香りで気分転換を。温かいお茶と一緒に、少し休んでね」", "coco": "ココ「いい香りで、目が覚めるね」"}, {"theme": "喉が乾く日は", "mama": "ママ「喉が乾く日は、梨やきゅうりみたいな、みずみずしいものをどうぞ。水分をこまめに取るのも忘れないでね」", "coco": "ココ「みずみずしくて、おいしいね」"}, {"theme": "疲れがたまった日は", "mama": "ママ「疲れがたまった日は、豚肉と玉ねぎの炒めものに、レモンを少し絞ってどうぞ。しっかり食べて、早めに休んでね」", "coco": "ココ「しっかり食べて、しっかり寝るね」"}, {"theme": "気分が沈む日は", "mama": "ママ「気分が沈む日は、トマトとチーズの温かいスープみたいに、明るい色の一皿を。好きな味は、心の栄養にもなる気がするよ」", "coco": "ココ「明るい色、うれしいね🍅」"}, {"theme": "体を動かした日は", "mama": "ママ「体を動かした日は、バナナやヨーグルトでほっと一息。水分も忘れずに、ゆっくり休んでね」", "coco": "ココ「バナナ、甘くて好きだね🍌」"}, {"theme": "寒い朝は", "mama": "ママ「寒い朝は、根菜をたっぷり入れた具だくさんお味噌汁がおすすめ。大根やにんじんの甘さで、一日が温かく始まるよ」", "coco": "ココ「具だくさん、うれしいね」"}, {"theme": "暑さで食欲が落ちる日は", "mama": "ママ「暑さで食欲が落ちる日は、トマトや梅干しのさっぱりした味がおすすめ。冷たいものばかりにならないよう、温かいお茶もどうぞ」", "coco": "ココ「さっぱり、食べやすいね」"}, {"theme": "髪や爪が気になる日は", "mama": "ママ「髪や爪が気になる日は、わかめや卵、ごまみたいな食材を食卓に。毎日の食事を、少しずつ楽しむのが大事だよ」", "coco": "ココ「ごまの香り、いいね」"}, {"theme": "骨を大事にしたい日は", "mama": "ママ「骨を大事にしたい日は、小魚や小松菜、牛乳みたいな食材を意識してみて。日光を浴びて歩くのも、気持ちいいよ」", "coco": "ココ「お散歩も、楽しみだね🐾」"}, {"theme": "ほっとしたい夜は", "mama": "ママ「ほっとしたい夜は、かぼちゃの煮物と温かいほうじ茶でゆっくりどうぞ。一日の終わりに、やさしい甘さがうれしいよ」", "coco": "ココ「ほっとする夜だね🩷」"}];
+  var mama = mamaData[((dayIndex % mamaData.length) + mamaData.length) % mamaData.length];
+  document.getElementById("mama-date").textContent = dateLabel;
+  document.getElementById("mama-theme").textContent = mama.theme;
+  document.getElementById("mama-text").textContent = mama.mama;
+  document.getElementById("mama-coco").textContent = mama.coco;
   var btn = document.getElementById("fortune-btn");
   var result = document.getElementById("fortune-result");
   var last = -1;
