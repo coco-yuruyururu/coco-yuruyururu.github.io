@@ -683,7 +683,7 @@ p,li,a,button{overflow-wrap:break-word}
 <h3 id="real-modal-title" style="margin:0 0 6px"></h3>
 <p class="note" style="margin:0 0 12px">本物だったら、こんな感じかな？🧦</p>
 <div id="real-modal-sock" style="position:relative;background:linear-gradient(160deg,#f3ead9,#e7dbc4);border-radius:18px;padding:18px;overflow:hidden"></div>
-<p class="note">※編み目の質感を付けた見本イメージだよ。</p>
+<p class="note">※本物だったらの見本イメージだよ。</p>
 <button type="button" id="real-modal-close" style="background:#e88ca0;color:#fff;border:none;border-radius:999px;padding:10px 28px;font-size:1em;cursor:pointer">とじる</button>
 </div></div>
 <style>
@@ -700,8 +700,7 @@ document.addEventListener("click",function(e){
    var no=noEl?parseInt(noEl.textContent.replace("No.",""),10):0;
    if(no&&window.CocoSocks){
      document.getElementById("real-modal-title").textContent="No."+no+"「"+CocoSocks.sockInfo(no).name+"」";
-     document.getElementById("real-modal-sock").innerHTML=CocoSocks.sockSVG(no,"realmodal",true);
-     document.getElementById("real-modal").hidden=false;
+     var box=document.getElementById("real-modal-sock");box.innerHTML="";var img=new Image();img.alt="本物みたいな靴下";img.style.cssText="width:100%;height:auto;border-radius:14px;display:block";img.onerror=function(){box.innerHTML=CocoSocks.sockSVG(no,"realmodal",true);};img.src="sock-real-"+no+".jpg";box.appendChild(img);document.getElementById("real-modal").hidden=false;
    }
  }
  if(e.target.id==="real-modal"||e.target.id==="real-modal-close"){document.getElementById("real-modal").hidden=true;}
