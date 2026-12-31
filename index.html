@@ -515,10 +515,15 @@ p,li,a,button{overflow-wrap:break-word}
 (function(){
   var now=new Date();
   var preview=false;
-  try{preview=new URLSearchParams(window.location.search).get('otoshidama')==='preview';}catch(e){}
+  var goldSample=false;
+  try{
+    var otoshidamaMode=new URLSearchParams(window.location.search).get('otoshidama');
+    preview=otoshidamaMode==='preview';
+    goldSample=otoshidamaMode==='gold';
+  }catch(e){}
   var isNewYear=now.getFullYear()===2027&&now.getMonth()===0&&now.getDate()>=1&&now.getDate()<=3;
   var section=document.getElementById('otoshidama-omikuji');
-  var sectionVisible=isNewYear||preview;
+  var sectionVisible=isNewYear||preview||goldSample;
   if(sectionVisible){section.hidden=false;}
   var pad=function(n){return (n<10?'0':'')+n;};
   var dateKey=now.getFullYear()+'-'+pad(now.getMonth()+1)+'-'+pad(now.getDate());
@@ -708,7 +713,7 @@ var popup=document.getElementById('ny-popup');
     }
     if(changed){storeCollection(list);}
   }
-  migrateCollection();
+  if(!goldSample){migrateCollection();}
   renderCollection();
   function randomIndex(length){return Math.floor(Math.random()*length);}
   function weightedPrizeIndex(){
@@ -739,7 +744,12 @@ var popup=document.getElementById('ny-popup');
     var savedLegacy=readSaved(legacyPrizeKey);
     if(savedLegacy!==null&&legacyPrizes[savedLegacy]){showPrize(legacyPrizes[savedLegacy],true);}
   }
+  function showGoldSample(){
+    var prize=prizes[0];
+    showPopup('🎉 大当たり！ 🎉',prize.icon,prize.title,prize.text,'見本だよ',true);
+  }
   bagButton.addEventListener('click',function(){
+    if(goldSample){showGoldSample();return;}
     var index=weightedPrizeIndex();
     save(prizeKey,index);
     addToCollection(dateKey,prizes[index]);
@@ -781,6 +791,9 @@ var popup=document.getElementById('ny-popup');
       },350);
     },650);
   });
+  if(goldSample){
+    window.setTimeout(showGoldSample,350);
+  }
 })();
 </script>
 </section>
