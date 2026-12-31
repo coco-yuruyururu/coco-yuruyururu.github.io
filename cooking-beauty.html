@@ -94,9 +94,143 @@ footer a{color:var(--pink-deep);text-decoration:none}
 .theme-nav a{background:var(--apricot);color:var(--apricot-text);text-decoration:none;padding:8px 16px;border-radius:999px;font-weight:bold}
 .theme-nav a:hover{background:var(--apricot-deep);color:#fff}
 .theme-nav a.current{background:var(--apricot-deep);color:#fff}
+
+.ingredient-tags{font-size:.9rem;color:#8a7663;margin:8px 0}
+.ingredient-tags a{background:#EFF6E9;color:#4E7A3A;text-decoration:none;border-radius:999px;padding:2px 10px;margin:0 4px 4px 0;display:inline-block}
+.search-box{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+.search-box input{flex:1;min-width:220px;font-size:1rem;padding:12px 16px;border:2px solid #F3C98F;border-radius:999px;background:#fff;color:var(--ink)}
+.search-box button{background:var(--apricot);color:var(--apricot-text);border:none;font-weight:bold;padding:12px 20px;border-radius:999px;cursor:pointer}
+.search-box button:hover{background:var(--apricot-deep);color:#fff}
+.result-grid{display:grid;gap:14px}
+@media(min-width:700px){.result-grid{grid-template-columns:1fr 1fr}}
+.result-card{background:#fff;border:2px solid #F3DFC0;border-radius:16px;padding:16px 18px}
+.result-card h3{margin:0 0 6px;font-size:1.05rem}
+.result-card p{margin:5px 0}
+.tag-row{font-size:.86rem;color:#8a7663}
 </style>
 <!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtag/js?id=G-9YZEHSS7JV"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-9YZEHSS7JV');</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "CollectionPage", "name": "肌・喉・目をいたわる食卓｜ココママの食卓コラム", "url": "https://coco-yuruyururu.jp/cooking-beauty.html", "description": "肌の乾燥や喉のイガイガ、目の疲れが気になる日に、ココのママがすすめる料理を集めたテーマ別ハブ。みかんとキウイ、はちみつレモン、鮭とアボカドなど栄養メモと作り方への導線付きです。", "inLanguage": "ja", "isPartOf": {"@type": "WebSite", "name": "ココ（COCO）公式サイト", "url": "https://coco-yuruyururu.jp/"}, "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "肌が乾燥する日は｜みかんとキウイの果物", "url": "https://coco-yuruyururu.jp/cooking.html#recipe-4"}, {"@type": "ListItem", "position": 2, "name": "喉がイガイガする日は｜はちみつレモンの温かい飲み物", "url": "https://coco-yuruyururu.jp/cooking.html#recipe-5"}, {"@type": "ListItem", "position": 3, "name": "目が疲れた日は｜にんじんとほうれん草の彩り炒め", "url": "https://coco-yuruyururu.jp/cooking.html#recipe-6"}, {"@type": "ListItem", "position": 4, "name": "肌の調子が気になる日は｜鮭とアボカドの一皿", "url": "https://coco-yuruyururu.jp/cooking.html#recipe-21"}, {"@type": "ListItem", "position": 5, "name": "喉が乾く日は｜梨ときゅうりの一皿", "url": "https://coco-yuruyururu.jp/cooking.html#recipe-23"}, {"@type": "ListItem", "position": 6, "name": "髪や爪が気になる日は｜わかめのお味噌汁と卵焼き", "url": "https://coco-yuruyururu.jp/cooking.html#recipe-29"}, {"@type": "ListItem", "position": 7, "name": "骨を大事にしたい日は｜小松菜炒めと小魚・牛乳", "url": "https://coco-yuruyururu.jp/cooking.html#recipe-30"}]}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://coco-yuruyururu.jp/"}, {"@type": "ListItem", "position": 2, "name": "ココママの食卓コラム", "item": "https://coco-yuruyururu.jp/cooking.html"}, {"@type": "ListItem", "position": 3, "name": "肌・喉・目をいたわる食卓", "item": "https://coco-yuruyururu.jp/cooking-beauty.html"}]}]}</script>
+<style id="coco-sticky-header-css">
+/* coco sticky header 2026-12-31 */
+:root{
+  --coco-sticky-header-h:56px;
+  --coco-sticky-nav-h:48px;
+  --coco-sticky-offset:64px;
+}
+body:has(>header+nav){--coco-sticky-offset:112px}
+body:has(>header+nav .osusume),
+body:has(>header+nav .punipuni){
+  --coco-sticky-nav-h:64px;
+  --coco-sticky-offset:128px;
+}
+body>header{
+  position:sticky !important;
+  top:0;
+  z-index:1000;
+  box-sizing:border-box;
+  height:var(--coco-sticky-header-h);
+  min-height:var(--coco-sticky-header-h);
+  padding:5px 12px !important;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:0;
+  overflow:hidden;
+  background:rgba(255,249,238,.94) !important;
+  -webkit-backdrop-filter:blur(10px) saturate(1.05);
+  backdrop-filter:blur(10px) saturate(1.05);
+  border-bottom:3px solid rgba(242,167,179,.95) !important;
+  box-shadow:0 4px 14px rgba(74,59,50,.12);
+}
+body>header h1,
+body>header .brand,
+body>header .site-title,
+body>header .site-name{
+  font-size:1.32rem !important;
+  line-height:1.15 !important;
+  margin:0 !important;
+  white-space:nowrap;
+}
+body>header h1 .en{
+  display:inline !important;
+  font-size:.82rem !important;
+  letter-spacing:.22em !important;
+  margin-left:.45em;
+}
+body>header p{margin:0 !important;line-height:1.25}
+body>header>p:not(.brand):not(.site-title):not(.site-name){
+  max-width:100%;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  font-size:.76rem;
+}
+body>header+nav{
+  position:sticky !important;
+  top:var(--coco-sticky-header-h);
+  z-index:999;
+  box-sizing:border-box;
+  height:var(--coco-sticky-nav-h);
+  min-height:var(--coco-sticky-nav-h);
+  padding:6px 10px !important;
+  display:flex !important;
+  flex-wrap:nowrap !important;
+  align-items:center;
+  justify-content:flex-start !important;
+  gap:8px !important;
+  overflow-x:auto;
+  overflow-y:hidden;
+  scrollbar-width:none;
+  -webkit-overflow-scrolling:touch;
+  background:rgba(255,249,238,.92) !important;
+  -webkit-backdrop-filter:blur(10px) saturate(1.05);
+  backdrop-filter:blur(10px) saturate(1.05);
+  box-shadow:0 5px 14px rgba(74,59,50,.10);
+}
+body>header+nav::-webkit-scrollbar{display:none}
+body>header+nav:has(.osusume),
+body>header+nav:has(.punipuni){padding-top:20px !important}
+body>header+nav>a{
+  flex:0 0 auto;
+  white-space:nowrap;
+  font-size:.9rem;
+  line-height:1.3;
+  padding:5px 13px !important;
+}
+body>header+nav.coco-common-nav>a{
+  color:#4A3B32;
+  text-decoration:none;
+  font-weight:bold;
+  background:#FDECEF;
+  border-radius:999px;
+}
+body>header+nav.coco-common-nav>a:hover{background:#F2A7B3;color:#fff}
+[id]{scroll-margin-top:var(--coco-sticky-offset)}
+@media (max-width:640px){
+  :root{
+    --coco-sticky-header-h:48px;
+    --coco-sticky-nav-h:44px;
+    --coco-sticky-offset:56px;
+  }
+  body:has(>header+nav){--coco-sticky-offset:100px}
+  body:has(>header+nav .osusume),
+  body:has(>header+nav .punipuni){
+    --coco-sticky-nav-h:60px;
+    --coco-sticky-offset:116px;
+  }
+  body>header{padding:4px 8px !important}
+  body>header h1,
+  body>header .brand,
+  body>header .site-title,
+  body>header .site-name{font-size:1.16rem !important}
+  body>header>p:not(.brand):not(.site-title):not(.site-name){display:none}
+  body>header+nav{padding:5px 8px !important;gap:6px !important}
+  body>header+nav:has(.osusume),
+  body>header+nav:has(.punipuni){padding-top:18px !important}
+  body>header+nav>a{font-size:.84rem;padding:4px 10px !important}
+}
+</style>
 </head>
 <body>
 <header>
@@ -193,6 +327,13 @@ footer a{color:var(--pink-deep);text-decoration:none}
 <a class="jump-btn pink" href="./">トップへ</a>
 </div>
 <p class="note">栄養メモは、食材に含まれる栄養素の一般的な紹介です。病気の治療や予防、体調の改善を約束するものではありません。体調がすぐれない日が続く場合は、食事だけで判断せず、必要に応じて医療機関に相談してください。</p>
+</section>
+
+<section>
+<h2 class="apricot-line">野菜別・分野別にも探す</h2>
+<p>冷蔵庫にある野菜からも、食材や料理の種類からも探せます。キーワード検索は分野別検索ハブでどうぞ。</p>
+<nav class="theme-nav" aria-label="野菜別ハブ"><a href="cooking-veg-leafy.html">ほうれん草・小松菜・キャベツ</a><a href="cooking-veg-orange.html">かぼちゃ・にんじん</a><a href="cooking-veg-tomato.html">トマト</a><a href="cooking-veg-onion.html">玉ねぎ・ねぎ・生姜</a><a href="cooking-veg-root.html">大根・ごぼう・芋類</a><a href="cooking-veg-green.html">ブロッコリー・きゅうり</a><a href="cooking-veg-seaweed.html">わかめ・豆腐・お味噌汁</a><a href="cooking-veg-sour.html">梅干し・レモン</a></nav>
+<div class="jump-row"><a class="jump-btn" href="cooking-search.html">🔍 分野別検索ハブへ</a><a class="jump-btn pink" href="cooking.html#by-veg">野菜別一覧へ</a></div>
 </section>
 </main>
 <footer>

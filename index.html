@@ -11,8 +11,9 @@
 <link rel="canonical" href="https://coco-yuruyururu.jp/">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Yomogi&family=Yusei+Magic&display=swap" rel="stylesheet">
 <link rel="icon" type="image/png" href="favicon.png?v=20261221f">
-<link rel="apple-touch-icon" href="favicon.png?v=20261221f">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#EFE1C4">
+<link rel="manifest" href="site.webmanifest">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ココ（COCO）公式サイト">
 <meta property="og:title" content="ココ（COCO）公式サイト｜エキゾチックショートヘアのゆるかわ漫画">
@@ -23,6 +24,35 @@
 <meta name="twitter:title" content="ココ（COCO）公式サイト｜エキゾチックショートヘアのゆるかわ漫画">
 <meta name="twitter:description" content="エキゾチックショートヘアのココの、ゆるくてブサカワな日常です。6コマ漫画とLINEスタンプのご案内。">
 <meta name="twitter:image" content="https://coco-yuruyururu.jp/hero.jpg?v=20261221b">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://coco-yuruyururu.jp/#website",
+      "url": "https://coco-yuruyururu.jp/",
+      "name": "ココ（COCO）公式サイト",
+      "alternateName": "COCO",
+      "description": "エキゾチックショートヘアのココの公式サイト。6コマ漫画の図書館、プロフィール、LINEスタンプのご案内。ゆるくてブサカワな日常をお届けします。",
+      "inLanguage": "ja",
+      "publisher": { "@id": "https://coco-yuruyururu.jp/#organization" }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://coco-yuruyururu.jp/#organization",
+      "name": "ココ（COCO）公式サイト",
+      "url": "https://coco-yuruyururu.jp/",
+      "logo": "https://coco-yuruyururu.jp/favicon.png",
+      "sameAs": [
+        "https://www.instagram.com/coco_yuruyururu/",
+        "https://www.tiktok.com/@coco_yuruyururu",
+        "https://x.com/coco_yuruyururu"
+      ]
+    }
+  ]
+}
+</script>
 <style>
   :root{
     --beige:#EFE1C4; --paper:#FFF9EE; --pink:#F2A7B3; --pink-deep:#E87A90;
@@ -51,13 +81,13 @@
   main{max-width:880px; margin:0 auto; padding:24px 16px 48px;}
   section{background:var(--paper); border-radius:20px; padding:24px; margin-bottom:24px; box-shadow:0 2px 8px rgba(74,59,50,.08);}
   h2{font-size:1.3rem; margin-bottom:12px; border-left:8px solid var(--pink); padding-left:10px;}
-  .hero-img{width:100%; border-radius:16px; display:block;}
+  .hero-img{width:100%; height:auto; border-radius:16px; display:block;}
   .profile-list{list-style:none;}
   .profile-list li{padding:4px 0; border-bottom:1px dashed #EAD9C2;}
   .profile-list li:last-child{border-bottom:none;}
   .cards{display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:14px;}
   .card{background:#FFF; border:2px solid #F3DFC0; border-radius:14px; overflow:hidden; text-align:center;}
-  .card img{width:100%; display:block;}
+  .card img{width:100%; height:auto; display:block;}
   .card p{font-size:.85rem; padding:8px 6px; font-weight:bold;}
   .ep-list{list-style:none;}
   .ep-list li{padding:6px 0; border-bottom:1px dashed #EAD9C2;}
@@ -66,6 +96,12 @@
   .ep-list a:hover{text-decoration:underline;}
   .btn{display:inline-block; background:var(--pink-deep); color:#fff; text-decoration:none; font-weight:bold; padding:10px 22px; border-radius:999px; margin-top:10px;}
   .btn:hover{opacity:.85;}
+  .hub-links{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px;}
+  .hub-links a{color:var(--ink); text-decoration:none; font-weight:bold; background:#FDECEF; padding:6px 16px; border-radius:999px; font-size:.92rem;}
+  .hub-links a:hover{background:var(--pink); color:#fff;}
+  .hub-note{font-size:.9rem; margin-top:8px;}
+  .hub-note a{color:var(--pink-deep); text-decoration:none; font-weight:bold;}
+  .hub-note a:hover{text-decoration:underline;}
   .note{font-size:.85rem; color:#8a7663;}
   footer{text-align:center; padding:24px 16px 40px; font-size:.85rem; color:#8a7663;}
   footer a{color:var(--pink-deep); text-decoration:none; font-weight:bold;}
@@ -120,28 +156,153 @@
     #library .ep-list li{break-inside:avoid;}
   }
 </style>
-<!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtag/js?id=G-9YZEHSS7JV"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-9YZEHSS7JV');</script></head>
+<!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtag/js?id=G-9YZEHSS7JV"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-9YZEHSS7JV');</script><style id="coco-sticky-header-css">
+/* coco sticky header 2026-12-31 */
+:root{
+  --coco-sticky-header-h:56px;
+  --coco-sticky-nav-h:48px;
+  --coco-sticky-offset:64px;
+}
+body:has(>header+nav){--coco-sticky-offset:112px}
+body:has(>header+nav .osusume),
+body:has(>header+nav .punipuni){
+  --coco-sticky-nav-h:64px;
+  --coco-sticky-offset:128px;
+}
+body>header{
+  position:sticky !important;
+  top:0;
+  z-index:1000;
+  box-sizing:border-box;
+  height:var(--coco-sticky-header-h);
+  min-height:var(--coco-sticky-header-h);
+  padding:5px 12px !important;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:0;
+  overflow:hidden;
+  background:rgba(255,249,238,.94) !important;
+  -webkit-backdrop-filter:blur(10px) saturate(1.05);
+  backdrop-filter:blur(10px) saturate(1.05);
+  border-bottom:3px solid rgba(242,167,179,.95) !important;
+  box-shadow:0 4px 14px rgba(74,59,50,.12);
+}
+body>header h1,
+body>header .brand,
+body>header .site-title,
+body>header .site-name{
+  font-size:1.32rem !important;
+  line-height:1.15 !important;
+  margin:0 !important;
+  white-space:nowrap;
+}
+body>header h1 .en{
+  display:inline !important;
+  font-size:.82rem !important;
+  letter-spacing:.22em !important;
+  margin-left:.45em;
+}
+body>header p{margin:0 !important;line-height:1.25}
+body>header>p:not(.brand):not(.site-title):not(.site-name){
+  max-width:100%;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  font-size:.76rem;
+}
+body>header+nav{
+  position:sticky !important;
+  top:var(--coco-sticky-header-h);
+  z-index:999;
+  box-sizing:border-box;
+  height:var(--coco-sticky-nav-h);
+  min-height:var(--coco-sticky-nav-h);
+  padding:6px 10px !important;
+  display:flex !important;
+  flex-wrap:nowrap !important;
+  align-items:center;
+  justify-content:flex-start !important;
+  gap:8px !important;
+  overflow-x:auto;
+  overflow-y:hidden;
+  scrollbar-width:none;
+  -webkit-overflow-scrolling:touch;
+  background:rgba(255,249,238,.92) !important;
+  -webkit-backdrop-filter:blur(10px) saturate(1.05);
+  backdrop-filter:blur(10px) saturate(1.05);
+  box-shadow:0 5px 14px rgba(74,59,50,.10);
+}
+body>header+nav::-webkit-scrollbar{display:none}
+body>header+nav:has(.osusume),
+body>header+nav:has(.punipuni){padding-top:20px !important}
+body>header+nav>a{
+  flex:0 0 auto;
+  white-space:nowrap;
+  font-size:.9rem;
+  line-height:1.3;
+  padding:5px 13px !important;
+}
+body>header+nav.coco-common-nav>a{
+  color:#4A3B32;
+  text-decoration:none;
+  font-weight:bold;
+  background:#FDECEF;
+  border-radius:999px;
+}
+body>header+nav.coco-common-nav>a:hover{background:#F2A7B3;color:#fff}
+[id]{scroll-margin-top:var(--coco-sticky-offset)}
+@media (max-width:640px){
+  :root{
+    --coco-sticky-header-h:48px;
+    --coco-sticky-nav-h:44px;
+    --coco-sticky-offset:56px;
+  }
+  body:has(>header+nav){--coco-sticky-offset:100px}
+  body:has(>header+nav .osusume),
+  body:has(>header+nav .punipuni){
+    --coco-sticky-nav-h:60px;
+    --coco-sticky-offset:116px;
+  }
+  body>header{padding:4px 8px !important}
+  body>header h1,
+  body>header .brand,
+  body>header .site-title,
+  body>header .site-name{font-size:1.16rem !important}
+  body>header>p:not(.brand):not(.site-title):not(.site-name){display:none}
+  body>header+nav{padding:5px 8px !important;gap:6px !important}
+  body>header+nav:has(.osusume),
+  body>header+nav:has(.punipuni){padding-top:18px !important}
+  body>header+nav>a{font-size:.84rem;padding:4px 10px !important}
+}
+</style>
+</head>
 <body>
 <header>
   <h1>ココ<span class="en">COCO</span></h1>
   <p>エキゾチックショートヘアのココの、ゆるくてブサカワな日常です。</p>
 </header>
 <nav>
+  <a href="guide.html">初めての人へ</a>
   <a href="#about">ココについて</a>
   <a href="characters.html">登場人物</a>
   <a href="#library">まんが図書館</a>
   <a href="diary.html">ココの日記</a>
   <a href="themes.html">テーマ別のまとめ</a>
   <a href="#daily">毎日コラム</a>
+  <a href="columns.html">コラム一覧</a>
   <a class="mama-nav" href="cooking.html">🍲 ココママの食卓コラム</a>
   <a href="#socks-corner">くつした図鑑<span class="osusume" aria-hidden="true">お勧め♡</span></a>
   <a class="nade-nav" href="#nadenade"><span class="nade-nav-new">新</span>なでなでココ<span class="punipuni" aria-hidden="true">ぷにぷに♡</span></a>
   <a href="#game">ミニゲーム</a>
   <a href="#stamps">LINEスタンプ</a>
+  <a href="stamps.html">スタンプ一覧</a>
+  <a href="faq.html">よくある質問</a>
   <a href="https://www.instagram.com/coco_yuruyururu/" target="_blank" rel="noopener">Instagram</a>
 </nav>
 <main>
-<section id="room"><h2>ココの部屋</h2><div style="position:relative;overflow:hidden;border-radius:16px"><img class="hero-img" src="coco-room-moko-20261225.jpg?v=20261225" alt="モコと一緒のココの部屋"><style>#room-garland .hang-sock{position:absolute;width:10%;max-width:46px;transform-origin:50% 0;animation:garland-sway 4.6s ease-in-out infinite alternate;filter:drop-shadow(0 4px 4px rgba(120,84,40,.22))}#room-garland .hang-sock>svg:last-child{display:block;width:100%;height:auto}#room-garland .loop{display:block;width:62%;margin:0 auto -3px}#room-garland .loop svg{display:block;width:100%;height:auto;overflow:visible}@keyframes garland-sway{from{rotate:-1.3deg}to{rotate:1.3deg}}@media (prefers-reduced-motion:reduce){#room-garland .hang-sock{animation:none}}</style><div id="room-garland" hidden aria-label="靴下のガーランド" style="position:absolute;top:0;left:0;right:0;height:36%;pointer-events:none;z-index:3"></div></div>
+<section id="room"><h2>ココの部屋</h2><div style="position:relative;overflow:hidden;border-radius:16px"><img class="hero-img" src="coco-room-moko-20261225.jpg?v=20261225" alt="モコと一緒のココの部屋" width="1400" height="933" fetchpriority="high" decoding="async"><style>#room-garland .hang-sock{position:absolute;width:10%;max-width:46px;transform-origin:50% 0;animation:garland-sway 4.6s ease-in-out infinite alternate;filter:drop-shadow(0 4px 4px rgba(120,84,40,.22))}#room-garland .hang-sock>svg:last-child{display:block;width:100%;height:auto}#room-garland .loop{display:block;width:62%;margin:0 auto -3px}#room-garland .loop svg{display:block;width:100%;height:auto;overflow:visible}@keyframes garland-sway{from{rotate:-1.3deg}to{rotate:1.3deg}}@media (prefers-reduced-motion:reduce){#room-garland .hang-sock{animation:none}}</style><div id="room-garland" hidden aria-label="靴下のガーランド" style="position:absolute;top:0;left:0;right:0;height:36%;pointer-events:none;z-index:3"></div></div>
 <div id="socks-corner" style="display:flex;gap:14px;align-items:center;background:linear-gradient(160deg,#FDECEF,#FFF3E2);border:2px dashed var(--pink);border-radius:18px;padding:14px 16px;margin-top:16px">
 <div id="sock-today" style="width:72px;flex:none"></div>
 <div><p style="font-weight:bold" id="sock-msg">🧦 ココのくつした図鑑</p><p id="sock-name"></p><p class="note">来てくれると1日1足、No.1から200種類集まるよ。</p><a class="btn" href="socks.html">くつした図鑑を見る</a></div></div></section>
@@ -208,8 +369,8 @@
 <p class="nade-sub">ココをタップしたり、なでなでしたりしてみてね</p>
 <div class="nade-stage" id="nade-stage">
 <div class="nade-floor"></div>
-<img id="nade-coco" src="coco-newpose-normal.webp?v=20261226" alt="クッションに寝そべるココ" draggable="false">
-<img id="nade-moko" src="moko-beret.webp?v=20261226" alt="ベレー帽のモコ" draggable="false">
+<img id="nade-coco" src="coco-newpose-normal.webp?v=20261226" alt="クッションに寝そべるココ" draggable="false" width="1000" height="753" decoding="async">
+<img id="nade-moko" src="moko-beret.webp?v=20261226" alt="ベレー帽のモコ" draggable="false" width="1600" height="1600" decoding="async">
 <div id="nade-bubble">えへへ🩷</div>
 </div>
 <div class="nade-bar"><span id="nade-count">なでなで 0回</span><button class="nade-letter-btn" id="nade-letter-btn" type="button">💌 お手紙</button><button class="nade-sound" id="nade-sound" type="button">音：あり</button></div>
@@ -224,10 +385,10 @@
 <h3 id="nade-letter-title">100回なでなで、<br>ありがとう🩷</h3>
 <p id="nade-letter-body1">とろとろに幸せだよ🩷</p>
 <p id="nade-letter-body2">モコも大喜び🐟</p>
-<div class="nade-postcard-sign"><img src="moko-beret.webp?v=20261226" alt="ベレー帽のモコ"><p>― ココと<br>モコより🩷</p></div>
+<div class="nade-postcard-sign"><img src="moko-beret.webp?v=20261226" alt="ベレー帽のモコ" width="1600" height="1600" loading="lazy" decoding="async"><p>― ココと<br>モコより🩷</p></div>
 </div>
 <div class="nade-postcard-addr">
-<div class="nade-stamp"><img id="nade-stamp-img" src="coco-newpose-special100.webp?v=20261226b" alt="ココの切手"><span id="nade-stamp-label">100 なでなで</span></div>
+<div class="nade-stamp"><img id="nade-stamp-img" src="coco-newpose-special100.webp?v=20261226b" alt="ココの切手" width="1000" height="753" loading="lazy" decoding="async"><span id="nade-stamp-label">100 なでなで</span></div>
 <div class="nade-postmark"><span>ココ郵便</span><span id="nade-postmark-count">100回</span><span id="nade-postmark-icon">♡</span></div>
 <div class="nade-addr-lines">
 <div class="to">なでてくれた<br>あなたへ🩷</div>
@@ -403,10 +564,11 @@ stage.addEventListener('pointerup',end);stage.addEventListener('pointercancel',e
 <section id="daily">
     <h2>毎日コラム</h2>
     <p class="daily-lead">毎日少しずつ変わるよ。今日のココと、おさかな日記と、ココママの食卓コラムを見に来てね🩷</p>
+    <p class="hub-note">コラムの内容は<a href="columns.html">毎日コラム一覧</a>でもまとめて読めるよ。</p>
     <div class="daily-grid">
       <article class="daily-card daily-today">
         <h3>🐱 今日のココ <span class="daily-date" id="daily-today-date"></span></h3>
-        <img class="daily-today-img" id="daily-today-img" src="ep61-panel1.jpg" alt="今日のココ">
+        <img class="daily-today-img" id="daily-today-img" src="ep61-panel1.jpg" alt="今日のココ" loading="lazy" decoding="async">
         <p class="daily-quote" id="daily-today-quote">今日も、いいことある気がするよ🩷</p>
         <p class="daily-sub">日替わりで、ココのひとことが変わるよ。</p>
         <a class="daily-today-link" id="daily-today-link" href="ep61.html">このお話を読む →</a>
@@ -419,7 +581,7 @@ stage.addEventListener('pointerup',end);stage.addEventListener('pointercancel',e
       </article>
       <article class="daily-card daily-fish">
         <div class="fish-head">
-          <img id="fish-icon" src="moko-beret.webp?v=20261226" alt="ベレー帽のモコ">
+          <img id="fish-icon" src="moko-beret.webp?v=20261226" alt="ベレー帽のモコ" width="1600" height="1600" loading="lazy" decoding="async">
           <div><h3>🐟 おさかな日記</h3><span class="daily-date" id="fish-date"></span></div>
         </div>
         <p class="fish-diary" id="fish-diary">12月のはじまり。サンタ帽をかぶったら、ココが「似合うね」って笑ってくれた。ぼくは今日から、クリスマスのおさかなです。</p>
@@ -440,9 +602,9 @@ stage.addEventListener('pointerup',end);stage.addEventListener('pointercancel',e
     <h2>まんが図書館</h2>
     <p>ココの6コマ漫画を公式サイトでも読めます。気になるお話からどうぞ。</p>
     <div class="cards" style="margin:16px 0;">
-      <div class="card"><a href="ep73.html"><img src="ep73-cover.jpg?v=20261231" alt="第73話 年越しは、一口で"><p>第73話「年越しは、一口で」</p></a></div><div class="card"><a href="ep72.html"><img src="ep72-cover.jpg?v=20261230" alt="第72話 縁起は、時間厳守だね"><p>第72話「縁起は、時間厳守だね」</p></a></div><div class="card"><a href="ep71.html"><img src="ep71-cover.jpg?v=20261229" alt="第71話 味見も、段取りです"><p>第71話「味見も、段取りです」</p></a></div><div class="card"><a href="ep68.html"><img src="ep68.jpg" alt="第68話 大掃除は、任せるもの"><p>第68話「大掃除は、任せるもの」</p></a></div><div class="card"><a href="ep70.html"><img src="ep70.jpg" alt="第70話 サンタさんから貰ったプレゼントで遊ぶ"><p>第70話「サンタさんから貰ったプレゼントで遊ぶ」</p></a></div><div class="card"><a href="ep81.html"><img src="ep81.jpg" alt="第81話 モコのベレー帽"><p>第81話「モコのベレー帽」【公式サイト限定】</p></a></div><div class="card"><a href="ep69.html"><img src="ep69.jpg" alt="第69話 ツリーを片付ける"><p>第69話「ツリーを片付ける」</p></a></div><div class="card"><a href="ep65.html"><img src="ep65.jpg" alt="第65話 2人とも、よかったね"><p>第65話「2人とも、よかったね」【公式サイト限定】</p></a></div><div class="card"><a href="ep63.html"><img src="ep63.jpg" alt="第63話 クリスマスパーティー"><p>第63話「クリスマスパーティー」【公式サイト限定】</p></a></div><div class="card"><a href="ep94.html"><img src="ep94.jpg" alt="第94話 きらきらツリー展だね"><p>第94話「きらきらツリー展だね」【公式サイト限定】</p></a></div><div class="card"><a href="ep66.html"><img src="ep66.jpg" alt="第66話 靴下の場所決め"><p>第66話「靴下の場所決め」【公式サイト限定】</p></a></div><div class="card"><a href="ep95.html"><img src="ep95.jpg" alt="第95話 イブイブは、予行演習だね"><p>第95話「イブイブは、予行演習だね」【公式サイト限定】</p></a></div><div class="card"><a href="ep64.html"><img src="ep64.jpg" alt="第64話 代わりでも、大丈夫です"><p>第64話「代わりでも、大丈夫です」【公式サイト限定】</p></a></div><div class="card"><a href="ep88.html"><img src="ep88.jpg" alt="第88話 冬のカフェ"><p>第88話「冬のカフェ」</p></a></div><div class="card"><a href="ep62.html"><img src="ep62.jpg" alt="第62話 モコ"><p>第62話「モコ」【公式サイト限定】</p></a></div><div class="card"><a href="ep61.html"><img src="ep61.jpg" alt="第61話 しっぽのリボン"><p>第61話「しっぽのリボン」</p></a></div><div class="card"><a href="ep60.html"><img src="ep60.jpg" alt="第60話 スイーツ食べ放題"><p>第60話「スイーツ食べ放題」</p></a></div><div class="card"><a href="ep59.html"><img src="ep59.jpg" alt="第59話 いつも一緒のおさかな"><p>第59話「いつも一緒のおさかな」【公式サイト限定】</p></a></div><div class="card"><a href="ep58.html"><img src="ep58.jpg" alt="第58話 影の休暇"><p>第58話「影の休暇」</p></a></div><div class="card"><a href="ep57.html"><img src="ep57.jpg" alt="第57話 ひなたの特等席"><p>第57話「ひなたの特等席」</p></a></div><div class="card"><a href="ep56.html"><img src="ep56.jpg" alt="第56話 パーティーの席順"><p>第56話「パーティーの席順」【公式サイト限定】</p></a></div><div class="card"><a href="ep55.html"><img src="ep55.jpg" alt="第55話 クリスマスマーケット"><p>第55話「クリスマスマーケット」【公式サイト限定】</p></a></div><div class="card"><a href="ep54.html"><img src="ep54.jpg" alt="第54話 余白も、デザイン"><p>第54話「余白も、デザイン」</p></a></div><div class="card"><a href="ep53.html"><img src="ep53.jpg" alt="第53話 点灯の瞬間待ち"><p>第53話「点灯の瞬間待ち」【公式サイト限定】</p></a></div><div class="card"><a href="ep52.html"><img src="ep52.jpg" alt="第52話 オーナメントの配分"><p>第52話「オーナメントの配分」【公式サイト限定】</p></a></div><div class="card"><a href="ep51.html"><img src="ep51.jpg" alt="傘の水切り"><p>第51話「傘の水切り」</p></a></div>
-      <div class="card"><a href="ep50.html"><img src="ep50.jpg" alt="相づちの達人"><p>第50話「相づちの達人」</p></a></div>
-      <div class="card"><a href="ep49.html"><img src="ep49.jpg" alt="シーツの角"><p>第49話「シーツの角」</p></a></div>
+      <div class="card"><a href="ep73.html"><img src="ep73-cover.jpg?v=20261231" alt="第73話 年越しは、一口で" width="1760" height="868" loading="lazy" decoding="async"><p>第73話「年越しは、一口で」</p></a></div><div class="card"><a href="ep72.html"><img src="ep72-cover.jpg?v=20261230" alt="第72話 縁起は、時間厳守だね" width="1760" height="868" loading="lazy" decoding="async"><p>第72話「縁起は、時間厳守だね」</p></a></div><div class="card"><a href="ep71.html"><img src="ep71-cover.jpg?v=20261229" alt="第71話 味見も、段取りです" width="1760" height="809" loading="lazy" decoding="async"><p>第71話「味見も、段取りです」</p></a></div><div class="card"><a href="ep68.html"><img src="ep68.jpg" alt="第68話 大掃除は、任せるもの" width="1760" height="1216" loading="lazy" decoding="async"><p>第68話「大掃除は、任せるもの」</p></a></div><div class="card"><a href="ep70.html"><img src="ep70.jpg" alt="第70話 サンタさんから貰ったプレゼントで遊ぶ" width="1760" height="1216" loading="lazy" decoding="async"><p>第70話「サンタさんから貰ったプレゼントで遊ぶ」</p></a></div><div class="card"><a href="ep81.html"><img src="ep81.jpg" alt="第81話 モコのベレー帽" width="1760" height="1173" loading="lazy" decoding="async"><p>第81話「モコのベレー帽」【公式サイト限定】</p></a></div><div class="card"><a href="ep69.html"><img src="ep69.jpg" alt="第69話 ツリーを片付ける" width="1792" height="1344" loading="lazy" decoding="async"><p>第69話「ツリーを片付ける」</p></a></div><div class="card"><a href="ep65.html"><img src="ep65.jpg" alt="第65話 2人とも、よかったね" width="900" height="600" loading="lazy" decoding="async"><p>第65話「2人とも、よかったね」【公式サイト限定】</p></a></div><div class="card"><a href="ep63.html"><img src="ep63.jpg" alt="第63話 クリスマスパーティー" width="540" height="960" loading="lazy" decoding="async"><p>第63話「クリスマスパーティー」【公式サイト限定】</p></a></div><div class="card"><a href="ep94.html"><img src="ep94.jpg" alt="第94話 きらきらツリー展だね" width="540" height="960" loading="lazy" decoding="async"><p>第94話「きらきらツリー展だね」【公式サイト限定】</p></a></div><div class="card"><a href="ep66.html"><img src="ep66.jpg" alt="第66話 靴下の場所決め" width="540" height="960" loading="lazy" decoding="async"><p>第66話「靴下の場所決め」【公式サイト限定】</p></a></div><div class="card"><a href="ep95.html"><img src="ep95.jpg" alt="第95話 イブイブは、予行演習だね" width="540" height="960" loading="lazy" decoding="async"><p>第95話「イブイブは、予行演習だね」【公式サイト限定】</p></a></div><div class="card"><a href="ep64.html"><img src="ep64.jpg" alt="第64話 代わりでも、大丈夫です" width="540" height="960" loading="lazy" decoding="async"><p>第64話「代わりでも、大丈夫です」【公式サイト限定】</p></a></div><div class="card"><a href="ep88.html"><img src="ep88.jpg" alt="第88話 冬のカフェ" width="540" height="960" loading="lazy" decoding="async"><p>第88話「冬のカフェ」</p></a></div><div class="card"><a href="ep62.html"><img src="ep62.jpg" alt="第62話 モコ" width="540" height="960" loading="lazy" decoding="async"><p>第62話「モコ」【公式サイト限定】</p></a></div><div class="card"><a href="ep61.html"><img src="ep61.jpg" alt="第61話 しっぽのリボン" width="540" height="960" loading="lazy" decoding="async"><p>第61話「しっぽのリボン」</p></a></div><div class="card"><a href="ep60.html"><img src="ep60.jpg" alt="第60話 スイーツ食べ放題" width="540" height="960" loading="lazy" decoding="async"><p>第60話「スイーツ食べ放題」</p></a></div><div class="card"><a href="ep59.html"><img src="ep59.jpg" alt="第59話 いつも一緒のおさかな" width="540" height="960" loading="lazy" decoding="async"><p>第59話「いつも一緒のおさかな」【公式サイト限定】</p></a></div><div class="card"><a href="ep58.html"><img src="ep58.jpg" alt="第58話 影の休暇" width="540" height="960" loading="lazy" decoding="async"><p>第58話「影の休暇」</p></a></div><div class="card"><a href="ep57.html"><img src="ep57.jpg" alt="第57話 ひなたの特等席" width="540" height="960" loading="lazy" decoding="async"><p>第57話「ひなたの特等席」</p></a></div><div class="card"><a href="ep56.html"><img src="ep56.jpg" alt="第56話 パーティーの席順" width="540" height="960" loading="lazy" decoding="async"><p>第56話「パーティーの席順」【公式サイト限定】</p></a></div><div class="card"><a href="ep55.html"><img src="ep55.jpg" alt="第55話 クリスマスマーケット" width="540" height="960" loading="lazy" decoding="async"><p>第55話「クリスマスマーケット」【公式サイト限定】</p></a></div><div class="card"><a href="ep54.html"><img src="ep54.jpg" alt="第54話 余白も、デザイン" width="540" height="960" loading="lazy" decoding="async"><p>第54話「余白も、デザイン」</p></a></div><div class="card"><a href="ep53.html"><img src="ep53.jpg" alt="第53話 点灯の瞬間待ち" width="540" height="726" loading="lazy" decoding="async"><p>第53話「点灯の瞬間待ち」【公式サイト限定】</p></a></div><div class="card"><a href="ep52.html"><img src="ep52.jpg" alt="第52話 オーナメントの配分" width="540" height="960" loading="lazy" decoding="async"><p>第52話「オーナメントの配分」【公式サイト限定】</p></a></div><div class="card"><a href="ep51.html"><img src="ep51.jpg" alt="傘の水切り" width="540" height="960" loading="lazy" decoding="async"><p>第51話「傘の水切り」</p></a></div>
+      <div class="card"><a href="ep50.html"><img src="ep50.jpg" alt="相づちの達人" width="540" height="960" loading="lazy" decoding="async"><p>第50話「相づちの達人」</p></a></div>
+      <div class="card"><a href="ep49.html"><img src="ep49.jpg" alt="シーツの角" width="540" height="960" loading="lazy" decoding="async"><p>第49話「シーツの角」</p></a></div>
           </div>
     <ul class="ep-list">
       <li><a href="ep71.html">第71話「味見も、段取りです」</a></li>
@@ -502,7 +664,7 @@ stage.addEventListener('pointerup',end);stage.addEventListener('pointercancel',e
 
 <section id="about">
     <h2>ココについて</h2>
-    <img class="hero-img" src="coco-about-bubble-20261225.jpg?v=20261225" alt="シャボン玉ガーデンで遊ぶエキゾチックショートヘアのココ">
+    <img class="hero-img" src="coco-about-bubble-20261225.jpg?v=20261225" alt="シャボン玉ガーデンで遊ぶエキゾチックショートヘアのココ" width="1400" height="933" loading="lazy" decoding="async">
     <ul class="profile-list" style="margin-top:16px;">
       <li><strong>名前：</strong>ココ（COCO）</li>
       <li><strong>種類：</strong>エキゾチックショートヘアの女の子</li>
@@ -511,6 +673,16 @@ stage.addEventListener('pointerup',end);stage.addEventListener('pointercancel',e
       <li><strong>性格：</strong>明るくてお茶目。自分がブサカワなのは自覚あり。いつかペルシャ猫みたいな美人さんになるのが夢</li>
       <li><strong>特技：</strong>ドジかと思いきや、なぜか毎回ラッキーで終わること</li>
     </ul>
+    <p class="hub-note" style="margin-top:14px;">登場人物の紹介はこちらからどうぞ。</p>
+    <div class="hub-links">
+      <a href="characters.html">登場人物一覧</a>
+      <a href="coco.html">ココ</a>
+      <a href="moko.html">モコ</a>
+      <a href="friend.html">友達</a>
+      <a href="papa.html">パパ</a>
+      <a href="mama.html">ママ</a>
+      <a href="prince.html">王子さま</a>
+    </div>
   </section>
 
 <section id="stamps">
@@ -524,6 +696,7 @@ stage.addEventListener('pointerup',end);stage.addEventListener('pointercancel',e
       <li><a href="https://line.me/S/sticker/38781507" target="_blank" rel="noopener">第5弾「ココのお仕事・敬語スタンプ」販売中</a></li>
     </ul>
     <p class="note">グッズ（SUZURI）も準備中です。</p>
+    <div class="hub-links"><a href="stamps.html">スタンプ・絵文字の一覧を見る</a></div>
   </section>
 
 <section class="card" id="game"><h2>ミニゲーム</h2><p>ココのおさかなキャッチで遊べるよ🐟</p><p><a class="btn" href="game.html">遊ぶ</a></p></section>
