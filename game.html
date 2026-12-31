@@ -17,7 +17,129 @@
 @keyframes fall{to{transform:translateY(560px) rotate(360deg);opacity:.2}}
 @keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
 .pop{animation:pop .6s ease}
-</style><script async src="https://www.googletagmanager.com/gtag/js?id=G-9YZEHSS7JV"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-9YZEHSS7JV')</script></head><body><h1>ココのおさかなキャッチ</h1><p>落ちてくるおさかなをタップしてね。全15匹、全部集められるかな？</p><p id="msg">スタートを押してね</p><div id="area"><div style="position:absolute;right:10px;bottom:10px;text-align:center;z-index:1"><img id="coco" src="hero.jpg" alt="おさかなキャッチを見守るエキゾチックショートヘアのココ" style="position:static"><div style="background:#fff;border-radius:999px;padding:2px 10px;font-weight:bold">がんばれ〜</div></div><div id="result"></div></div><img id="paw" src="paw2.webp?v=20261222c" alt="" aria-hidden="true"><button onclick="start()">スタート</button><p><a href="./">公式サイトへ戻る</a></p><section style="max-width:640px;margin:24px auto;text-align:left;background:#FFF9EE;border-radius:20px;padding:20px 24px;line-height:1.8"><h2 style="text-align:center">遊び方とコツ</h2><p>「ココのおさかなキャッチ」は、落ちてくるおさかなをタップして集めるミニゲームです。「スタート」を押すと、全15匹のおさかなが次々と落ちてきます。画面の下に着く前にタップ（クリック）できれば1匹集めたことになり、集めた数と残りの数は画面の上に表示されます。タップした場所にはココの肉球がぽんっと出るので、狙った場所に届いているかも分かります。15匹ぜんぶ終わると結果が表示され、集めた数に応じて星とココのひとことが変わります。最高記録はこの端末のブラウザに保存されるので、次に遊ぶ時に自分の記録と比べられます。</p>
+</style><script async src="https://www.googletagmanager.com/gtag/js?id=G-9YZEHSS7JV"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-9YZEHSS7JV')</script><style id="coco-sticky-header-css">
+/* coco sticky header 2026-12-31 */
+:root{
+  --coco-sticky-header-h:56px;
+  --coco-sticky-nav-h:48px;
+  --coco-sticky-offset:64px;
+}
+body:has(>header+nav){--coco-sticky-offset:112px}
+body:has(>header+nav .osusume),
+body:has(>header+nav .punipuni){
+  --coco-sticky-nav-h:64px;
+  --coco-sticky-offset:128px;
+}
+body>header{
+  position:sticky !important;
+  top:0;
+  z-index:1000;
+  box-sizing:border-box;
+  height:var(--coco-sticky-header-h);
+  min-height:var(--coco-sticky-header-h);
+  padding:5px 12px !important;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:0;
+  overflow:hidden;
+  background:rgba(255,249,238,.94) !important;
+  -webkit-backdrop-filter:blur(10px) saturate(1.05);
+  backdrop-filter:blur(10px) saturate(1.05);
+  border-bottom:3px solid rgba(242,167,179,.95) !important;
+  box-shadow:0 4px 14px rgba(74,59,50,.12);
+}
+body>header h1,
+body>header .brand,
+body>header .site-title,
+body>header .site-name{
+  font-size:1.32rem !important;
+  line-height:1.15 !important;
+  margin:0 !important;
+  white-space:nowrap;
+}
+body>header h1 .en{
+  display:inline !important;
+  font-size:.82rem !important;
+  letter-spacing:.22em !important;
+  margin-left:.45em;
+}
+body>header p{margin:0 !important;line-height:1.25}
+body>header>p:not(.brand):not(.site-title):not(.site-name){
+  max-width:100%;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  font-size:.76rem;
+}
+body>header+nav{
+  position:sticky !important;
+  top:var(--coco-sticky-header-h);
+  z-index:999;
+  box-sizing:border-box;
+  height:var(--coco-sticky-nav-h);
+  min-height:var(--coco-sticky-nav-h);
+  padding:6px 10px !important;
+  display:flex !important;
+  flex-wrap:nowrap !important;
+  align-items:center;
+  justify-content:flex-start !important;
+  gap:8px !important;
+  overflow-x:auto;
+  overflow-y:hidden;
+  scrollbar-width:none;
+  -webkit-overflow-scrolling:touch;
+  background:rgba(255,249,238,.92) !important;
+  -webkit-backdrop-filter:blur(10px) saturate(1.05);
+  backdrop-filter:blur(10px) saturate(1.05);
+  box-shadow:0 5px 14px rgba(74,59,50,.10);
+}
+body>header+nav::-webkit-scrollbar{display:none}
+body>header+nav:has(.osusume),
+body>header+nav:has(.punipuni){padding-top:20px !important}
+body>header+nav>a{
+  flex:0 0 auto;
+  white-space:nowrap;
+  font-size:.9rem;
+  line-height:1.3;
+  padding:5px 13px !important;
+}
+body>header+nav.coco-common-nav>a{
+  color:#4A3B32;
+  text-decoration:none;
+  font-weight:bold;
+  background:#FDECEF;
+  border-radius:999px;
+}
+body>header+nav.coco-common-nav>a:hover{background:#F2A7B3;color:#fff}
+[id]{scroll-margin-top:var(--coco-sticky-offset)}
+@media (max-width:640px){
+  :root{
+    --coco-sticky-header-h:48px;
+    --coco-sticky-nav-h:44px;
+    --coco-sticky-offset:56px;
+  }
+  body:has(>header+nav){--coco-sticky-offset:100px}
+  body:has(>header+nav .osusume),
+  body:has(>header+nav .punipuni){
+    --coco-sticky-nav-h:60px;
+    --coco-sticky-offset:116px;
+  }
+  body>header{padding:4px 8px !important}
+  body>header h1,
+  body>header .brand,
+  body>header .site-title,
+  body>header .site-name{font-size:1.16rem !important}
+  body>header>p:not(.brand):not(.site-title):not(.site-name){display:none}
+  body>header+nav{padding:5px 8px !important;gap:6px !important}
+  body>header+nav:has(.osusume),
+  body>header+nav:has(.punipuni){padding-top:18px !important}
+  body>header+nav>a{font-size:.84rem;padding:4px 10px !important}
+}
+</style>
+<style id="coco-common-header-game">body>header.coco-common-header{margin:-20px -20px 0}body>header.coco-common-header+nav{margin:0 -20px 16px}</style>
+</head><body><header class="coco-common-header"><p class="brand"><a href="./">ココ COCO</a></p><p>エキゾチックショートヘアのココの、ゆるくてブサカワな日常です。</p></header><nav class="coco-common-nav" aria-label="サイト案内"><a href="./">トップ</a><a href="manga.html">まんが図書館</a><a href="cooking.html">🍲 ココママの食卓コラム</a><a href="socks.html">くつした図鑑</a><a href="characters.html">登場人物</a></nav><h1>ココのおさかなキャッチ</h1><p>落ちてくるおさかなをタップしてね。全15匹、全部集められるかな？</p><p id="msg">スタートを押してね</p><div id="area"><div style="position:absolute;right:10px;bottom:10px;text-align:center;z-index:1"><img id="coco" src="hero.jpg" alt="おさかなキャッチを見守るエキゾチックショートヘアのココ" style="position:static"><div style="background:#fff;border-radius:999px;padding:2px 10px;font-weight:bold">がんばれ〜</div></div><div id="result"></div></div><img id="paw" src="paw2.webp?v=20261222c" alt="" aria-hidden="true"><button onclick="start()">スタート</button><p><a href="./">公式サイトへ戻る</a></p><section style="max-width:640px;margin:24px auto;text-align:left;background:#FFF9EE;border-radius:20px;padding:20px 24px;line-height:1.8"><h2 style="text-align:center">遊び方とコツ</h2><p>「ココのおさかなキャッチ」は、落ちてくるおさかなをタップして集めるミニゲームです。「スタート」を押すと、全15匹のおさかなが次々と落ちてきます。画面の下に着く前にタップ（クリック）できれば1匹集めたことになり、集めた数と残りの数は画面の上に表示されます。タップした場所にはココの肉球がぽんっと出るので、狙った場所に届いているかも分かります。15匹ぜんぶ終わると結果が表示され、集めた数に応じて星とココのひとことが変わります。最高記録はこの端末のブラウザに保存されるので、次に遊ぶ時に自分の記録と比べられます。</p>
 <h3 style="text-align:center">上手に集めるコツ</h3>
 <p>おさかなは画面のいろいろな場所から落ちてくるので、1匹を追いかけるより、次に落ちてくる場所を先に見て指を置いて待つのがおすすめです。慌てて連打すると狙いがずれてしまうので、落ちてくるおさかなをよく見て、届くタイミングでそっとタップしましょう。取り逃してもゲームオーバーにはならず、最後まで遊べます。短い時間で遊べるので、漫画の合間のひと息にどうぞ。</p>
 <h3 style="text-align:center">結果と星の見方</h3>
