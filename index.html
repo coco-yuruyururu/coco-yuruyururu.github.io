@@ -434,6 +434,10 @@ p,li,a,button{overflow-wrap:break-word}
 #ny-popup.is-rare .ny-popup-card{border-color:#e9b44c;background:linear-gradient(160deg,#fff8dc 0%,#ffe9a8 45%,#ffe9ef 100%);box-shadow:0 18px 54px rgba(217,154,53,.55),0 0 0 6px rgba(255,226,154,.55);animation:ny-cutin-rare .7s cubic-bezier(.2,1.45,.35,1)}
 #ny-popup.is-rare .ny-popup-kicker{color:#b97a12;font-size:1.35rem;letter-spacing:.14em}
 #ny-popup.is-rare .ny-popup-icon{font-size:3.6rem}
+.ny-gold-sock{display:inline-block;vertical-align:middle;max-width:100%;height:auto;filter:drop-shadow(0 5px 7px rgba(184,122,18,.4))}
+#ny-popup .ny-gold-sock{width:min(108px,36vw)}
+#otoshidama-omikuji .ny-result-icon .ny-gold-sock{width:58px}
+#otoshidama-omikuji .ny-collection-icon .ny-gold-sock,#otoshidama-collection-keep .ny-collection-icon .ny-gold-sock{width:52px}
 #ny-popup.is-rare .ny-popup-title{color:#a86a08;font-size:2.3rem;text-shadow:0 2px 0 #fff3c4}
 #ny-popup.is-rare .ny-popup-deco i{animation-duration:2.8s}
 @keyframes ny-cutin-rare{0%{opacity:0;transform:translateY(56px) scale(.8) rotate(-3deg)}55%{opacity:1;transform:translateY(-10px) scale(1.06) rotate(1deg)}75%{transform:translateY(3px) scale(.99)}100%{opacity:1;transform:none}}
@@ -559,6 +563,40 @@ p,li,a,button{overflow-wrap:break-word}
     {name:'中吉',text:'ココ「ココパパみたいに元気に動くと、いいことがついてきそうだね」',lucky:'ラッキー：朝の光'},
     {name:'吉',text:'ココ「ココママのごはんみたいに、ほっとする時間が力になりそうだね」',lucky:'ラッキー：温かいスープ'}
   ];
+  var goldSockCount=0;
+  function goldSockSVG(){
+    goldSockCount++;
+    var gid='ny-gold-sock-grad-'+goldSockCount;
+    return '<svg class="ny-gold-sock" viewBox="0 0 130 126" role="img" aria-label="きらきら光る金色のくつした">'
+      +'<defs><linearGradient id="'+gid+'" x1="0" y1="0" x2="1" y2="1">'
+      +'<stop offset="0" stop-color="#fff6bf"/><stop offset=".35" stop-color="#ffe066"/>'
+      +'<stop offset=".68" stop-color="#f7bd2a"/><stop offset="1" stop-color="#d98e04"/>'
+      +'</linearGradient></defs>'
+      +'<g fill="#ffdf6b" stroke="#c98a12" stroke-width="1.6" stroke-linejoin="round">'
+      +'<path d="M16 30l2.6 6.4L25 39l-6.4 2.6L16 48l-2.6-6.4L7 39l6.4-2.6z"/>'
+      +'<path d="M112 16l2.2 5.4 5.4 2.2-5.4 2.2L112 31.2l-2.2-5.4-5.4-2.2 5.4-2.2z"/>'
+      +'<path d="M118 62l1.8 4.4 4.4 1.8-4.4 1.8-1.8 4.4-1.8-4.4-4.4-1.8 4.4-1.8z"/>'
+      +'</g>'
+      +'<path d="M45 12c10-2.4 21-2.4 31 .4l1.6 34c.4 8.6 4 14.6 10.6 19.4l18.6 13.4c10.4 7.6 12.4 18.6 6.4 27.4-5.4 8-15.6 10.6-26 9.2l-31.4-4.4C43.6 109.6 37 100.6 37.6 87.4L40.4 44C41 33 42 20 45 12z" fill="url(#'+gid+')" stroke="#a86a08" stroke-width="3.6" stroke-linejoin="round"/>'
+      +'<path d="M42.5 13.5c10.6-2.2 22-2.2 33 .3l.9 15.4c-11.2-2.8-23-3-34.4-.6z" fill="#fff0a8" stroke="#a86a08" stroke-width="3.2" stroke-linejoin="round"/>'
+      +'<path d="M50 12.4l-.8 15M60 11.8l-.2 15.4M70 12.6l.6 14.8" fill="none" stroke="#e0a51c" stroke-width="2.6" stroke-linecap="round"/>'
+      +'<path d="M47 36c-1.4 16-2.2 32-1.6 47" fill="none" stroke="#fffbe0" stroke-width="5" stroke-linecap="round" opacity=".75"/>'
+      +'<path d="M38.4 82c6.4 2.2 12 7 15.4 13.4-8.6-1-14-5.8-15.4-13.4z" fill="#f2a81d" stroke="#a86a08" stroke-width="2.8" stroke-linejoin="round"/>'
+      +'<path d="M94 88.6c7.4 4.8 13.6 12.4 16.6 21.6-6.8 4.6-15.8 5.8-24.4 4.6 1-9.4 3.6-18.2 7.8-26.2z" fill="#f2a81d" stroke="#a86a08" stroke-width="2.8" stroke-linejoin="round"/>'
+      +'<g transform="translate(60 58) rotate(-6)">'
+      +'<path d="M-13 0c6-6.4 17-7 23.6-2.4L16-7.6c-1.4 4.6-1.4 9.6 0 14.2L10.6 2.4C4 7-7 6.4-13 0z" fill="#fff7e8" stroke="#c98a12" stroke-width="2.4" stroke-linejoin="round"/>'
+      +'<circle cx="-6.4" cy="-1.4" r="1.7" fill="#a86a08"/>'
+      +'</g>'
+      +'<g fill="#fff3b0" stroke="#c98a12" stroke-width="1.3" stroke-linejoin="round">'
+      +'<path d="M30 66l1.8 4.4 4.4 1.8-4.4 1.8L30 78.4l-1.8-4.4-4.4-1.8 4.4-1.8z"/>'
+      +'<path d="M102 40l1.6 3.9 3.9 1.6-3.9 1.6-1.6 3.9-1.6-3.9-3.9-1.6 3.9-1.6z"/>'
+      +'</g>'
+      +'</svg>';
+  }
+  function iconHTML(icon,title){
+    if(title==='金のくつした'){return goldSockSVG();}
+    return String(icon==null?'':icon).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  }
 var popup=document.getElementById('ny-popup');
   document.body.appendChild(popup);
   var popupKicker=document.getElementById('ny-popup-kicker');
@@ -587,7 +625,7 @@ var popup=document.getElementById('ny-popup');
     popup.classList.toggle('is-rare',!!rare);
     fillDeco(!!rare);
     popupKicker.textContent=kicker;
-    popupIcon.textContent=icon;
+    popupIcon.innerHTML=iconHTML(icon,title);
     popupTitle.textContent=title;
     popupText.textContent=text;
     if(lucky){popupLucky.textContent=lucky;popupLucky.hidden=false;}else{popupLucky.hidden=true;}
@@ -650,7 +688,7 @@ var popup=document.getElementById('ny-popup');
           var iconEl=document.createElement('span');
           iconEl.className='ny-collection-icon';
           iconEl.setAttribute('aria-hidden','true');
-          iconEl.textContent=item.icon;
+          iconEl.innerHTML=iconHTML(item.icon,item.title);
           var nameEl=document.createElement('span');
           nameEl.className='ny-collection-name';
           nameEl.textContent=(item.rare?'🎉 ':'')+item.title;
@@ -733,7 +771,7 @@ var popup=document.getElementById('ny-popup');
     bagButton.disabled=true;
     bagAction.textContent=already?'今日のお年玉はこれだよ':'あいたよ🩷';
     prizeResult.innerHTML='<span class="ny-result-icon" aria-hidden="true"></span><span class="ny-result-title"></span><span class="ny-result-text"></span>';
-    prizeResult.querySelector('.ny-result-icon').textContent=prize.icon;
+    prizeResult.querySelector('.ny-result-icon').innerHTML=iconHTML(prize.icon,prize.title);
     prizeResult.querySelector('.ny-result-title').textContent=(prize.rare?'🎉 大当たり！ ':'')+prize.title;
     prizeResult.querySelector('.ny-result-text').textContent=prize.text;
     prizeResult.hidden=false;
