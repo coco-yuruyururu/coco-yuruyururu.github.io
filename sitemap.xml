@@ -1,123 +1,202 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://coco-yuruyururu.jp/</loc></url>
-  <url><loc>https://coco-yuruyururu.jp/manga.html</loc></url>
-  <url><loc>https://coco-yuruyururu.jp/about.html</loc></url>
-  <url><loc>https://coco-yuruyururu.jp/characters.html</loc></url>
-  <url><loc>https://coco-yuruyururu.jp/cooking.html</loc></url>
-  <url><loc>https://coco-yuruyururu.jp/privacy.html</loc></url>
-  <url><loc>https://coco-yuruyururu.jp/ep51.html</loc></url>
-  <url><loc>https://coco-yuruyururu.jp/ep50.html</loc></url>
-  <url><loc>https://coco-yuruyururu.jp/ep49.html</loc></url>
-  <url><loc>https://coco-yuruyururu.jp/ep48.html</loc></url>
-  <url><loc>https://coco-yuruyururu.jp/ep47.html</loc></url>
-  <url><loc>https://coco-yuruyururu.jp/ep46.html</loc></url>
-  <url><loc>https://coco-yuruyururu.jp/ep45.html</loc></url>
-  <url><loc>https://coco-yuruyururu.jp/ep44.html</loc></url>
-  <url><loc>https://coco-yuruyururu.jp/ep43.html</loc></url>
-  <url><loc>https://coco-yuruyururu.jp/ep42.html</loc></url>
-  <url><loc>https://coco-yuruyururu.jp/ep41.html</loc></url>
-  <url><loc>https://coco-yuruyururu.jp/ep40.html</loc></url>
-  <url><loc>https://coco-yuruyururu.jp/ep39.html</loc></url>
-  <url><loc>https://coco-yuruyururu.jp/ep38.html</loc></url>
-  <url><loc>https://coco-yuruyururu.jp/ep37.html</loc></url>
-  <url><loc>https://coco-yuruyururu.jp/ep53.html</loc></url>
-  <url><loc>https://coco-yuruyururu.jp/ep52.html</loc></url>
-  <url><loc>https://coco-yuruyururu.jp/game.html</loc></url>
-  <url><loc>https://coco-yuruyururu.jp/ep17.html</loc></url>
-  <url><loc>https://coco-yuruyururu.jp/ep19.html</loc></url>
-  <url><loc>https://coco-yuruyururu.jp/ep24.html</loc></url>
-  <url><loc>https://coco-yuruyururu.jp/ep25.html</loc></url>
-  <url><loc>https://coco-yuruyururu.jp/ep26.html</loc></url>
-  <url><loc>https://coco-yuruyururu.jp/ep27.html</loc></url>
-  <url><loc>https://coco-yuruyururu.jp/ep28.html</loc></url>
-  <url><loc>https://coco-yuruyururu.jp/ep32.html</loc></url>
-  <url><loc>https://coco-yuruyururu.jp/ep33.html</loc></url>
-  <url><loc>https://coco-yuruyururu.jp/ep34.html</loc></url>
-  <url><loc>https://coco-yuruyururu.jp/ep35.html</loc></url>
-  <url><loc>https://coco-yuruyururu.jp/ep36.html</loc></url>
-  <url><loc>https://coco-yuruyururu.jp/ep54.html</loc></url>
-  <url><loc>https://coco-yuruyururu.jp/ep55.html</loc></url>
-  <url><loc>https://coco-yuruyururu.jp/ep56.html</loc></url>
-  <url><loc>https://coco-yuruyururu.jp/ep57.html</loc></url>
-  <url><loc>https://coco-yuruyururu.jp/ep58.html</loc></url>
-  <url><loc>https://coco-yuruyururu.jp/ep59.html</loc></url>
-  <url><loc>https://coco-yuruyururu.jp/ep60.html</loc></url>
-  <url><loc>https://coco-yuruyururu.jp/ep61.html</loc></url>
-  <url><loc>https://coco-yuruyururu.jp/ep62.html</loc></url>
-  <url><loc>https://coco-yuruyururu.jp/socks.html</loc></url>
-  <url><loc>https://coco-yuruyururu.jp/diary.html</loc></url>
-  <url><loc>https://coco-yuruyururu.jp/themes.html</loc></url>
-  <url><loc>https://coco-yuruyururu.jp/ep88.html</loc></url>
-  <url><loc>https://coco-yuruyururu.jp/ep64.html</loc></url>
-  <url><loc>https://coco-yuruyururu.jp/ep95.html</loc></url>
-  <url><loc>https://coco-yuruyururu.jp/ep66.html</loc></url>
-  <url><loc>https://coco-yuruyururu.jp/ep94.html</loc></url>
-
-  <url><loc>https://coco-yuruyururu.jp/ep63.html</loc></url>
-
-  <url><loc>https://coco-yuruyururu.jp/ep69.html</loc></url>
-  <url><loc>https://coco-yuruyururu.jp/ep81.html</loc></url>
-  <url><loc>https://coco-yuruyururu.jp/ep65.html</loc></url>
-
-  <url><loc>https://coco-yuruyururu.jp/ep70.html</loc></url>
-  <url><loc>https://coco-yuruyururu.jp/ep71.html</loc></url>
-  <url><loc>https://coco-yuruyururu.jp/ep68.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/</loc></url>
+<url><loc>https://coco-yuruyururu.jp/manga.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/about.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/characters.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/cooking.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/privacy.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/ep51.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/ep50.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/ep49.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/ep48.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/ep47.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/ep46.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/ep45.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/ep44.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/ep43.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/ep42.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/ep41.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/ep40.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/ep39.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/ep38.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/ep37.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/ep53.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/ep52.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/game.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/ep17.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/ep19.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/ep24.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/ep25.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/ep26.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/ep27.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/ep28.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/ep32.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/ep33.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/ep34.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/ep35.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/ep36.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/ep54.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/ep55.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/ep56.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/ep57.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/ep58.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/ep59.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/ep60.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/ep61.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/ep62.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/socks.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/diary.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/themes.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/ep88.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/ep64.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/ep95.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/ep66.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/ep94.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/ep63.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/ep69.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/ep81.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/ep65.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/ep70.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/ep71.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/ep68.html</loc></url>
 <url><loc>https://coco-yuruyururu.jp/ep72.html</loc></url>
-  <url><loc>https://coco-yuruyururu.jp/ep73.html</loc></url>
-  <url><loc>https://coco-yuruyururu.jp/guide.html</loc></url>
-  <url><loc>https://coco-yuruyururu.jp/stamps.html</loc></url>
-  <url><loc>https://coco-yuruyururu.jp/columns.html</loc></url>
-  <url><loc>https://coco-yuruyururu.jp/faq.html</loc></url>
-  <url><loc>https://coco-yuruyururu.jp/coco.html</loc></url>
-  <url><loc>https://coco-yuruyururu.jp/moko.html</loc></url>
-  <url><loc>https://coco-yuruyururu.jp/friend.html</loc></url>
-  <url><loc>https://coco-yuruyururu.jp/papa.html</loc></url>
-  <url><loc>https://coco-yuruyururu.jp/mama.html</loc></url>
-  <url><loc>https://coco-yuruyururu.jp/prince.html</loc></url>
-  <url><loc>https://coco-yuruyururu.jp/cooking-tired.html</loc></url>
-  <url><loc>https://coco-yuruyururu.jp/cooking-cold.html</loc></url>
-  <url><loc>https://coco-yuruyururu.jp/cooking-sleepy.html</loc></url>
-  <url><loc>https://coco-yuruyururu.jp/cooking-stomach.html</loc></url>
-  <url><loc>https://coco-yuruyururu.jp/cooking-beauty.html</loc></url>
-  <url><loc>https://coco-yuruyururu.jp/cooking-mood.html</loc></url>
-  <url><loc>https://coco-yuruyururu.jp/cooking-search.html</loc></url>
-  <url><loc>https://coco-yuruyururu.jp/cooking-veg-leafy.html</loc></url>
-  <url><loc>https://coco-yuruyururu.jp/cooking-veg-orange.html</loc></url>
-  <url><loc>https://coco-yuruyururu.jp/cooking-veg-tomato.html</loc></url>
-  <url><loc>https://coco-yuruyururu.jp/cooking-veg-onion.html</loc></url>
-  <url><loc>https://coco-yuruyururu.jp/cooking-veg-root.html</loc></url>
-  <url><loc>https://coco-yuruyururu.jp/cooking-veg-green.html</loc></url>
-  <url><loc>https://coco-yuruyururu.jp/cooking-veg-seaweed.html</loc></url>
-  <url><loc>https://coco-yuruyururu.jp/cooking-veg-sour.html</loc></url>
-  <url><loc>https://coco-yuruyururu.jp/column-bubble-garden.html</loc></url>
-  <url><loc>https://coco-yuruyururu.jp/column-snow-love.html</loc></url>
-  <url><loc>https://coco-yuruyururu.jp/column-christmas.html</loc></url>
-  <url><loc>https://coco-yuruyururu.jp/column-newyear.html</loc></url>
-  <url><loc>https://coco-yuruyururu.jp/column-spring.html</loc></url>
-  <url><loc>https://coco-yuruyururu.jp/column-summer.html</loc></url>
-  <url><loc>https://coco-yuruyururu.jp/column-autumn.html</loc></url>
-  <url><loc>https://coco-yuruyururu.jp/column-winter.html</loc></url>
-  <url><loc>https://coco-yuruyururu.jp/column-room.html</loc></url>
-  <url><loc>https://coco-yuruyururu.jp/column-nadenade.html</loc></url>
-  <url><loc>https://coco-yuruyururu.jp/column-postcard.html</loc></url>
-  <url><loc>https://coco-yuruyururu.jp/column-fortune.html</loc></url>
-  <url><loc>https://coco-yuruyururu.jp/column-fish-diary.html</loc></url>
-  <url><loc>https://coco-yuruyururu.jp/column-today-coco.html</loc></url>
-  <url><loc>https://coco-yuruyururu.jp/column-six-panel.html</loc></url>
-  <url><loc>https://coco-yuruyururu.jp/column-coco-charm.html</loc></url>
-  <url><loc>https://coco-yuruyururu.jp/column-moko.html</loc></url>
-  <url><loc>https://coco-yuruyururu.jp/column-friend.html</loc></url>
-  <url><loc>https://coco-yuruyururu.jp/column-mama.html</loc></url>
-  <url><loc>https://coco-yuruyururu.jp/column-papa.html</loc></url>
-  <url><loc>https://coco-yuruyururu.jp/column-prince.html</loc></url>
-  <url><loc>https://coco-yuruyururu.jp/column-socks-choice.html</loc></url>
-  <url><loc>https://coco-yuruyururu.jp/column-socks-material.html</loc></url>
-  <url><loc>https://coco-yuruyururu.jp/column-socks-pattern.html</loc></url>
-  <url><loc>https://coco-yuruyururu.jp/column-socks-reward.html</loc></url>
-  <url><loc>https://coco-yuruyururu.jp/column-stamps.html</loc></url>
-  <url><loc>https://coco-yuruyururu.jp/column-animated-stamps.html</loc></url>
-  <url><loc>https://coco-yuruyururu.jp/column-game.html</loc></url>
-  <url><loc>https://coco-yuruyururu.jp/column-diary.html</loc></url>
-  <url><loc>https://coco-yuruyururu.jp/column-themes.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/ep73.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/guide.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/stamps.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/columns.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/faq.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/coco.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/moko.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/friend.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/papa.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/mama.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/prince.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/cooking-tired.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/cooking-cold.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/cooking-sleepy.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/cooking-stomach.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/cooking-beauty.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/cooking-mood.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/cooking-search.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/cooking-veg-leafy.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/cooking-veg-orange.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/cooking-veg-tomato.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/cooking-veg-onion.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/cooking-veg-root.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/cooking-veg-green.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/cooking-veg-seaweed.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/cooking-veg-sour.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/column-bubble-garden.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/column-snow-love.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/column-christmas.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/column-newyear.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/column-spring.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/column-summer.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/column-autumn.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/column-winter.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/column-room.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/column-nadenade.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/column-postcard.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/column-fortune.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/column-fish-diary.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/column-today-coco.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/column-six-panel.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/column-coco-charm.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/column-moko.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/column-friend.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/column-mama.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/column-papa.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/column-prince.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/column-socks-choice.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/column-socks-material.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/column-socks-pattern.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/column-socks-reward.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/column-stamps.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/column-animated-stamps.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/column-game.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/column-diary.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/column-themes.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/cooking-01-apple-tea.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/cooking-02-daikon-miso-soup.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/cooking-03-ginger-vegetable-soup.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/cooking-04-mandarin-kiwi.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/cooking-05-honey-lemon.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/cooking-06-carrot-spinach.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/cooking-07-umeboshi-rice-porridge.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/cooking-08-steamed-sweet-potato.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/cooking-09-cucumber-banana.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/cooking-10-burdock-wakame-miso.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/cooking-11-negi-egg-udon.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/cooking-12-warm-milk-nuts.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/cooking-13-spinach-egg-stirfry.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/cooking-14-tomato-onion-soup.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/cooking-15-warm-milk-banana.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/cooking-16-grilled-fish-breakfast.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/cooking-17-broccoli-tomato.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/cooking-18-spinach-egg-soup.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/cooking-19-pumpkin-ginger-potage.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/cooking-20-cabbage-soup.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/cooking-21-salmon-avocado.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/cooking-22-citrus-kiwi-tea.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/cooking-23-pear-cucumber.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/cooking-24-pork-onion-stirfry.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/cooking-25-tomato-cheese-soup.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/cooking-26-banana-yogurt.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/cooking-27-root-vegetable-miso.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/cooking-28-chilled-tomato-umeboshi.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/cooking-29-wakame-miso-egg.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/cooking-30-komatsuna-fish-milk.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/cooking-31-pumpkin-hojicha.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/diary-01-hinata.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/diary-02-moko-name.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/diary-03-tail-ribbon.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/diary-04-friend-laugh.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/diary-05-half-share.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/diary-06-prince.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/diary-07-planning.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/diary-08-christmas-coming.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/diary-09-shadow-rest.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/diary-10-socks-morning.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/diary-11-shimekazari.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/diary-12-tasting.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/diary-13-nadenade.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/diary-14-socks-today.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/diary-15-bubble-snow.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/diary-16-mama-column.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/diary-17-cold-snow-love.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/diary-18-papa-sports.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/diary-19-characters-page.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/diary-20-socks-material.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/diary-21-thank-you-year.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/theme-family.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/theme-friend.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/theme-prince.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/theme-season.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/theme-food.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/theme-socks.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/theme-bubble.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/theme-snow.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/theme-planning.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/theme-lucky.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/season-01-january.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/season-02-february.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/season-03-march.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/season-04-april.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/season-05-may.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/season-06-june.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/season-07-july.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/season-08-august.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/season-09-september.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/season-10-october.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/season-11-november.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/season-12-december.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/socks-column-material.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/socks-column-pattern.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/socks-column-color.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/socks-column-comfort.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/socks-column-warmth.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/socks-column-limited.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/socks-column-garland.html</loc></url>
+<url><loc>https://coco-yuruyururu.jp/socks-column-rewards.html</loc></url>
 </urlset>
