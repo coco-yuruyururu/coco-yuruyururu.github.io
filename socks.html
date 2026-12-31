@@ -106,6 +106,7 @@ footer a{color:var(--pink-deep);text-decoration:none;font-weight:bold}
 <dt>色</dt><dd id="detail-color"></dd>
 <dt>柄</dt><dd id="detail-pattern"></dd>
 <dt>飾り</dt><dd id="detail-charm"></dd>
+<dt>素材</dt><dd id="detail-material"></dd>
 <dt>素材感</dt><dd id="detail-fabric"></dd>
 <dt>形</dt><dd id="detail-shape"></dd>
 </dl>
@@ -136,7 +137,7 @@ footer a{color:var(--pink-deep);text-decoration:none;font-weight:bold}
 <h2>靴下の素材・柄・色のこだわり</h2>
 <p>図鑑の中の靴下は、ココが毎日一足ずつ選んでくれる、ココの世界の靴下です。実物の商品ではないけれど、ココの中では一足ごとに素材の手ざわりや柄の意味が決まっていて、今日の靴下紹介にもその日の一足のことが書かれます。ここでは、200種類全体のこだわりを紹介しますね。</p>
 <h3>素材感は、季節と気分で</h3>
-<p>冬の寒い日には、内側がふわふわのパイル編みで足を包んでくれるような、あたたかい素材感の靴下が多めです。春や秋にはさらっとした綿のような手ざわり、夏には風が通るような薄手の編み目、というふうに、ココは季節に合わせて素材感を変えています。同じ色でも、ふわふわなのか、さらさらなのかで印象がずいぶん変わるので、素材感も図鑑の楽しみのひとつです。雨の日には少し厚めで頼もしい一足、晴れた日には軽やかな一足、という選び方もココらしいところです。</p>
+<p>冬の寒い日には、内側がふわふわのパイル編みで足を包んでくれるような、あたたかい素材感の靴下が多めです。春や秋にはさらっとした綿のような手ざわり、夏には風が通るような薄手の編み目、というふうに、ココは季節に合わせて素材感を変えています。同じ色でも、ふわふわなのか、さらさらなのかで印象がずいぶん変わるので、素材感も図鑑の楽しみのひとつです。素材の割合も一足ごとに決まっていて、綿100%の一足が多めで、ふわふわ系はウール混、さらさら系は綿と麻の混紡、というふうに素材感に合わせて変わります。その日の割合は、今日のくつした紹介の「素材」の欄で見られます。雨の日には少し厚めで頼もしい一足、晴れた日には軽やかな一足、という選び方もココらしいところです。</p>
 <h3>柄は、水玉から星空まで</h3>
 <p>柄は全部でたくさんあります。定番の水玉・しましま・ハート・星・チェックに加えて、小さいモコが並ぶ「モコいっぱい」、夕焼けのグラデーション、流れ星の星空、波のうねり、幾何学アート、おさかなの群れなど、ちょっと意外な柄も混ざります。連続する日は色だけでなく柄も飾りも全部変わるように並んでいるので、昨日と今日でまったく違う一足に出会えます。無地の日は、イニシャルや英語の刺繍が主役になる、すっきりした一足です。</p>
 <h3>色は、落ち着いた色を中心に</h3>
@@ -346,6 +347,22 @@ footer a{color:var(--pink-deep);text-decoration:none;font-weight:bold}
     "もちっとした伸びのいい編み地で、足にやさしくフィットする素材感だよ。",
     "起毛したやわらかい表面で、なでたくなるような素材感だよ。"
   ];
+  /* 素材の割合は素材感(FABRICS)と同じ順番で対応させる。
+     綿100%を多めに、ふわふわ系はウール混、さらさら系は綿・麻混。
+     同じ素材感でも一足ごとに少しずつ変わるよう、No.で回す。 */
+  var MATERIALS = [
+    ["綿70%・ウール20%・ナイロン10%", "綿60%・ウール30%・ポリウレタン10%", "綿80%・ウール15%・ポリウレタン5%"],
+    ["綿100%", "綿100%", "綿90%・麻10%"],
+    ["綿100%", "綿80%・ポリエステル20%", "綿75%・ウール20%・ナイロン5%"],
+    ["綿70%・麻30%", "綿80%・麻20%", "綿100%"],
+    ["綿90%・ナイロン5%・ポリウレタン5%", "綿85%・ポリエステル10%・ポリウレタン5%", "綿95%・ポリウレタン5%"],
+    ["綿100%", "綿80%・アクリル20%", "綿70%・ウール20%・アクリル10%"]
+  ];
+  var SPECIAL_MATERIAL = {
+    50: "綿100%",
+    100: "綿60%・金糸40%",
+    200: "綿90%・ナイロン10%"
+  };
 
   var lead, note;
   if (no === 50) {
@@ -376,7 +393,11 @@ footer a{color:var(--pink-deep);text-decoration:none;font-weight:bold}
     document.getElementById("detail-pattern").textContent = patternName + "。" + (PATTERN_TEXT[patternName] || "");
     document.getElementById("detail-charm").textContent = charmName + "。" + (CHARM_TEXT[charmName] || "");
   }
-  document.getElementById("detail-fabric").textContent = FABRICS[no % FABRICS.length];
+  var fabricIndex = no % FABRICS.length;
+  var materialList = MATERIALS[fabricIndex];
+  document.getElementById("detail-material").textContent = SPECIAL_MATERIAL[no] ||
+    materialList[Math.floor(no / FABRICS.length) % materialList.length];
+  document.getElementById("detail-fabric").textContent = FABRICS[fabricIndex];
   document.getElementById("detail-shape").textContent = info.sleek
     ? "履き口の帯がない、すーっとした形。足首まわりがすっきりして、柄がきれいに見えるよ。"
     : "履き口のある、しっかりした形。ずり落ちにくくて、元気にお出かけできるよ。";
