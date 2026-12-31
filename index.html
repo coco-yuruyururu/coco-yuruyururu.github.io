@@ -107,6 +107,19 @@
   .mama-recipe{margin:4px 0 0 1.4em; padding:0; font-size:.97rem; line-height:1.85;}
   .mama-recipe li{margin-bottom:2px;}
   .mama-coco{margin-top:10px; background:rgba(255,255,255,.75); border:2px dashed var(--pink); border-radius:14px; padding:10px 14px; font-weight:bold; line-height:1.7;}
+  #room,#socks-corner,#daily,#about,#library,#stamps,#game{scroll-margin-top:16px;}
+  /* パソコンなど広い画面だけ横に広げる（スマホは今のまま） */
+  @media(min-width:1024px){
+    nav{max-width:1180px; margin:0 auto;}
+    main{max-width:1180px; padding:28px 24px 56px; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:24px; align-items:start;}
+    main>section{margin-bottom:0; min-width:0;}
+    #daily,#library{grid-column:1/-1;}
+    .daily-grid{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr) minmax(0,.85fr);}
+    .daily-today{grid-row:span 2;}
+    .daily-mama{grid-column:2/-1;}
+    #library .ep-list{columns:2; column-gap:40px;}
+    #library .ep-list li{break-inside:avoid;}
+  }
 </style>
 <!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtag/js?id=G-9YZEHSS7JV"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-9YZEHSS7JV');</script></head>
 <body>
@@ -115,26 +128,26 @@
   <p>エキゾチックショートヘアのココの、ゆるくてブサカワな日常です。</p>
 </header>
 <nav>
-  <a href="about.html">ココについて</a>
+  <a href="#about">ココについて</a>
   <a href="characters.html">登場人物</a>
-  <a href="manga.html">まんが図書館</a>
+  <a href="#library">まんが図書館</a>
   <a href="diary.html">ココの日記</a>
   <a href="themes.html">テーマ別のまとめ</a>
   <a href="#daily">毎日コラム</a>
   <a class="mama-nav" href="#mama-column">🍲 ココママの食卓コラム</a>
-  <a href="socks.html">くつした図鑑<span class="osusume" aria-hidden="true">お勧め♡</span></a>
+  <a href="#socks-corner">くつした図鑑<span class="osusume" aria-hidden="true">お勧め♡</span></a>
   <a class="nade-nav" href="#nadenade"><span class="nade-nav-new">新</span>なでなでココ<span class="punipuni" aria-hidden="true">ぷにぷに♡</span></a>
-  <a href="game.html">ミニゲーム</a>
+  <a href="#game">ミニゲーム</a>
   <a href="#stamps">LINEスタンプ</a>
   <a href="https://www.instagram.com/coco_yuruyururu/" target="_blank" rel="noopener">Instagram</a>
 </nav>
 <main>
 <section id="room"><h2>ココの部屋</h2><div style="position:relative;overflow:hidden;border-radius:16px"><img class="hero-img" src="coco-room-moko-20261225.jpg?v=20261225" alt="モコと一緒のココの部屋"><style>#room-garland .hang-sock{position:absolute;width:10%;max-width:46px;transform-origin:50% 0;animation:garland-sway 4.6s ease-in-out infinite alternate;filter:drop-shadow(0 4px 4px rgba(120,84,40,.22))}#room-garland .hang-sock>svg:last-child{display:block;width:100%;height:auto}#room-garland .loop{display:block;width:62%;margin:0 auto -3px}#room-garland .loop svg{display:block;width:100%;height:auto;overflow:visible}@keyframes garland-sway{from{rotate:-1.3deg}to{rotate:1.3deg}}@media (prefers-reduced-motion:reduce){#room-garland .hang-sock{animation:none}}</style><div id="room-garland" hidden aria-label="靴下のガーランド" style="position:absolute;top:0;left:0;right:0;height:36%;pointer-events:none;z-index:3"></div></div>
-<div style="display:flex;gap:14px;align-items:center;background:linear-gradient(160deg,#FDECEF,#FFF3E2);border:2px dashed var(--pink);border-radius:18px;padding:14px 16px;margin-top:16px">
+<div id="socks-corner" style="display:flex;gap:14px;align-items:center;background:linear-gradient(160deg,#FDECEF,#FFF3E2);border:2px dashed var(--pink);border-radius:18px;padding:14px 16px;margin-top:16px">
 <div id="sock-today" style="width:72px;flex:none"></div>
 <div><p style="font-weight:bold" id="sock-msg">🧦 ココのくつした図鑑</p><p id="sock-name"></p><p class="note">来てくれると1日1足、No.1から200種類集まるよ。</p><a class="btn" href="socks.html">くつした図鑑を見る</a></div></div></section>
 
-  <section id="nadenade" aria-label="なでなでココ">
+<section id="nadenade" aria-label="なでなでココ">
 <style>
 .nade-sub{text-align:center;text-align:center;margin:6px 0 4px;font-size:14px}
 .nade-stage{position:relative;height:360px;touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer}
@@ -388,7 +401,7 @@ stage.addEventListener('pointerup',end);stage.addEventListener('pointercancel',e
 })();</script>
 </section>
 
-  <section id="daily">
+<section id="daily">
     <h2>毎日コラム</h2>
     <p class="daily-lead">毎日少しずつ変わるよ。今日のココと、おさかな日記と、ココママの食卓コラムを見に来てね🩷</p>
     <div class="daily-grid">
@@ -427,25 +440,7 @@ stage.addEventListener('pointerup',end);stage.addEventListener('pointercancel',e
     </div>
   </section>
 
-<section id="mama-column-about">
-    <h2>ココママの食卓コラムについて</h2>
-    <p>「ココママの食卓コラム」は、料理が大好きなココのママが、毎日の食卓にそっと添える食事のメモです。体がだるい日、冷える日、眠い朝、お腹が重い日など、その日の調子に合わせて、野菜や果物、温かいスープやお味噌汁みたいな、ほっとする一品をママとココの会話で紹介します。健康な食卓は、無理をすることではなく、季節の食材を楽しんで、温かいものをゆっくり味わうことから始まるとママは考えています。毎日のコラムは日替わりで変わるので、今日の調子に合う一品を探しに来てください。コラムには、その日の食材に含まれるビタミンや食物繊維などの栄養メモと、スーパーで手に入る材料で誰でも簡単に作れる「今日の料理」の作り方も載せています。工程は少なく、短時間でできるものばかりなので、毎日の食卓にそっと取り入れてみてください。食事の時間が、ほっとする時間になりますように。ママやココ、モコの紹介は<a href="characters.html">登場人物</a>のページに、ココの日々の文章は<a href="diary.html">ココの日記</a>にまとめています。</p>
-  </section>
-
-<section id="about">
-    <h2>ココについて</h2>
-    <img class="hero-img" src="coco-about-bubble-20261225.jpg?v=20261225" alt="シャボン玉ガーデンで遊ぶエキゾチックショートヘアのココ">
-    <ul class="profile-list" style="margin-top:16px;">
-      <li><strong>名前：</strong>ココ（COCO）</li>
-      <li><strong>種類：</strong>エキゾチックショートヘアの女の子</li>
-      <li><strong>特徴：</strong>ブルーグレーの短い毛、丸い顔、ぺちゃんこなお鼻がチャームポイント</li>
-      <li><strong>いつもの服：</strong>ピンクのニット（胸にcocoのロゴ入り）、耳の横のおさかな飾り</li>
-      <li><strong>性格：</strong>明るくてお茶目。自分がブサカワなのは自覚あり。いつかペルシャ猫みたいな美人さんになるのが夢</li>
-      <li><strong>特技：</strong>ドジかと思いきや、なぜか毎回ラッキーで終わること</li>
-    </ul>
-  </section>
-
-  <section id="library">
+<section id="library">
     <h2>まんが図書館</h2>
     <p>ココの6コマ漫画を公式サイトでも読めます。気になるお話からどうぞ。</p>
     <div class="cards" style="margin:16px 0;">
@@ -509,7 +504,20 @@ stage.addEventListener('pointerup',end);stage.addEventListener('pointercancel',e
     <a class="btn" href="https://www.instagram.com/coco_yuruyururu/" target="_blank" rel="noopener">Instagramで見る</a>
   </section>
 
-  <section id="stamps">
+<section id="about">
+    <h2>ココについて</h2>
+    <img class="hero-img" src="coco-about-bubble-20261225.jpg?v=20261225" alt="シャボン玉ガーデンで遊ぶエキゾチックショートヘアのココ">
+    <ul class="profile-list" style="margin-top:16px;">
+      <li><strong>名前：</strong>ココ（COCO）</li>
+      <li><strong>種類：</strong>エキゾチックショートヘアの女の子</li>
+      <li><strong>特徴：</strong>ブルーグレーの短い毛、丸い顔、ぺちゃんこなお鼻がチャームポイント</li>
+      <li><strong>いつもの服：</strong>ピンクのニット（胸にcocoのロゴ入り）、耳の横のおさかな飾り</li>
+      <li><strong>性格：</strong>明るくてお茶目。自分がブサカワなのは自覚あり。いつかペルシャ猫みたいな美人さんになるのが夢</li>
+      <li><strong>特技：</strong>ドジかと思いきや、なぜか毎回ラッキーで終わること</li>
+    </ul>
+  </section>
+
+<section id="stamps">
     <h2>LINEスタンプ</h2>
     <ul class="ep-list">
       <li><a href="https://line.me/S/sticker/39116317" target="_blank" rel="noopener">動くスタンプ「ココとモコの動くスタンプ」（8個・¥250）販売中🩷</a></li>
@@ -521,7 +529,18 @@ stage.addEventListener('pointerup',end);stage.addEventListener('pointercancel',e
     </ul>
     <p class="note">グッズ（SUZURI）も準備中です。</p>
   </section>
-<section class="card"><h2>ミニゲーム</h2><p>ココのおさかなキャッチで遊べるよ🐟</p><p><a class="btn" href="game.html">遊ぶ</a></p></section><section class="card"><h2>ココの公式サイトへようこそ</h2><p>ここは、エキゾチックショートヘアの女の子「ココ（COCO）」の公式サイトです。ブルーグレーの短い毛と丸い顔、ぺちゃんこなお鼻がチャームポイントのココは、自分がブサカワなのを自覚しながら、いつかペルシャ猫みたいな美人さんになることを夢見ています。明るくてお茶目で、サバサバしていて芯の強い子。寒がり猫なのに、雪が大好きで、シャボン玉とクリスマスも大好きです。ドジかと思いきや、なぜか毎回ラッキーで終わるのがココの特技です。</p><p>このサイトでは、ココの6コマ漫画をまとめて読める「まんが図書館」、毎日1足ずつ集められる「ココのくつした図鑑」、おさかなをキャッチするミニゲーム、日替わりの「きょうのココ」「ココのひとこと占い」「おさかな日記」「ココママの食卓コラム」、タップして癒される「なでなでココ」を楽しめます。漫画のセリフは絵の下に文字でも載せているので、ブラウザの翻訳機能で各国の言葉でも読めます。クリスマスのお話など、公式サイトでしか読めない限定回もあります。</p><p>ココの相棒は、クリスマスマーケットで出会ったおさかなの「モコ」。友達猫や、推しの「王子さま」も登場します。キャラクターの紹介は<a href="about.html">ココについて</a>のページに、ココ本人の文章は<a href="diary.html">ココの日記</a>に、気分で選べる漫画の一覧は<a href="themes.html">テーマ別のまとめ</a>にまとめました。ゆるくてブサカワなココの日常を、どうぞゆっくり楽しんでください。</p></section><section class="card"><h2>ブサカワ猫ココの6コマ漫画について</h2><p>ココ（COCO）は、エキゾチックショートヘアの女の子です。丸い顔とぺちゃんこなお鼻がチャームポイントで、自分がブサカワなのは自覚あり。相棒は、クリスマスマーケットで出会ったおさかなの飾り「モコ」です。この公式サイトでは、ココの6コマ漫画をまとめて読めるほか、公式サイトでしか読めない限定回、日替わりのコラム、ココをなでなでできるコーナー、毎日1足ずつ集めるくつした図鑑、ミニゲームを楽しめます。大人の段取りを子供のココが真剣にやる、ゆるくて温かい日常を、どうぞゆっくり読んでください。まずは<a href="manga.html">まんが図書館</a>や<a href="diary.html">ココの日記</a>、<a href="about.html">ココについて</a>、<a href="characters.html">登場人物</a>からどうぞ。</p></section></main>
+
+<section class="card" id="game"><h2>ミニゲーム</h2><p>ココのおさかなキャッチで遊べるよ🐟</p><p><a class="btn" href="game.html">遊ぶ</a></p></section>
+
+<section id="mama-column-about">
+    <h2>ココママの食卓コラムについて</h2>
+    <p>「ココママの食卓コラム」は、料理が大好きなココのママが、毎日の食卓にそっと添える食事のメモです。体がだるい日、冷える日、眠い朝、お腹が重い日など、その日の調子に合わせて、野菜や果物、温かいスープやお味噌汁みたいな、ほっとする一品をママとココの会話で紹介します。健康な食卓は、無理をすることではなく、季節の食材を楽しんで、温かいものをゆっくり味わうことから始まるとママは考えています。毎日のコラムは日替わりで変わるので、今日の調子に合う一品を探しに来てください。コラムには、その日の食材に含まれるビタミンや食物繊維などの栄養メモと、スーパーで手に入る材料で誰でも簡単に作れる「今日の料理」の作り方も載せています。工程は少なく、短時間でできるものばかりなので、毎日の食卓にそっと取り入れてみてください。食事の時間が、ほっとする時間になりますように。ママやココ、モコの紹介は<a href="characters.html">登場人物</a>のページに、ココの日々の文章は<a href="diary.html">ココの日記</a>にまとめています。</p>
+  </section>
+
+<section class="card" id="welcome"><h2>ココの公式サイトへようこそ</h2><p>ここは、エキゾチックショートヘアの女の子「ココ（COCO）」の公式サイトです。ブルーグレーの短い毛と丸い顔、ぺちゃんこなお鼻がチャームポイントのココは、自分がブサカワなのを自覚しながら、いつかペルシャ猫みたいな美人さんになることを夢見ています。明るくてお茶目で、サバサバしていて芯の強い子。寒がり猫なのに、雪が大好きで、シャボン玉とクリスマスも大好きです。ドジかと思いきや、なぜか毎回ラッキーで終わるのがココの特技です。</p><p>このサイトでは、ココの6コマ漫画をまとめて読める「まんが図書館」、毎日1足ずつ集められる「ココのくつした図鑑」、おさかなをキャッチするミニゲーム、日替わりの「きょうのココ」「ココのひとこと占い」「おさかな日記」「ココママの食卓コラム」、タップして癒される「なでなでココ」を楽しめます。漫画のセリフは絵の下に文字でも載せているので、ブラウザの翻訳機能で各国の言葉でも読めます。クリスマスのお話など、公式サイトでしか読めない限定回もあります。</p><p>ココの相棒は、クリスマスマーケットで出会ったおさかなの「モコ」。友達猫や、推しの「王子さま」も登場します。キャラクターの紹介は<a href="about.html">ココについて</a>のページに、ココ本人の文章は<a href="diary.html">ココの日記</a>に、気分で選べる漫画の一覧は<a href="themes.html">テーマ別のまとめ</a>にまとめました。ゆるくてブサカワなココの日常を、どうぞゆっくり楽しんでください。</p></section>
+
+<section class="card" id="manga-about"><h2>ブサカワ猫ココの6コマ漫画について</h2><p>ココ（COCO）は、エキゾチックショートヘアの女の子です。丸い顔とぺちゃんこなお鼻がチャームポイントで、自分がブサカワなのは自覚あり。相棒は、クリスマスマーケットで出会ったおさかなの飾り「モコ」です。この公式サイトでは、ココの6コマ漫画をまとめて読めるほか、公式サイトでしか読めない限定回、日替わりのコラム、ココをなでなでできるコーナー、毎日1足ずつ集めるくつした図鑑、ミニゲームを楽しめます。大人の段取りを子供のココが真剣にやる、ゆるくて温かい日常を、どうぞゆっくり読んでください。まずは<a href="manga.html">まんが図書館</a>や<a href="diary.html">ココの日記</a>、<a href="about.html">ココについて</a>、<a href="characters.html">登場人物</a>からどうぞ。</p></section>
+</main>
 <footer>
   <p><a href="https://www.instagram.com/coco_yuruyururu/" target="_blank" rel="noopener">Instagram @coco_yuruyururu</a></p>
   <p><a href="privacy.html">プライバシーポリシー</a></p>
