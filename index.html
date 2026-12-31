@@ -413,7 +413,13 @@ p,li,a,button{overflow-wrap:break-word}
 @keyframes ny-cutin{0%{opacity:0;transform:translateY(46px) scale(.85) rotate(-2deg)}60%{opacity:1;transform:translateY(-6px) scale(1.03) rotate(.6deg)}100%{opacity:1;transform:none}}
 @keyframes ny-bob{from{transform:translateY(0) rotate(-2deg)}to{transform:translateY(-6px) rotate(2deg)}}
 @keyframes ny-float{0%{opacity:0;transform:translateY(0) scale(.7)}18%{opacity:.95}100%{opacity:0;transform:translateY(-340px) scale(1.1) rotate(14deg)}}
-@media(max-width:420px){#ny-popup{padding:14px}#ny-popup .ny-popup-card{padding:24px 18px 20px}#ny-popup .ny-popup-title{font-size:1.6rem}}
+#ny-popup.is-rare .ny-popup-card{border-color:#e9b44c;background:linear-gradient(160deg,#fff8dc 0%,#ffe9a8 45%,#ffe9ef 100%);box-shadow:0 18px 54px rgba(217,154,53,.55),0 0 0 6px rgba(255,226,154,.55);animation:ny-cutin-rare .7s cubic-bezier(.2,1.45,.35,1)}
+#ny-popup.is-rare .ny-popup-kicker{color:#b97a12;font-size:1.35rem;letter-spacing:.14em}
+#ny-popup.is-rare .ny-popup-icon{font-size:3.6rem}
+#ny-popup.is-rare .ny-popup-title{color:#a86a08;font-size:2.3rem;text-shadow:0 2px 0 #fff3c4}
+#ny-popup.is-rare .ny-popup-deco i{animation-duration:2.8s}
+@keyframes ny-cutin-rare{0%{opacity:0;transform:translateY(56px) scale(.8) rotate(-3deg)}55%{opacity:1;transform:translateY(-10px) scale(1.06) rotate(1deg)}75%{transform:translateY(3px) scale(.99)}100%{opacity:1;transform:none}}
+@media(max-width:420px){#ny-popup{padding:14px}#ny-popup .ny-popup-card{padding:24px 18px 20px}#ny-popup .ny-popup-title{font-size:1.6rem}#ny-popup.is-rare .ny-popup-title{font-size:1.9rem}#ny-popup.is-rare .ny-popup-kicker{font-size:1.15rem}}
 @media(prefers-reduced-motion:reduce){#ny-popup *,#ny-popup *::before,#ny-popup *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 @media(prefers-reduced-motion:reduce){
   #otoshidama-omikuji *,#otoshidama-omikuji *::before,#otoshidama-omikuji *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
@@ -427,7 +433,7 @@ p,li,a,button{overflow-wrap:break-word}
 <div class="ny-grid">
 <div class="ny-card" id="ny-otoshidama-card">
 <h3>🧧 お年玉</h3>
-<p class="ny-note">お年玉袋をタップしてね。<br>1日1回、ココらしいものが入ってるよ。</p>
+<p class="ny-note">お年玉袋をタップしてね。<br>1日1回、ココらしいものが入ってるよ。<br>たまにレアな大当たりも入ってるかも…？</p>
 <button class="ny-bag-button" id="ny-bag-button" type="button" aria-describedby="ny-otoshidama-result">
 <svg class="ny-bag-svg" viewBox="0 0 200 190" role="img" aria-label="コーラルピンクのおさかなと金の星のお年玉袋">
 <defs><linearGradient id="ny-bag-gradient" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb3c2"/><stop offset=".55" stop-color="#ff8fab"/><stop offset="1" stop-color="#fb6f92"/></linearGradient></defs>
@@ -493,6 +499,18 @@ p,li,a,button{overflow-wrap:break-word}
   var pad=function(n){return (n<10?'0':'')+n;};
   var dateKey=now.getFullYear()+'-'+pad(now.getMonth()+1)+'-'+pad(now.getDate());
   var prizes=[
+    {icon:'✨🧦✨',title:'金のくつした',rare:true,weight:24,text:'大当たりだよ！きらきら光る金のくつした。履いたら、ラッキーがついてきそうだね🩷'},
+    {icon:'🫧✨',title:'伝説のシャボン玉',rare:true,weight:24,text:'大当たりだよ！虹色に光る伝説のシャボン玉。ココとモコの冒険の宝物だね🩷'},
+    {icon:'👑📸',title:'王子さまの撮影会ご招待券',weight:94,text:'王子さまと一緒に写真が撮れるご招待券だよ。ココもドキドキしちゃうね🩷'},
+    {icon:'🍳',title:'ココママの味見券',weight:94,text:'ココママのお料理を、出来たてで味見できる券だよ。段取りよく並んでね。'},
+    {icon:'⚾',title:'ココパパと野球観戦券',weight:94,text:'ココパパと一緒に野球を応援できる券だよ。ホームランが出たら大喜びだね。'},
+    {icon:'🎀🐟',title:'モコのベレー帽試着券',weight:94,text:'モコの淡ピンクのベレー帽を試着できる券だよ。似合うかどうか、モコがじっと見てるね。'},
+    {icon:'💌',title:'ココのポストカード',weight:94,text:'ココからのポストカードだよ。今年もたくさんなでなでしてね🩷'},
+    {icon:'⛄',title:'雪だるま作り券',weight:94,text:'ココと一緒に雪だるまを作れる券だよ。寒がり猫なのに雪が大好きだから、はりきっちゃうね。'},
+    {icon:'🐟🐟🐟',title:'おさかな3匹',weight:94,text:'モコのお友だちが3匹ついてきたよ。今年もにぎやかになりそうだね🩷'},
+    {icon:'💗',title:'なでなで券',weight:94,text:'いつでもココをなでなでできる券だよ。期限はないから、疲れた日に使ってね🩷'}
+  ];
+  var legacyPrizes=[
     {icon:'🐟🐟🐟',title:'おさかな3匹',text:'モコのお友だちが3匹ついてきたよ。今年もにぎやかになりそうだね🩷'},
     {icon:'🫧',title:'シャボン玉10こ',text:'きらきらシャボン玉が10こ。寒がり猫なのに雪が大好きなココみたいに、冬も楽しめそうだね。'},
     {icon:'🧦',title:'くつした1足',text:'ふわふわくつしたを1足どうぞ。足もとぽかぽかで、よい一年になりますように。'},
@@ -521,7 +539,23 @@ var popup=document.getElementById('ny-popup');
   var popupClose=document.getElementById('ny-popup-close');
   var popupBackdrop=document.getElementById('ny-popup-backdrop');
   var prevBodyOverflow='';
-  function showPopup(kicker,icon,title,text,lucky){
+  var popupDeco=popup.querySelector('.ny-popup-deco');
+  function fillDeco(rare){
+    var marks=rare?['⭐','🫧','✨','⭐','🫧','💗','⭐','✨','🫧','⭐','💗','✨','⭐','🫧','✨','⭐','🫧','💗']:['🫧','🐟','💗','⭐','🫧','💗'];
+    popupDeco.innerHTML='';
+    for(var i=0;i<marks.length;i++){
+      var el=document.createElement('i');
+      el.textContent=marks[i];
+      el.style.left=(4+((i*53)%88))+'%';
+      el.style.bottom=(-8-(i%4)*2)+'%';
+      el.style.fontSize=(rare?1.15+(i%3)*0.3:1.1+(i%3)*0.2)+'rem';
+      el.style.animationDelay=((i%9)*0.16)+'s';
+      popupDeco.appendChild(el);
+    }
+  }
+  function showPopup(kicker,icon,title,text,lucky,rare){
+    popup.classList.toggle('is-rare',!!rare);
+    fillDeco(!!rare);
     popupKicker.textContent=kicker;
     popupIcon.textContent=icon;
     popupTitle.textContent=title;
@@ -535,6 +569,7 @@ var popup=document.getElementById('ny-popup');
   function closePopup(){
     if(popup.hidden){return;}
     popup.hidden=true;
+    popup.classList.remove('is-rare');
     document.body.style.overflow=prevBodyOverflow;
   }
   popupClose.addEventListener('click',closePopup);
@@ -552,29 +587,41 @@ var popup=document.getElementById('ny-popup');
     try{window.localStorage.setItem(key,String(index));}catch(e){}
   }
   function randomIndex(length){return Math.floor(Math.random()*length);}
+  function weightedPrizeIndex(){
+    var total=0,i;
+    for(i=0;i<prizes.length;i++){total+=prizes[i].weight;}
+    var roll=Math.random()*total;
+    for(i=0;i<prizes.length;i++){roll-=prizes[i].weight;if(roll<0){return i;}}
+    return prizes.length-1;
+  }
   var bagButton=document.getElementById('ny-bag-button');
   var bagAction=document.getElementById('ny-bag-action');
   var prizeResult=document.getElementById('ny-otoshidama-result');
-  var prizeKey='cocoOtoshidama:'+dateKey;
-  function showPrize(index,already){
-    var prize=prizes[index];
+  var prizeKey='cocoOtoshidamaV2:'+dateKey;
+  var legacyPrizeKey='cocoOtoshidama:'+dateKey;
+  function showPrize(prize,already){
     bagButton.classList.add('is-open');
     bagButton.disabled=true;
     bagAction.textContent=already?'今日のお年玉はこれだよ':'あいたよ🩷';
     prizeResult.innerHTML='<span class="ny-result-icon" aria-hidden="true"></span><span class="ny-result-title"></span><span class="ny-result-text"></span>';
     prizeResult.querySelector('.ny-result-icon').textContent=prize.icon;
-    prizeResult.querySelector('.ny-result-title').textContent=prize.title;
+    prizeResult.querySelector('.ny-result-title').textContent=(prize.rare?'🎉 大当たり！ ':'')+prize.title;
     prizeResult.querySelector('.ny-result-text').textContent=prize.text;
     prizeResult.hidden=false;
   }
   var savedPrize=readSaved(prizeKey);
-  if(savedPrize!==null&&prizes[savedPrize]){showPrize(savedPrize,true);}
+  if(savedPrize!==null&&prizes[savedPrize]){showPrize(prizes[savedPrize],true);}
+  else if(!preview){
+    var savedLegacy=readSaved(legacyPrizeKey);
+    if(savedLegacy!==null&&legacyPrizes[savedLegacy]){showPrize(legacyPrizes[savedLegacy],true);}
+  }
   bagButton.addEventListener('click',function(){
-    var index=randomIndex(prizes.length);
+    var index=weightedPrizeIndex();
     save(prizeKey,index);
-    showPrize(index,false);
+    showPrize(prizes[index],false);
     window.setTimeout(function(){
-      showPopup('🧧 お年玉があいたよ',prizes[index].icon,prizes[index].title,prizes[index].text,'');
+      var prize=prizes[index];
+      showPopup(prize.rare?'🎉 大当たり！ 🎉':'🧧 お年玉があいたよ',prize.icon,prize.title,prize.text,'',!!prize.rare);
     },550);
   });
   var drawButton=document.getElementById('ny-draw-button');
