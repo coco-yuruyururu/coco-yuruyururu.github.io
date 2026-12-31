@@ -328,6 +328,217 @@ p,li,a,button{overflow-wrap:break-word}
 <p style="margin:12px 0 0"><a class="btn" href="ep73.html">第73話「年越しは、一口で」を読む</a></p>
 </section>
 <script>(function(){var d=new Date();if(d.getMonth()===11&&d.getDate()===31){document.getElementById('yoiotoshi').hidden=false;}})();</script>
+<section id="otoshidama-omikuji" hidden aria-label="お年玉とおみくじ">
+<style>
+#otoshidama-omikuji{box-sizing:border-box;max-width:100%;margin:14px 0;padding:20px 16px;border:2px solid #f2b8c6;border-radius:22px;background:linear-gradient(145deg,#fff7e8 0%,#ffe9ef 55%,#fff3e0 100%);box-shadow:0 5px 18px rgba(180,110,90,.16);color:#6b4a3f;overflow:hidden}
+#otoshidama-omikuji *,#otoshidama-omikuji *::before,#otoshidama-omikuji *::after{box-sizing:border-box}
+#otoshidama-omikuji .ny-head{text-align:center;margin:0 auto 16px;max-width:680px}
+#otoshidama-omikuji .ny-kicker{margin:0 0 4px;color:#c95f7d;font-size:.9rem;font-weight:bold;letter-spacing:.08em}
+#otoshidama-omikuji h2{margin:0;color:#8a4b3a;font-size:clamp(1.45rem,5vw,2rem);line-height:1.35}
+#otoshidama-omikuji .ny-lead{margin:8px 0 0;line-height:1.75}
+#otoshidama-omikuji .ny-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;max-width:920px;margin:0 auto}
+#otoshidama-omikuji .ny-card{min-width:0;padding:18px 16px;border:2px dashed rgba(201,95,125,.45);border-radius:18px;background:rgba(255,255,255,.72);text-align:center}
+#otoshidama-omikuji h3{margin:0 0 6px;color:#8a4b3a;font-size:1.2rem}
+#otoshidama-omikuji .ny-note{margin:0 0 14px;line-height:1.65;font-size:.94rem}
+#otoshidama-omikuji button{font:inherit}
+#otoshidama-omikuji .ny-bag-button{display:block;width:min(100%,270px);margin:0 auto;padding:8px 10px 4px;border:0;border-radius:20px;background:transparent;color:#8a4b3a;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .25s ease,filter .25s ease}
+#otoshidama-omikuji .ny-bag-button:hover:not(:disabled),#otoshidama-omikuji .ny-bag-button:focus-visible{transform:translateY(-3px) rotate(-1deg);filter:drop-shadow(0 8px 8px rgba(180,90,80,.2));outline:3px solid rgba(242,184,198,.75);outline-offset:2px}
+#otoshidama-omikuji .ny-bag-button:disabled{cursor:default;opacity:1}
+#otoshidama-omikuji .ny-bag-svg{display:block;width:100%;height:auto;overflow:visible}
+#otoshidama-omikuji .ny-bag-flap{transform-origin:100px 58px;transition:transform .7s cubic-bezier(.2,1.45,.35,1)}
+#otoshidama-omikuji .ny-bag-gift{opacity:0;transform:translateY(18px) scale(.7);transform-origin:100px 74px;transition:opacity .45s ease .18s,transform .65s cubic-bezier(.2,1.5,.35,1) .18s}
+#otoshidama-omikuji .ny-bag-sparkles{opacity:0;transform:scale(.75);transform-origin:100px 62px;transition:opacity .4s ease .25s,transform .6s ease .25s}
+#otoshidama-omikuji .is-open .ny-bag-flap{transform:rotate(-18deg) translateY(-8px)}
+#otoshidama-omikuji .is-open .ny-bag-gift,#otoshidama-omikuji .is-open .ny-bag-sparkles{opacity:1;transform:none}
+#otoshidama-omikuji .ny-action{display:inline-block;margin-top:4px;padding:9px 20px;border-radius:999px;background:#e97996;color:#fff;font-weight:bold;box-shadow:0 3px 0 #c95f7d}
+#otoshidama-omikuji .is-open .ny-action{background:#f3a6ba;box-shadow:0 3px 0 #d9829c}
+#otoshidama-omikuji .ny-result{min-height:104px;margin-top:14px;padding:13px 12px;border-radius:15px;background:#fff8ec;border:1px solid #f4d9ae;line-height:1.65}
+#otoshidama-omikuji .ny-result[hidden]{display:none}
+#otoshidama-omikuji .ny-result-icon{display:block;font-size:1.8rem;line-height:1.25}
+#otoshidama-omikuji .ny-result-title{display:block;color:#b94f70;font-size:1.12rem;font-weight:bold}
+#otoshidama-omikuji .ny-result-text{display:block;margin-top:3px}
+#otoshidama-omikuji .ny-omikuji-visual{position:relative;width:min(100%,230px);height:190px;margin:0 auto 8px}
+#otoshidama-omikuji .ny-omikuji-box{position:absolute;left:50%;bottom:8px;width:132px;height:148px;transform:translateX(-50%);border:3px solid #9a5b43;border-radius:18px 18px 24px 24px;background:linear-gradient(90deg,#f6c177 0%,#ffe0a3 42%,#f2a65a 100%);box-shadow:inset 0 0 0 6px rgba(255,255,255,.28),0 7px 12px rgba(150,90,50,.18)}
+#otoshidama-omikuji .ny-omikuji-box::before{content:"";position:absolute;left:50%;top:-17px;width:96px;height:34px;transform:translateX(-50%);border:3px solid #9a5b43;border-radius:50%;background:#fff3d6}
+#otoshidama-omikuji .ny-omikuji-box::after{content:"おみくじ";position:absolute;left:50%;top:52px;transform:translateX(-50%);writing-mode:vertical-rl;padding:8px 5px;border-radius:8px;background:#fffaf0;color:#a34d63;font-weight:bold;letter-spacing:.18em}
+#otoshidama-omikuji .ny-sticks{position:absolute;left:50%;bottom:132px;width:86px;height:58px;transform:translateX(-50%)}
+#otoshidama-omikuji .ny-sticks i{position:absolute;bottom:0;width:9px;height:58px;border:2px solid #9a5b43;border-radius:999px 999px 4px 4px;background:#fff0c9;transform-origin:50% 100%}
+#otoshidama-omikuji .ny-sticks i:nth-child(1){left:5px;transform:rotate(-17deg)}
+#otoshidama-omikuji .ny-sticks i:nth-child(2){left:25px;height:66px;transform:rotate(-6deg)}
+#otoshidama-omikuji .ny-sticks i:nth-child(3){left:45px;height:62px;transform:rotate(6deg)}
+#otoshidama-omikuji .ny-sticks i:nth-child(4){left:64px;transform:rotate(17deg)}
+#otoshidama-omikuji .ny-fish{position:absolute;right:18px;bottom:24px;font-size:1.65rem;transform:rotate(-8deg)}
+#otoshidama-omikuji .ny-draw-button{border:0;border-radius:999px;padding:11px 24px;background:#e97996;color:#fff;font-weight:bold;cursor:pointer;box-shadow:0 3px 0 #c95f7d;transition:transform .2s ease,background .2s ease}
+#otoshidama-omikuji .ny-draw-button:hover:not(:disabled),#otoshidama-omikuji .ny-draw-button:focus-visible{transform:translateY(-2px);outline:3px solid rgba(242,184,198,.75);outline-offset:2px}
+#otoshidama-omikuji .ny-draw-button:disabled{background:#f3a6ba;box-shadow:0 3px 0 #d9829c;cursor:default}
+#otoshidama-omikuji .ny-paper{transform:rotate(-1deg)}
+#otoshidama-omikuji .ny-fortune{color:#b94f70;font-size:1.65rem;font-weight:bold;letter-spacing:.12em}
+#otoshidama-omikuji .ny-lucky{display:inline-block;margin-top:7px;padding:3px 11px;border-radius:999px;background:#ffe3ec;color:#9c4a63;font-size:.9rem;font-weight:bold}
+#otoshidama-omikuji .is-drawing .ny-omikuji-visual{animation:ny-shake .62s ease-in-out}
+#otoshidama-omikuji .is-revealing .ny-result{animation:ny-pop .55s cubic-bezier(.2,1.45,.35,1)}
+@keyframes ny-shake{0%,100%{transform:rotate(0)}18%{transform:rotate(-4deg) translateY(-3px)}38%{transform:rotate(4deg)}58%{transform:rotate(-3deg) translateY(-2px)}78%{transform:rotate(2deg)}}
+@keyframes ny-pop{0%{opacity:0;transform:translateY(12px) scale(.94) rotate(-2deg)}100%{opacity:1;transform:none}}
+@media(min-width:760px){
+  #otoshidama-omikuji{padding:24px 22px}
+  #otoshidama-omikuji .ny-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+  #otoshidama-omikuji .ny-card{padding:22px 20px}
+}
+@media(max-width:420px){
+  #otoshidama-omikuji{padding:17px 12px;border-radius:18px}
+  #otoshidama-omikuji .ny-card{padding:16px 12px}
+  #otoshidama-omikuji .ny-result{min-height:96px}
+}
+@media(prefers-reduced-motion:reduce){
+  #otoshidama-omikuji *,#otoshidama-omikuji *::before,#otoshidama-omikuji *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+</style>
+<div class="ny-head">
+<p class="ny-kicker">2027年1月1日〜3日</p>
+<h2>🎍 ココのお年玉とおみくじ 🎍</h2>
+<p class="ny-lead">あけましておめでとう🩷<br>ココとモコから、小さなうれしいをどうぞ。</p>
+</div>
+<div class="ny-grid">
+<div class="ny-card" id="ny-otoshidama-card">
+<h3>🧧 お年玉</h3>
+<p class="ny-note">お年玉袋をタップしてね。<br>1日1回、ココらしいものが入ってるよ。</p>
+<button class="ny-bag-button" id="ny-bag-button" type="button" aria-describedby="ny-otoshidama-result">
+<svg class="ny-bag-svg" viewBox="0 0 200 190" role="img" aria-label="コーラルピンクのおさかなと金の星のお年玉袋">
+<defs><linearGradient id="ny-bag-gradient" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb3c2"/><stop offset=".55" stop-color="#ff8fab"/><stop offset="1" stop-color="#fb6f92"/></linearGradient></defs>
+<g class="ny-bag-sparkles" fill="#f4c95d" stroke="#d99a35" stroke-width="1.6" stroke-linejoin="round">
+<path d="M25 48l3.5 8 8 3.5-8 3.5L25 71l-3.5-8-8-3.5 8-3.5z"/><path d="M174 38l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/><path d="M164 91l2.5 5.5 5.5 2.5-5.5 2.5L164 107l-2.5-5.5L156 99l5.5-2.5z"/>
+</g>
+<g class="ny-bag-gift">
+<circle cx="100" cy="57" r="27" fill="#fff7df" stroke="#e9b44c" stroke-width="3"/>
+<text x="100" y="70" text-anchor="middle" font-size="30">🐟</text>
+</g>
+<path d="M42 62c0-8 7-14 15-14h86c8 0 15 6 15 14v91c0 14-11 25-25 25H67c-14 0-25-11-25-25z" fill="url(#ny-bag-gradient)" stroke="#a34d63" stroke-width="3.5" stroke-linejoin="round"/>
+<g class="ny-bag-flap">
+<path d="M42 65c18 20 38 30 58 30s40-10 58-30V62c0-8-7-14-15-14H57c-8 0-15 6-15 14z" fill="#ffd6df" stroke="#a34d63" stroke-width="3.5" stroke-linejoin="round"/>
+<path d="M61 58c8-5 16-5 23 1M116 59c7-6 15-6 23-1" fill="none" stroke="#e97996" stroke-width="3" stroke-linecap="round"/>
+</g>
+<g transform="translate(100 122)">
+<path d="M-38 0c18-18 50-20 70-6l16-14c-4 13-4 27 0 40L32 6c-20 14-52 12-70-6z" fill="#fff1f4" stroke="#a34d63" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="-20" cy="-4" r="3.2" fill="#6b4a3f"/>
+<path d="M-24 8c7 5 16 5 24 0" fill="none" stroke="#f2a6ba" stroke-width="3" stroke-linecap="round"/>
+</g>
+<g fill="#ffe29a" stroke="#d99a35" stroke-width="1.4" stroke-linejoin="round">
+<path d="M62 151l2.2 4.8 4.8 2.2-4.8 2.2L62 165l-2.2-4.8L55 158l4.8-2.2z"/><path d="M139 148l2 4.2 4.2 2-4.2 2-2 4.2-2-4.2-4.2-2 4.2-2z"/>
+</g>
+<path d="M55 168c14 5 29 7 45 7s31-2 45-7" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 8"/>
+</svg>
+<span class="ny-action" id="ny-bag-action">お年玉をあける</span>
+</button>
+<div class="ny-result" id="ny-otoshidama-result" hidden aria-live="polite"></div>
+</div>
+<div class="ny-card" id="ny-omikuji-card">
+<h3>🎋 おみくじ</h3>
+<p class="ny-note">今年の運だめしだよ。<br>凶はないから、安心して引いてね。</p>
+<div class="ny-omikuji-visual" aria-hidden="true">
+<div class="ny-sticks"><i></i><i></i><i></i><i></i></div>
+<div class="ny-omikuji-box"></div>
+<div class="ny-fish">🐟</div>
+</div>
+<button class="ny-draw-button" id="ny-draw-button" type="button" aria-describedby="ny-omikuji-result">おみくじを引く</button>
+<div class="ny-result ny-paper" id="ny-omikuji-result" hidden aria-live="polite"></div>
+</div>
+</div>
+<script>
+(function(){
+  var now=new Date();
+  var preview=false;
+  try{preview=new URLSearchParams(window.location.search).get('otoshidama')==='preview';}catch(e){}
+  var isNewYear=now.getFullYear()===2027&&now.getMonth()===0&&now.getDate()>=1&&now.getDate()<=3;
+  if(!isNewYear&&!preview){return;}
+  var section=document.getElementById('otoshidama-omikuji');
+  section.hidden=false;
+  var pad=function(n){return (n<10?'0':'')+n;};
+  var dateKey=now.getFullYear()+'-'+pad(now.getMonth()+1)+'-'+pad(now.getDate());
+  var prizes=[
+    {icon:'🐟🐟🐟',title:'おさかな3匹',text:'モコのお友だちが3匹ついてきたよ。今年もにぎやかになりそうだね🩷'},
+    {icon:'🫧',title:'シャボン玉10こ',text:'きらきらシャボン玉が10こ。寒がり猫なのに雪が大好きなココみたいに、冬も楽しめそうだね。'},
+    {icon:'🧦',title:'くつした1足',text:'ふわふわくつしたを1足どうぞ。足もとぽかぽかで、よい一年になりますように。'},
+    {icon:'💌',title:'なでなで券',text:'いつでもココをなでなでできる券だよ。期限はないから、疲れた日に使ってね🩷'},
+    {icon:'💗',title:'ハートいっぱい',text:'袋いっぱいのハートだよ。うれしいことが、ぽんぽん集まってきそうだね。'},
+    {icon:'⭐',title:'金の星ひとつ',text:'きらっと光る金の星だよ。小さなラッキーを見つけるのが上手になりそう。'},
+    {icon:'🍊',title:'みかん2こ',text:'ココママおすすめのみかんを2こ。ほっと一息つく時間も大事だね。'},
+    {icon:'🎀',title:'しっぽリボンのお守り',text:'コーラルピンクのリボンのお守りだよ。ココみたいに、ドジでもラッキーでいこうね。'}
+  ];
+  var fortunes=[
+    {name:'大吉',text:'ココ「今年は、うれしいことがぽんぽん来そうだね。思いきって一歩出てみて🩷」',lucky:'ラッキー：シャボン玉'},
+    {name:'中吉',text:'ココ「いい流れが来てるよ。あせらず、自分のペースで進むとよさそうだね」',lucky:'ラッキー：おさかな'},
+    {name:'小吉',text:'ココ「小さなラッキーが、ちょこちょこ見つかりそう。足もとを見てみてね」',lucky:'ラッキー：くつした'},
+    {name:'吉',text:'ココ「ほっとする一年になりそうだね。温かい飲み物で、ゆっくりしてね」',lucky:'ラッキー：みかん'},
+    {name:'末吉',text:'ココ「これから少しずつ良くなっていくよ。ココも応援してるね🩷」',lucky:'ラッキー：ピンクのリボン'},
+    {name:'大吉',text:'ココ「モコもにこにこだよ。今年は好きなことを、たくさん楽しめそうだね」',lucky:'ラッキー：雪の日'},
+    {name:'中吉',text:'ココ「ココパパみたいに元気に動くと、いいことがついてきそうだね」',lucky:'ラッキー：朝の光'},
+    {name:'吉',text:'ココ「ココママのごはんみたいに、ほっとする時間が力になりそうだね」',lucky:'ラッキー：温かいスープ'}
+  ];
+  function readSaved(key){
+    try{
+      var value=window.localStorage.getItem(key);
+      if(value===null){return null;}
+      var index=parseInt(value,10);
+      return isNaN(index)?null:index;
+    }catch(e){return null;}
+  }
+  function save(key,index){
+    try{window.localStorage.setItem(key,String(index));}catch(e){}
+  }
+  function randomIndex(length){return Math.floor(Math.random()*length);}
+  var bagButton=document.getElementById('ny-bag-button');
+  var bagAction=document.getElementById('ny-bag-action');
+  var prizeResult=document.getElementById('ny-otoshidama-result');
+  var prizeKey='cocoOtoshidama:'+dateKey;
+  function showPrize(index,already){
+    var prize=prizes[index];
+    bagButton.classList.add('is-open');
+    bagButton.disabled=true;
+    bagAction.textContent=already?'今日のお年玉はこれだよ':'あいたよ🩷';
+    prizeResult.innerHTML='<span class="ny-result-icon" aria-hidden="true"></span><span class="ny-result-title"></span><span class="ny-result-text"></span>';
+    prizeResult.querySelector('.ny-result-icon').textContent=prize.icon;
+    prizeResult.querySelector('.ny-result-title').textContent=prize.title;
+    prizeResult.querySelector('.ny-result-text').textContent=prize.text;
+    prizeResult.hidden=false;
+  }
+  var savedPrize=readSaved(prizeKey);
+  if(savedPrize!==null&&prizes[savedPrize]){showPrize(savedPrize,true);}
+  bagButton.addEventListener('click',function(){
+    var index=randomIndex(prizes.length);
+    save(prizeKey,index);
+    showPrize(index,false);
+  });
+  var drawButton=document.getElementById('ny-draw-button');
+  var omikujiCard=document.getElementById('ny-omikuji-card');
+  var fortuneResult=document.getElementById('ny-omikuji-result');
+  var fortuneKey='cocoOmikuji:'+dateKey;
+  function showFortune(index,already){
+    var fortune=fortunes[index];
+    drawButton.disabled=true;
+    drawButton.textContent=already?'今日は引いたよ':'引けたよ🩷';
+    fortuneResult.innerHTML='<span class="ny-fortune"></span><span class="ny-result-text"></span><span class="ny-lucky"></span>';
+    fortuneResult.querySelector('.ny-fortune').textContent=fortune.name;
+    fortuneResult.querySelector('.ny-result-text').textContent=fortune.text;
+    fortuneResult.querySelector('.ny-lucky').textContent=fortune.lucky;
+    fortuneResult.hidden=false;
+  }
+  var savedFortune=readSaved(fortuneKey);
+  if(savedFortune!==null&&fortunes[savedFortune]){showFortune(savedFortune,true);}
+  drawButton.addEventListener('click',function(){
+    var index=randomIndex(fortunes.length);
+    save(fortuneKey,index);
+    drawButton.disabled=true;
+    drawButton.textContent='からから…';
+    omikujiCard.classList.add('is-drawing');
+    window.setTimeout(function(){
+      omikujiCard.classList.remove('is-drawing');
+      omikujiCard.classList.add('is-revealing');
+      showFortune(index,false);
+      window.setTimeout(function(){omikujiCard.classList.remove('is-revealing');},600);
+    },650);
+  });
+})();
+</script>
+</section>
 <section id="room"><h2>ココの部屋</h2><div style="position:relative;overflow:hidden;border-radius:16px"><img class="hero-img" src="coco-room-moko-20261225.jpg?v=20261225" alt="モコと一緒のココの部屋" width="1400" height="933" fetchpriority="high" decoding="async"><style>#room-garland .hang-sock{position:absolute;width:10%;max-width:46px;transform-origin:50% 0;animation:garland-sway 4.6s ease-in-out infinite alternate;filter:drop-shadow(0 4px 4px rgba(120,84,40,.22))}#room-garland .hang-sock>svg:last-child{display:block;width:100%;height:auto}#room-garland .loop{display:block;width:62%;margin:0 auto -3px}#room-garland .loop svg{display:block;width:100%;height:auto;overflow:visible}@keyframes garland-sway{from{rotate:-1.3deg}to{rotate:1.3deg}}@media (prefers-reduced-motion:reduce){#room-garland .hang-sock{animation:none}}</style><div id="room-garland" hidden aria-label="靴下のガーランド" style="position:absolute;top:0;left:0;right:0;height:36%;pointer-events:none;z-index:3"></div></div>
 <div id="socks-corner" style="display:flex;gap:14px;align-items:center;background:linear-gradient(160deg,#FDECEF,#FFF3E2);border:2px dashed var(--pink);border-radius:18px;padding:14px 16px;margin-top:16px">
 <div id="sock-today" style="width:72px;flex:none"></div>
