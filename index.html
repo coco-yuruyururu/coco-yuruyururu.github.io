@@ -398,7 +398,7 @@ p,li,a,button{overflow-wrap:break-word}
 #otoshidama-collection-keep summary{cursor:pointer;font-weight:bold;color:#8a4b3a;text-align:center;list-style-position:inside}
 #otoshidama-collection-keep .ny-collection-note{margin:10px 0 12px;line-height:1.65;font-size:.94rem;text-align:center}
 #otoshidama-omikuji .ny-collection-list,#otoshidama-collection-keep .ny-collection-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px;max-width:920px;margin:0 auto}
-#otoshidama-omikuji .ny-collection-card,#otoshidama-collection-keep .ny-collection-card{box-sizing:border-box;min-width:0;padding:12px 8px 10px;border:2px solid #f2b8c6;border-radius:15px;background:#fff8ec;color:#6b4a3f;font:inherit;cursor:pointer;text-align:center;transition:transform .2s ease,box-shadow .2s ease;-webkit-tap-highlight-color:transparent}
+#otoshidama-omikuji .ny-collection-card,#otoshidama-collection-keep .ny-collection-card{position:relative;box-sizing:border-box;min-width:0;padding:12px 8px 10px;border:2px solid #f2b8c6;border-radius:15px;background:#fff8ec;color:#6b4a3f;font:inherit;cursor:pointer;text-align:center;transition:transform .2s ease,box-shadow .2s ease;-webkit-tap-highlight-color:transparent}
 #otoshidama-omikuji .ny-collection-card:hover,#otoshidama-omikuji .ny-collection-card:focus-visible,#otoshidama-collection-keep .ny-collection-card:hover,#otoshidama-collection-keep .ny-collection-card:focus-visible{transform:translateY(-3px) rotate(-1deg);box-shadow:0 7px 14px rgba(180,90,80,.2);outline:3px solid rgba(242,184,198,.75);outline-offset:2px}
 #otoshidama-omikuji .ny-collection-card.is-rare,#otoshidama-collection-keep .ny-collection-card.is-rare{border-color:#e9b44c;background:linear-gradient(160deg,#fff8dc,#ffe9a8);box-shadow:0 4px 14px rgba(217,154,53,.35)}
 #otoshidama-omikuji .ny-collection-date,#otoshidama-collection-keep .ny-collection-date{display:block;font-size:.78rem;color:#9c7a6d}
@@ -406,6 +406,8 @@ p,li,a,button{overflow-wrap:break-word}
 #otoshidama-omikuji .ny-collection-name,#otoshidama-collection-keep .ny-collection-name{display:block;font-size:.88rem;font-weight:bold;line-height:1.45;color:#b94f70;overflow-wrap:anywhere}
 #otoshidama-omikuji .ny-collection-card.is-rare .ny-collection-name,#otoshidama-collection-keep .ny-collection-card.is-rare .ny-collection-name{color:#a86a08}
 @media(max-width:420px){#otoshidama-omikuji .ny-collection-list,#otoshidama-collection-keep .ny-collection-list{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}}
+#otoshidama-omikuji .ny-collection-stamp,#otoshidama-collection-keep .ny-collection-stamp{position:absolute;top:8px;right:6px;z-index:1;padding:2px 7px;border:2px solid #e97996;border-radius:999px;background:rgba(255,255,255,.92);color:#c95f7d;font-size:.72rem;font-weight:bold;line-height:1.35;transform:rotate(8deg);box-shadow:0 2px 6px rgba(180,90,80,.22);pointer-events:none}
+#otoshidama-omikuji .ny-collection-used,#otoshidama-collection-keep .ny-collection-used{display:block;margin-top:4px;font-size:.74rem;line-height:1.45;color:#c95f7d;overflow-wrap:anywhere}
 /* お年玉・おみくじ ポップアップ */
 #ny-popup{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:18px;box-sizing:border-box}
 #ny-popup[hidden]{display:none}
@@ -415,8 +417,15 @@ p,li,a,button{overflow-wrap:break-word}
 #ny-popup .ny-popup-icon{display:block;font-size:3rem;line-height:1.3;animation:ny-bob 1.6s ease-in-out infinite alternate}
 #ny-popup .ny-popup-title{display:block;margin:4px 0 8px;color:#b94f70;font-size:1.9rem;font-weight:bold;line-height:1.35;letter-spacing:.06em}
 #ny-popup .ny-popup-text{display:block;line-height:1.8}
-#ny-popup .ny-popup-lucky{display:inline-block;margin-top:12px;padding:4px 14px;border-radius:999px;background:#ffe3ec;color:#9c4a63;font-weight:bold}
+#ny-popup .ny-popup-lucky{display:inline-block;max-width:100%;box-sizing:border-box;margin-top:12px;line-height:1.55;overflow-wrap:anywhere;padding:4px 14px;border-radius:999px;background:#ffe3ec;color:#9c4a63;font-weight:bold}
 #ny-popup .ny-popup-lucky[hidden]{display:none}
+#ny-popup .ny-popup-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}
+#ny-popup .ny-popup-actions[hidden]{display:none}
+#ny-popup .ny-popup-use,#ny-popup .ny-popup-go{padding:11px 26px;border:0;border-radius:999px;background:#e97996;color:#fff;font:inherit;font-weight:bold;cursor:pointer;box-shadow:0 3px 0 #c95f7d}
+#ny-popup .ny-popup-go{background:#f4a259;box-shadow:0 3px 0 #d9822b}
+#ny-popup .ny-popup-use:hover:not(:disabled),#ny-popup .ny-popup-use:focus-visible,#ny-popup .ny-popup-go:hover,#ny-popup .ny-popup-go:focus-visible{transform:translateY(-2px);outline:3px solid rgba(242,184,198,.8);outline-offset:2px}
+#ny-popup .ny-popup-use:disabled{background:#f3a6ba;box-shadow:0 3px 0 #d9829c;cursor:default}
+#ny-popup .ny-popup-use[hidden],#ny-popup .ny-popup-go[hidden]{display:none}
 #ny-popup .ny-popup-close{display:block;margin:20px auto 0;padding:11px 34px;border:0;border-radius:999px;background:#e97996;color:#fff;font:inherit;font-weight:bold;cursor:pointer;box-shadow:0 3px 0 #c95f7d}
 #ny-popup .ny-popup-close:hover,#ny-popup .ny-popup-close:focus-visible{transform:translateY(-2px);outline:3px solid rgba(242,184,198,.8);outline-offset:2px}
 #ny-popup .ny-popup-deco{position:absolute;inset:0;overflow:hidden;pointer-events:none;border-radius:26px}
@@ -499,7 +508,7 @@ p,li,a,button{overflow-wrap:break-word}
 </div>
 <div class="ny-collection" id="ny-collection">
 <h3>🧧 あつめたお年玉</h3>
-<p class="ny-collection-note">引いた中身は、カードになってここに残るよ。<br>タップすると、大きく見返せるよ🩷</p>
+<p class="ny-collection-note">引いた中身は、カードになってここに残るよ。<br>タップして「つかう」を押すと、特別な場面が出るよ。使ってもカードは残るよ🩷</p>
 <p class="ny-collection-empty" id="ny-collection-empty">まだないよ。お年玉をあけると、ここに残るよ🧧</p>
 <div class="ny-collection-list" id="ny-collection-list"></div>
 </div>
@@ -512,6 +521,10 @@ p,li,a,button{overflow-wrap:break-word}
 <span class="ny-popup-title" id="ny-popup-title"></span>
 <span class="ny-popup-text" id="ny-popup-text"></span>
 <span class="ny-popup-lucky" id="ny-popup-lucky" hidden></span>
+<div class="ny-popup-actions" id="ny-popup-actions" hidden>
+<button class="ny-popup-use" id="ny-popup-use" type="button" hidden>つかう🩷</button>
+<button class="ny-popup-go" id="ny-popup-go" type="button" hidden>なでなでしにいく🩷</button>
+</div>
 <button class="ny-popup-close" id="ny-popup-close" type="button">とじる🩷</button>
 </div>
 </div>
@@ -532,8 +545,8 @@ p,li,a,button{overflow-wrap:break-word}
   var pad=function(n){return (n<10?'0':'')+n;};
   var dateKey=now.getFullYear()+'-'+pad(now.getMonth()+1)+'-'+pad(now.getDate());
   var prizes=[
-    {icon:'✨🧦✨',title:'金のくつした',rare:true,weight:24,text:'大当たりだよ！きらきら光る金のくつした。履いたら、ラッキーがついてきそうだね🩷'},
-    {icon:'🫧✨',title:'伝説のシャボン玉',rare:true,weight:24,text:'大当たりだよ！虹色に光る伝説のシャボン玉。ココとモコの冒険の宝物だね🩷'},
+    {icon:'✨🧦✨',title:'金のくつした',rare:true,weight:48,text:'大当たりだよ！きらきら光る金のくつした。履いたら、ラッキーがついてきそうだね🩷'},
+    {icon:'🫧✨',title:'伝説のシャボン玉',rare:true,weight:48,text:'大当たりだよ！虹色に光る伝説のシャボン玉。ココとモコの冒険の宝物だね🩷'},
     {icon:'👑📸',title:'王子さまの撮影会ご招待券',weight:94,text:'王子さまと一緒に写真が撮れるご招待券だよ。ココもドキドキしちゃうね🩷'},
     {icon:'🍳',title:'ココママの味見券',weight:94,text:'ココママのお料理を、出来たてで味見できる券だよ。段取りよく並んでね。'},
     {icon:'⚾',title:'ココパパと野球観戦券',weight:94,text:'ココパパと一緒に野球を応援できる券だよ。ホームランが出たら大喜びだね。'},
@@ -541,7 +554,15 @@ p,li,a,button{overflow-wrap:break-word}
     {icon:'💌',title:'ココのポストカード',weight:94,text:'ココからのポストカードだよ。今年もたくさんなでなでしてね🩷'},
     {icon:'⛄',title:'雪だるま作り券',weight:94,text:'ココと一緒に雪だるまを作れる券だよ。寒がり猫なのに雪が大好きだから、はりきっちゃうね。'},
     {icon:'🐟🐟🐟',title:'おさかな3匹',weight:94,text:'モコのお友だちが3匹ついてきたよ。今年もにぎやかになりそうだね🩷'},
-    {icon:'💗',title:'なでなで券',weight:94,text:'いつでもココをなでなでできる券だよ。期限はないから、疲れた日に使ってね🩷'}
+    {icon:'💗',title:'なでなで券',weight:94,text:'いつでもココをなでなでできる券だよ。期限はないから、疲れた日に使ってね🩷'},
+    {icon:'🎀',title:'ココのしっぽリボン試着券',weight:94,text:'ココのしっぽのコーラルピンク水玉リボンを試着できる券だよ。おさかなも一緒だね🎀'},
+    {icon:'🫧🌸',title:'シャボン玉ガーデン入場券',weight:94,text:'シャボン玉ガーデンに入れる券だよ。きらきらのシャボン玉がいっぱいだね🫧'},
+    {icon:'🐟💤',title:'モコとお昼寝券',weight:94,text:'モコと一緒に、のんびりお昼寝できる券だよ。ベレー帽は枕の横に置いてね。'},
+    {icon:'☕',title:'友達とカフェ券',weight:94,text:'友達とカフェでゆっくりできる券だよ。水色リボンの友達も楽しみにしてるね☕'},
+    {icon:'🏠🩷',title:'ココの部屋お泊まり券',weight:94,text:'ココの部屋にお泊まりできる券だよ。モコと一緒におやすみしようね🏠'},
+    {icon:'🧦🎟️',title:'くつした図鑑の限定くつした券',weight:94,text:'くつした図鑑の限定くつしたをもらえる券だよ。どんな柄かな、楽しみだね🧦'},
+    {icon:'👑🎀',title:'王子さまの蝶ネクタイ試着券',weight:94,text:'王子さまの黒い蝶ネクタイを試着できる券だよ。ちょっと大人っぽくなれるかもね🎀'},
+    {icon:'🍚🍳',title:'ココママのごはん券',weight:94,text:'ココママのごはんを食べられる券だよ。料理大好きなココママの、ほっとする味だね🍳'}
   ];
   var legacyPrizes=[
     {icon:'🐟🐟🐟',title:'おさかな3匹',text:'モコのお友だちが3匹ついてきたよ。今年もにぎやかになりそうだね🩷'},
@@ -553,6 +574,35 @@ p,li,a,button{overflow-wrap:break-word}
     {icon:'🍊',title:'みかん2こ',text:'ココママおすすめのみかんを2こ。ほっと一息つく時間も大事だね。'},
     {icon:'🎀',title:'しっぽリボンのお守り',text:'コーラルピンクのリボンのお守りだよ。ココみたいに、ドジでもラッキーでいこうね。'}
   ];
+  var useTexts={
+    '金のくつした':'金のくつしたを履いてみたよ✨ 足もとがきらきら光って、ラッキーがついてきそう。ココもモコも大喜びだね🩷',
+    '伝説のシャボン玉':'伝説のシャボン玉にそっと触れたよ🫧 虹色に光って、ココとモコの冒険の景色が映ったみたい。今年もいいことがありそうだね🩷',
+    '王子さまの撮影会ご招待券':'王子さまと並んで、はいポーズ📸 ココはちょっと照れて、モコはにこにこ。素敵な一枚が撮れたね🩷',
+    'ココママの味見券':'ココママの出来たてを、ひと口味見したよ🍳「段取りいいねえ」って、ココも得意げ。ほっとする味だね🩷',
+    'ココパパと野球観戦券':'ココパパと一緒に野球を応援したよ⚾ ホームランが出て、二人で大喜び。ココパパもにこにこだね🩷',
+    'モコのベレー帽試着券':'モコの淡ピンクのベレー帽をかぶってみたよ🎀 似合うかどうか、モコがじっと見て…にこにこしてくれたね🩷',
+    'ココのポストカード':'ココのポストカードを読んだよ💌「今年もよろしくね」って書いてある。温かい気持ちになったね🩷',
+    '雪だるま作り券':'ココと一緒に雪だるまを作ったよ⛄ モコのベレー帽をかぶせたら、とっても可愛くなったね。寒がり猫なのに雪が大好き🩷',
+    'おさかな3匹':'おさかな3匹と一緒に遊んだよ🐟🐟🐟 モコのお友だちが増えて、にぎやかで楽しいね🩷',
+    'なでなで券':'ココをなでなでしたよ💗 ぷにっと潰れて、とろけた顔になったね。下のなでなでココでも、たくさんなでてね🩷',
+    'ココのしっぽリボン試着券':'ココのしっぽリボンを試着したよ🎀 コーラルピンクの水玉と小さいおさかなが、ゆらゆら揺れて可愛いね🩷',
+    'シャボン玉ガーデン入場券':'シャボン玉ガーデンに入ったよ🫧 きらきらのシャボン玉がふわふわ浮かんで、ココもモコも大はしゃぎだね🩷',
+    'モコとお昼寝券':'モコと一緒にのんびりお昼寝したよ🐟💤 ベレー帽を枕の横に置いて、すやすや。いい夢が見られそうだね🩷',
+    '友達とカフェ券':'友達とカフェでゆっくりしたよ☕ 水色リボンの友達とおしゃべりして、ほっとする時間だったね🩷',
+    'ココの部屋お泊まり券':'ココの部屋にお泊まりしたよ🏠 モコと一緒にお布団に入って「おやすみ」って言い合ったね🩷',
+    'くつした図鑑の限定くつした券':'限定くつしたをもらったよ🧦 くつした図鑑に新しい一足が増えて、足もとぽかぽかだね🩷',
+    '王子さまの蝶ネクタイ試着券':'王子さまの黒い蝶ネクタイを試着したよ🎀 ちょっと大人っぽくなって、ココも照れちゃったね🩷',
+    'ココママのごはん券':'ココママのごはんを食べたよ🍚 料理大好きなココママの味は、ほっとするね。ごちそうさまでした🩷',
+    'シャボン玉10こ':'シャボン玉10こをふわっと飛ばしたよ🫧 きらきら光って、ココもモコも目で追いかけたね🩷',
+    'くつした1足':'ふわふわくつしたを履いたよ🧦 足もとぽかぽかで、ほっとするね🩷',
+    'ハートいっぱい':'袋いっぱいのハートが、ぽんぽん飛び出したよ💗 うれしいことが集まってきそうだね🩷',
+    '金の星ひとつ':'金の星がきらっと光ったよ⭐ 小さなラッキーを見つけるのが、上手になりそうだね🩷',
+    'みかん2こ':'みかんを2こ食べたよ🍊 ほっと一息ついて、ゆっくりできたね🩷',
+    'しっぽリボンのお守り':'しっぽリボンのお守りをぎゅっと握ったよ🎀 ドジでもラッキーでいけそうだね🩷'
+  };
+  function useTextFor(title){
+    return useTexts[title]||'ココと一緒に使ったよ🩷 ほっとする、うれしい時間だったね。';
+  }
   var fortunes=[
     {name:'大吉',text:'ココ「今年は、うれしいことがぽんぽん来そうだね。思いきって一歩出てみて🩷」',lucky:'ラッキー：シャボン玉'},
     {name:'中吉',text:'ココ「いい流れが来てるよ。あせらず、自分のペースで進むとよさそうだね」',lucky:'ラッキー：おさかな'},
@@ -605,6 +655,11 @@ var popup=document.getElementById('ny-popup');
   var popupText=document.getElementById('ny-popup-text');
   var popupLucky=document.getElementById('ny-popup-lucky');
   var popupClose=document.getElementById('ny-popup-close');
+  var popupActions=document.getElementById('ny-popup-actions');
+  var popupUse=document.getElementById('ny-popup-use');
+  var popupGo=document.getElementById('ny-popup-go');
+  var currentPopupItem=null;
+  var currentPopupSample=false;
   var popupBackdrop=document.getElementById('ny-popup-backdrop');
   var prevBodyOverflow='';
   var popupDeco=popup.querySelector('.ny-popup-deco');
@@ -621,7 +676,27 @@ var popup=document.getElementById('ny-popup');
       popupDeco.appendChild(el);
     }
   }
-  function showPopup(kicker,icon,title,text,lucky,rare){
+  function configureUseButton(item,sample){
+    currentPopupItem=item||null;
+    currentPopupSample=!!sample;
+    if(!item){
+      popupActions.hidden=true;
+      popupUse.hidden=true;
+      popupGo.hidden=true;
+      return;
+    }
+    popupActions.hidden=false;
+    popupUse.hidden=false;
+    if(item.usedAt){
+      popupUse.disabled=true;
+      popupUse.textContent='つかったよ';
+    }else{
+      popupUse.disabled=false;
+      popupUse.textContent='つかう🩷';
+    }
+    popupGo.hidden=!(item.title==='なでなで券'&&item.usedAt);
+  }
+  function showPopup(kicker,icon,title,text,lucky,rare,options){
     popup.classList.toggle('is-rare',!!rare);
     fillDeco(!!rare);
     popupKicker.textContent=kicker;
@@ -629,14 +704,44 @@ var popup=document.getElementById('ny-popup');
     popupTitle.textContent=title;
     popupText.textContent=text;
     if(lucky){popupLucky.textContent=lucky;popupLucky.hidden=false;}else{popupLucky.hidden=true;}
+    configureUseButton(options&&options.item,options&&options.sample);
     prevBodyOverflow=document.body.style.overflow;
     document.body.style.overflow='hidden';
     popup.hidden=false;
     popupClose.focus();
   }
+  popupUse.addEventListener('click',function(){
+    var item=currentPopupItem;
+    if(!item||item.usedAt){return;}
+    item.usedAt=dateKey;
+    if(!currentPopupSample){
+      var list=loadCollection();
+      for(var i=0;i<list.length;i++){
+        if(list[i].date===item.date&&list[i].title===item.title){
+          list[i].usedAt=dateKey;
+          break;
+        }
+      }
+      storeCollection(list);
+      renderCollection();
+    }
+    fillDeco(!!item.rare);
+    popupKicker.textContent='🎫 つかったよ';
+    popupText.textContent=useTextFor(item.title);
+    popupLucky.textContent=formatCollectionDate(item.usedAt)+'につかったよ';
+    popupLucky.hidden=false;
+    configureUseButton(item,currentPopupSample);
+  });
+  popupGo.addEventListener('click',function(){
+    closePopup();
+    var target=document.getElementById('nadenade');
+    if(target&&target.scrollIntoView){target.scrollIntoView({behavior:'smooth',block:'start'});}
+  });
   function closePopup(){
     if(popup.hidden){return;}
     popup.hidden=true;
+    currentPopupItem=null;
+    currentPopupSample=false;
     popup.classList.remove('is-rare');
     document.body.style.overflow=prevBodyOverflow;
   }
@@ -681,7 +786,7 @@ var popup=document.getElementById('ny-popup');
           var card=document.createElement('button');
           card.type='button';
           card.className='ny-collection-card'+(item.rare?' is-rare':'');
-          card.setAttribute('aria-label',formatCollectionDate(item.date)+'のお年玉「'+item.title+'」を大きく見る');
+          card.setAttribute('aria-label',formatCollectionDate(item.date)+'のお年玉「'+item.title+'」を大きく見る'+(item.usedAt?'（つかったよ）':''));
           var dateEl=document.createElement('span');
           dateEl.className='ny-collection-date';
           dateEl.textContent=formatCollectionDate(item.date);
@@ -695,8 +800,20 @@ var popup=document.getElementById('ny-popup');
           card.appendChild(dateEl);
           card.appendChild(iconEl);
           card.appendChild(nameEl);
+          if(item.usedAt){
+            var stampEl=document.createElement('span');
+            stampEl.className='ny-collection-stamp';
+            stampEl.textContent='つかったよ';
+            card.appendChild(stampEl);
+            var usedEl=document.createElement('span');
+            usedEl.className='ny-collection-used';
+            usedEl.textContent=formatCollectionDate(item.usedAt)+'につかったよ';
+            card.appendChild(usedEl);
+          }
           card.addEventListener('click',function(){
-            showPopup(item.rare?'🎉 大当たり！ 🎉':'🧧 あつめたお年玉',item.icon,item.title,item.text,formatCollectionDate(item.date)+'にもらったよ',!!item.rare);
+            var lucky=formatCollectionDate(item.date)+'にもらったよ';
+            if(item.usedAt){lucky+='／'+formatCollectionDate(item.usedAt)+'につかったよ';}
+            showPopup(item.rare?'🎉 大当たり！ 🎉':'🧧 あつめたお年玉',item.icon,item.title,item.text,lucky,!!item.rare,{item:item});
           });
           box.appendChild(card);
         })(list[i]);
@@ -714,7 +831,10 @@ var popup=document.getElementById('ny-popup');
     var entry={date:date,icon:prize.icon,title:prize.title,text:prize.text,rare:!!prize.rare};
     var found=false;
     for(var i=0;i<list.length;i++){
-      if(list[i].date===date){list[i]=entry;found=true;break;}
+      if(list[i].date===date){
+        if(list[i].title===entry.title&&list[i].usedAt){entry.usedAt=list[i].usedAt;}
+        list[i]=entry;found=true;break;
+      }
     }
     if(!found){list.push(entry);}
     storeCollection(list);
@@ -784,7 +904,7 @@ var popup=document.getElementById('ny-popup');
   }
   function showGoldSample(){
     var prize=prizes[0];
-    showPopup('🎉 大当たり！ 🎉',prize.icon,prize.title,prize.text,'見本だよ',true);
+    showPopup('🎉 大当たり！ 🎉',prize.icon,prize.title,prize.text,'見本だよ',true,{item:{date:dateKey,icon:prize.icon,title:prize.title,text:prize.text,rare:true},sample:true});
   }
   bagButton.addEventListener('click',function(){
     if(goldSample){showGoldSample();return;}
@@ -794,7 +914,7 @@ var popup=document.getElementById('ny-popup');
     showPrize(prizes[index],false);
     window.setTimeout(function(){
       var prize=prizes[index];
-      showPopup(prize.rare?'🎉 大当たり！ 🎉':'🧧 お年玉があいたよ',prize.icon,prize.title,prize.text,'',!!prize.rare);
+      showPopup(prize.rare?'🎉 大当たり！ 🎉':'🧧 お年玉があいたよ',prize.icon,prize.title,prize.text,'',!!prize.rare,{item:{date:dateKey,icon:prize.icon,title:prize.title,text:prize.text,rare:!!prize.rare}});
     },550);
   });
   var drawButton=document.getElementById('ny-draw-button');
@@ -1096,7 +1216,7 @@ stage.addEventListener('pointerup',end);stage.addEventListener('pointercancel',e
 
 <details id="otoshidama-collection-keep" hidden>
 <summary id="otoshidama-collection-summary">🧧 あつめたお年玉</summary>
-<p class="ny-collection-note">お正月にもらったお年玉だよ。タップすると、大きく見返せるよ🩷</p>
+<p class="ny-collection-note">お正月にもらったお年玉だよ。タップして「つかう」を押すと、特別な場面が出るよ。使ってもカードは残るよ🩷</p>
 <div class="ny-collection-list" id="ny-collection-keep-list"></div>
 </details>
 
