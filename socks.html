@@ -706,5 +706,18 @@ document.addEventListener("click",function(e){
  if(e.target.id==="real-modal"||e.target.id==="real-modal-close"){document.getElementById("real-modal").hidden=true;}
 });
 </script>
+
+<script>
+document.addEventListener("click",function(e){
+ var cell=e.target.closest?e.target.closest(".xmas-cell:not(.locked)"):null;
+ if(!cell)return;
+ var nm=cell.querySelector(".nm")?cell.querySelector(".nm").textContent:"限定靴下";
+ var file=nm.indexOf("イブ")>=0?"sock-real-eve.jpg":nm.indexOf("クリスマス")>=0?"sock-real-xmas.jpg":"sock-real-newyear.jpg";
+ document.getElementById("real-modal-title").textContent="「"+nm+"」";
+ var box=document.getElementById("real-modal-sock");box.innerHTML="";
+ var img=new Image();img.alt="本物みたいな限定靴下";img.style.cssText="width:100%;height:auto;border-radius:14px;display:block";img.src=file;box.appendChild(img);
+ document.getElementById("real-modal").hidden=false;
+});
+</script>
 </body>
 </html>
