@@ -181,6 +181,21 @@ p,li,a,button{overflow-wrap:break-word}
   section{padding-left:16px;padding-right:16px}
 }
 </style>
+<style id="coco-episode-width-fix-css">
+/* coco episode width fix 2026-12-31: prevent right-edge clipping on smartphones */
+*,*::before,*::after{box-sizing:border-box}
+html,body{width:100%;max-width:100%;overflow-x:clip}
+main{width:100%;max-width:880px;margin-left:auto;margin-right:auto}
+main,section,article,figure,.card,.cards,nav.links,footer{max-width:100%;min-width:0}
+section,.card{width:100%}
+img,video,svg,iframe{max-width:100%;height:auto}
+p,li,h1,h2,h3,figcaption,a,button{overflow-wrap:anywhere;word-break:normal}
+@media(max-width:640px){
+  main{padding-left:12px;padding-right:12px}
+  section{padding-left:16px;padding-right:16px}
+  .cards{grid-template-columns:repeat(auto-fill,minmax(min(140px,100%),1fr))!important}
+}
+</style>
 </head>
 <body>
 <header><p class="site-title"><a href="./">ココ COCO</a></p><p>エキゾチックショートヘアのココの、ゆるくてブサカワな日常です。</p></header>
