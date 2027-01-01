@@ -715,7 +715,8 @@ document.addEventListener("click",function(e){
  var file=nm.indexOf("イブ")>=0?"sock-real-eve.jpg":nm.indexOf("クリスマス")>=0?"sock-real-xmas.jpg":"sock-real-newyear.jpg";
  document.getElementById("real-modal-title").textContent="「"+nm+"」";
  var box=document.getElementById("real-modal-sock");box.innerHTML="";
- var img=new Image();img.alt="本物みたいな限定靴下";img.style.cssText="width:100%;height:auto;border-radius:14px;display:block";img.src=file;box.appendChild(img);
+ if(file==="sock-real-newyear.jpg"){box.innerHTML='<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><figure style="margin:0"><img src="sock-real-newyear.jpg" alt="お正月限定・ふわふわ羊" style="width:100%;height:auto;border-radius:14px;display:block"><figcaption class="note">ふわふわ羊</figcaption></figure><figure style="margin:0"><img src="sock-real-newyear-men.jpg" alt="お正月限定・男性も履きやすいネイビー羊" style="width:100%;height:auto;border-radius:14px;display:block"><figcaption class="note">男性も履きやすいネイビー</figcaption></figure></div>';}
+ else{var img=new Image();img.alt="本物みたいな限定靴下";img.style.cssText="width:100%;height:auto;border-radius:14px;display:block";img.src=file;box.appendChild(img);}
  document.getElementById("real-modal").hidden=false;
 });
 </script>
