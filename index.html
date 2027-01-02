@@ -299,30 +299,115 @@ p,li,a,button{overflow-wrap:break-word}
   section{padding-left:16px;padding-right:16px}
 }
 </style>
+<style id="coco-nav-compact-css">
+/* coco nav compact 2027-01-02: 大事な5つを大きく、残りは小さく2列（リンクは全部そのまま） */
+body{--coco-sticky-offset:64px}
+body:has(>header+nav),body:has(>header+nav .osusume),body:has(>header+nav .punipuni){--coco-sticky-offset:64px}
+body>nav.coco-nav-compact{
+  position:static !important;
+  height:auto !important;
+  min-height:0 !important;
+  display:block !important;
+  overflow:visible !important;
+  max-width:880px;
+  margin:0 auto;
+  padding:24px 14px 14px !important;
+  background:var(--paper);
+  box-shadow:none;
+  -webkit-backdrop-filter:none;
+  backdrop-filter:none;
+}
+.coco-nav-compact .nav-main{
+  display:grid;
+  grid-template-columns:repeat(6,minmax(0,1fr));
+  gap:10px;
+}
+.coco-nav-compact .nav-main>a{
+  grid-column:span 2;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-height:46px;
+  padding:9px 6px !important;
+  font-size:.98rem;
+  line-height:1.35;
+  text-align:center;
+  white-space:normal;
+  box-shadow:0 2px 6px rgba(74,59,50,.08);
+}
+.coco-nav-compact .nav-main>a.nav-wide{grid-column:span 3}
+.coco-nav-compact .nav-main>a.nav-library{background:#FBD9E2;color:#B83A5E}
+.coco-nav-compact .nav-main>a.nav-socks{background:#FFE9C9;color:#8A5A08}
+.coco-nav-compact .nav-sub{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:8px;
+  margin-top:12px;
+}
+.coco-nav-compact .nav-sub>a{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-height:34px;
+  padding:5px 6px !important;
+  font-size:.82rem;
+  line-height:1.35;
+  text-align:center;
+  white-space:normal;
+  background:#FFF6E8;
+}
+.coco-nav-compact .nav-sub>a.mama-nav{background:#FFE0B8;color:#8A3D08}
+@media(min-width:1024px){
+  body>nav.coco-nav-compact{max-width:1180px;padding-left:24px;padding-right:24px !important}
+  .coco-nav-compact .nav-main>a{font-size:1.05rem;min-height:50px}
+  .coco-nav-compact .nav-sub{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .coco-nav-compact .nav-sub>a{font-size:.88rem}
+}
+@media(max-width:640px){
+  body{--coco-sticky-offset:56px}
+  body:has(>header+nav),body:has(>header+nav .osusume),body:has(>header+nav .punipuni){--coco-sticky-offset:56px}
+  body>nav.coco-nav-compact{padding:22px 12px 12px !important}
+  .coco-nav-compact .nav-main{gap:8px}
+  .coco-nav-compact .nav-main>a{font-size:.92rem;min-height:44px;padding:8px 4px !important}
+  .coco-nav-compact .nav-sub{gap:7px;margin-top:10px}
+  .coco-nav-compact .nav-sub>a{font-size:.8rem;min-height:33px}
+}
+.coco-nav-compact .nav-main .nade-nav-new{padding:1px 6px 2px;margin-right:4px;font-size:.75rem}
+.coco-nav-compact .nav-main>a.rpg-nav{white-space:nowrap;letter-spacing:-.02em}
+.coco-nav-compact .nav-sub>a.mama-nav{white-space:nowrap}
+@media(max-width:640px){
+  .coco-nav-compact .nav-main>a.rpg-nav{font-size:.84rem}
+  .coco-nav-compact .nav-sub>a.mama-nav{font-size:.76rem}
+}
+</style>
 </head>
 <body>
 <header>
   <h1>ココ<span class="en">COCO</span></h1>
   <p>エキゾチックショートヘアのココの、ゆるくてブサカワな日常です。</p>
 </header>
-<nav>
-  <a href="guide.html">初めての人へ</a>
-  <a href="#about">ココについて</a>
-  <a href="characters.html">登場人物</a>
-  <a href="#library">まんが図書館</a>
-  <a href="diary.html">ココの日記</a>
-  <a href="themes.html">テーマ別のまとめ</a>
-  <a href="#daily">毎日コラム</a>
-  <a href="columns.html">コラム一覧</a>
-  <a class="mama-nav" href="cooking.html">🍲 ココママの食卓コラム</a>
-  <a href="#socks-corner">くつした図鑑<span class="osusume" aria-hidden="true">お勧め♡</span></a>
-  <a class="nade-nav" href="#nadenade"><span class="nade-nav-new">新</span>なでなでココ<span class="punipuni" aria-hidden="true">ぷにぷに♡</span></a>
-  <a class="rpg-nav" href="https://game.coco-yuruyururu.jp/"><span class="nade-nav-new">新</span>冒険ゲーム🫧お試しだよ</a>
-  <a href="#game">ミニゲーム</a>
-  <a href="#stamps">LINEスタンプ</a>
-  <a href="stamps.html">スタンプ一覧</a>
-  <a href="faq.html">よくある質問</a>
-  <a href="https://www.instagram.com/coco_yuruyururu/" target="_blank" rel="noopener">Instagram</a>
+<nav class="coco-nav-compact" aria-label="サイトの案内">
+  <div class="nav-main">
+    <a href="guide.html">初めての人へ</a>
+    <a class="nav-library" href="#library">まんが図書館</a>
+    <a class="nav-socks" href="#socks-corner">くつした図鑑<span class="osusume" aria-hidden="true">お勧め♡</span></a>
+    <a class="nade-nav nav-wide" href="#nadenade"><span class="nade-nav-new">新</span>なでなでココ<span class="punipuni" aria-hidden="true">ぷにぷに♡</span></a>
+    <a class="rpg-nav nav-wide" href="https://game.coco-yuruyururu.jp/"><span class="nade-nav-new">新</span>冒険ゲーム🫧お試しだよ</a>
+  </div>
+  <div class="nav-sub">
+    <a href="#about">ココについて</a>
+    <a href="characters.html">登場人物</a>
+    <a href="diary.html">ココの日記</a>
+    <a href="themes.html">テーマ別のまとめ</a>
+    <a href="#daily">毎日コラム</a>
+    <a href="columns.html">コラム一覧</a>
+    <a class="mama-nav" href="cooking.html">🍲 ココママの食卓コラム</a>
+    <a href="#game">ミニゲーム</a>
+    <a href="#stamps">LINEスタンプ</a>
+    <a href="stamps.html">スタンプ一覧</a>
+    <a href="faq.html">よくある質問</a>
+    <a href="https://www.instagram.com/coco_yuruyururu/" target="_blank" rel="noopener">Instagram</a>
+  </div>
 </nav>
 <main>
 <section id="yoiotoshi" hidden aria-label="よいお年を" style="background:linear-gradient(135deg,#fff3e0,#ffe3ec);border:2px solid #f2b8c6;border-radius:18px;padding:18px 16px;margin:14px 0;text-align:center;box-shadow:0 4px 14px rgba(180,110,90,.15)">
